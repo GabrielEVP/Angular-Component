@@ -13,14 +13,17 @@ COPY package.json ./
 # Install dependencies with npm
 RUN npm install
 
+# Install http-server globally for serving static files
+RUN npm install -g http-server
+
 # Copy source code
 COPY . .
 
-# Build the Angular application for production
-RUN npm run build
+# Build Storybook for production
+RUN npm run build-storybook
 
-# Expose port 4200
-EXPOSE 4200
+# Expose port 4001
+EXPOSE 4001
 
-# Serve the built application using Angular's built-in server
-CMD ["npx", "serve", "-s", "dist/cashly-components/browser", "-l", "4200"]
+# Serve the built Storybook using a simple HTTP server
+CMD ["npx", "http-server", "storybook-static", "-p", "4001", "-a", "0.0.0.0"]

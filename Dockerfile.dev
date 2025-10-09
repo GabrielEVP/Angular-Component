@@ -28,8 +28,8 @@ RUN npm install
 # Copy source code
 COPY . .
 
-# Expose development server port
-EXPOSE 4200
+# Expose Storybook development server port
+EXPOSE 4001
 
-# Start development server with hot reload
-CMD ["npm", "run", "start", "--", "--host", "0.0.0.0", "--port", "4200"]
+# Start Storybook development server
+CMD ["npm", "run", "storybook", "--", "--host", "0.0.0.0", "--port", "4001"]
