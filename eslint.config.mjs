@@ -1,71 +1,69 @@
+// For more info, see https://github.com/storybookjs/eslint-plugin-storybook#configuration-flat-config-format
+import storybook from "eslint-plugin-storybook";
+
 import js from '@eslint/js';
 import typescript from '@typescript-eslint/eslint-plugin';
 import typescriptParser from '@typescript-eslint/parser';
 import prettier from 'eslint-plugin-prettier';
 
-export default [
-  js.configs.recommended,
-  {
-    files: ['**/*.ts'],
-    languageOptions: {
-      parser: typescriptParser,
-      parserOptions: {
-        ecmaVersion: 2022,
-        sourceType: 'module',
-      },
-      globals: {
-        console: 'readonly',
-        HTMLElement: 'readonly',
-        document: 'readonly',
-        window: 'readonly',
-      },
+export default [js.configs.recommended, {
+  files: ['**/*.ts'],
+  languageOptions: {
+    parser: typescriptParser,
+    parserOptions: {
+      ecmaVersion: 2022,
+      sourceType: 'module',
     },
-    plugins: {
-      '@typescript-eslint': typescript,
-      prettier: prettier,
-    },
-    rules: {
-      'prettier/prettier': 'error',
-      '@typescript-eslint/no-unused-vars': 'error',
-      '@typescript-eslint/no-explicit-any': 'warn',
-      quotes: ['error', 'single'],
-      semi: ['error', 'always'],
+    globals: {
+      console: 'readonly',
+      HTMLElement: 'readonly',
+      document: 'readonly',
+      window: 'readonly',
     },
   },
-  {
-    files: ['**/*.spec.ts'],
-    languageOptions: {
-      parser: typescriptParser,
-      parserOptions: {
-        ecmaVersion: 2022,
-        sourceType: 'module',
-      },
-      globals: {
-        describe: 'readonly',
-        it: 'readonly',
-        beforeEach: 'readonly',
-        afterEach: 'readonly',
-        expect: 'readonly',
-        jasmine: 'readonly',
-        console: 'readonly',
-        HTMLElement: 'readonly',
-        document: 'readonly',
-        window: 'readonly',
-      },
+  plugins: {
+    '@typescript-eslint': typescript,
+    prettier: prettier,
+  },
+  rules: {
+    'prettier/prettier': 'error',
+    '@typescript-eslint/no-unused-vars': 'error',
+    '@typescript-eslint/no-explicit-any': 'warn',
+    quotes: ['error', 'single'],
+    semi: ['error', 'always'],
+  },
+}, {
+  files: ['**/*.spec.ts'],
+  languageOptions: {
+    parser: typescriptParser,
+    parserOptions: {
+      ecmaVersion: 2022,
+      sourceType: 'module',
     },
-    plugins: {
-      '@typescript-eslint': typescript,
-      prettier: prettier,
-    },
-    rules: {
-      'prettier/prettier': 'error',
-      '@typescript-eslint/no-unused-vars': 'error',
-      '@typescript-eslint/no-explicit-any': 'warn',
-      quotes: ['error', 'single'],
-      semi: ['error', 'always'],
+    globals: {
+      describe: 'readonly',
+      it: 'readonly',
+      beforeEach: 'readonly',
+      afterEach: 'readonly',
+      expect: 'readonly',
+      jasmine: 'readonly',
+      console: 'readonly',
+      HTMLElement: 'readonly',
+      document: 'readonly',
+      window: 'readonly',
     },
   },
-  {
-    ignores: ['node_modules/**', 'dist/**', '.angular/**', '**/*.html'],
+  plugins: {
+    '@typescript-eslint': typescript,
+    prettier: prettier,
   },
-];
+  rules: {
+    'prettier/prettier': 'error',
+    '@typescript-eslint/no-unused-vars': 'error',
+    '@typescript-eslint/no-explicit-any': 'warn',
+    quotes: ['error', 'single'],
+    semi: ['error', 'always'],
+  },
+}, {
+  ignores: ['node_modules/**', 'dist/**', '.angular/**', '**/*.html'],
+}, ...storybook.configs["flat/recommended"]];

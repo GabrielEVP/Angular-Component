@@ -1,0 +1,26 @@
+<div [ngClass]="cardClasses" (click)="onClick()">
+  <!-- Image -->
+  <div
+    *ngIf="hasImage && variant !== 'minimal'"
+    class="overflow-hidden"
+    [ngClass]="padding === 'none' ? 'rounded-t-lg' : '-mx-6 -mt-6 mb-4 rounded-t-lg'"
+  >
+    <img [src]="imageUrl" [alt]="imageAlt" class="w-full h-48 object-cover" />
+  </div>
+
+  <!-- Header -->
+  <div *ngIf="hasHeader" class="mb-4">
+    <h3 *ngIf="title" class="text-lg font-semibold text-black mb-1">
+      {{ title }}
+    </h3>
+    <p *ngIf="subtitle" class="text-sm text-gray-600">{{ subtitle }}</p>
+  </div>
+
+  <!-- Content -->
+  <div *ngIf="hasContent">
+    <p class="text-gray-800 leading-relaxed">{{ content }}</p>
+  </div>
+
+  <!-- Content projection for custom content -->
+  <ng-content></ng-content>
+</div>
