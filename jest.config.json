@@ -1,0 +1,25 @@
+{
+  "preset": "jest-preset-angular",
+  "setupFilesAfterEnv": ["<rootDir>/src/setup-jest.ts"],
+  "testEnvironment": "jsdom",
+  "transform": {
+    "^.+\\.(ts|js|html)$": [
+      "jest-preset-angular",
+      {
+        "tsconfig": "tsconfig.spec.json",
+        "stringifyContentPathRegex": "\\.html$"
+      }
+    ]
+  },
+  "testMatch": [
+    "<rootDir>/src/**/__tests__/**/*.(ts|js)",
+    "<rootDir>/src/**/?(*.)(spec|test).(ts|js)"
+  ],
+  "moduleFileExtensions": ["ts", "html", "js", "json"],
+  "collectCoverage": true,
+  "coverageDirectory": "coverage",
+  "coverageReporters": ["html", "text-summary", "lcov"],
+  "moduleNameMapper": {
+    "^src/(.*)$": "<rootDir>/src/$1"
+  }
+}

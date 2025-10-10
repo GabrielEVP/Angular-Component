@@ -22,3 +22,14 @@ services:
       - "4001:4001"
     profiles:
       - prod
+
+  # Test environment
+  test:
+    build:
+      context: .
+      dockerfile: Dockerfile.test
+    environment:
+      - CI=true
+    command: npm test
+    profiles:
+      - test

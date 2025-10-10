@@ -1,0 +1,23 @@
+# Dockerfile for Testing Environment with Jest
+FROM node:22.13-alpine
+
+# Set working directory
+WORKDIR /app
+
+# Install necessary system dependencies
+RUN apk add --no-cache git
+
+# Copy package files
+COPY package.json package-lock.json ./
+
+# Install dependencies
+RUN npm ci --legacy-peer-deps
+
+# Copy source code
+COPY . .
+
+# Set environment
+ENV NODE_ENV=test
+
+# Run tests with Jest
+CMD ["npm", "test"]
