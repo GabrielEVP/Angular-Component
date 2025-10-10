@@ -1,0 +1,32 @@
+{
+  "name": "cashly-components",
+  "version": "1.0.1",
+  "description": "Angular components library with Button and Card components",
+  "main": "public-api.js",
+  "types": "public-api.d.ts",
+  "files": [
+    "**/*"
+  ],
+  "keywords": [
+    "angular",
+    "components",
+    "ui",
+    "button",
+    "card",
+    "cashly"
+  ],
+  "author": "Gabriel Vargas",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://gitlab.com/personal-proyect-gabriel/cashly/cashly-components.git"
+  },
+  "bugs": {
+    "url": "https://gitlab.com/personal-proyect-gabriel/cashly/cashly-components/issues"
+  },
+  "homepage": "https://gitlab.com/personal-proyect-gabriel/cashly/cashly-components#readme",
+  "peerDependencies": {
+    "@angular/common": "^20.0.0",
+    "@angular/core": "^20.0.0"
+  }
+}

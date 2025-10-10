@@ -1,10 +1,36 @@
 {
   "name": "cashly-components",
-  "version": "0.0.0",
+  "version": "1.0.0",
+  "description": "Angular components library with Button and Card components",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "keywords": [
+    "angular",
+    "components",
+    "ui",
+    "button",
+    "card",
+    "cashly"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yourusername/cashly-components.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yourusername/cashly-components/issues"
+  },
+  "homepage": "https://github.com/yourusername/cashly-components#readme",
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
     "build": "ng build",
+    "build:lib": "./build-lib.sh",
+    "prepublishOnly": "npm run build:lib",
     "watch": "ng build --watch --configuration development",
     "test": "jest",
     "test:watch": "jest --watch",
@@ -17,7 +43,10 @@
     "storybook": "ng run cashly-components:storybook",
     "build-storybook": "ng run cashly-components:build-storybook"
   },
-  "private": true,
+  "peerDependencies": {
+    "@angular/common": "^20.0.0",
+    "@angular/core": "^20.0.0"
+  },
   "dependencies": {
     "@angular/common": "^20.3.0",
     "@angular/compiler": "^20.3.0",

@@ -1,0 +1,46 @@
+# Source files
+src/
+docs/
+coverage/
+public/
+
+# Development files
+*.spec.ts
+*.stories.ts
+angular.json
+tsconfig.*.json
+jest.config.json
+eslint.config.mjs
+build-lib.sh
+
+# Environment files
+.env
+.env.local
+.env.development
+.env.test
+.env.production
+
+# Dependencies
+node_modules/
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Build artifacts
+*.log
+*.tmp
+
+# Docker files
+Dockerfile*
+docker-compose.yml
+
+# Storybook
+.storybook/
+storybook-static/

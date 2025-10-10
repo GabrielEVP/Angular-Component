@@ -2,9 +2,43 @@
 
 > A modern Angular component library built with Tailwind CSS, Storybook, and best practices
 
-## 🚀 Quick Start
+## � Installation
+
+Install the library via npm:
+
+```bash
+npm install cashly-components
+```
+
+## �🚀 Quick Start
+
+### Using the components in your Angular project
+
+1. **Import the components in your module or standalone component:**
+
+   ```typescript
+   import { ButtonComponent, CardComponent } from 'cashly-components';
+
+   @Component({
+     selector: 'app-example',
+     standalone: true,
+     imports: [ButtonComponent, CardComponent],
+     template: `
+       <cashly-button variant="primary" size="md"> Click me! </cashly-button>
+
+       <cashly-card>
+         <h3>Card Title</h3>
+         <p>Card content goes here</p>
+       </cashly-card>
+     `,
+   })
+   export class ExampleComponent {}
+   ```
+
+### Development Setup
 
 ### Prerequisites
+
 - Node.js 18+
 - npm or yarn
 - Docker & Docker Compose (optional)
@@ -12,6 +46,7 @@
 ### Get Started in 30 seconds
 
 1. **Clone and install:**
+
    ```bash
    git clone https://github.com/GabrielEVP/cashly-components.git
    cd cashly-components
@@ -19,6 +54,7 @@
    ```
 
 2. **Start development server:**
+
    ```bash
    npm start
    # Open http://localhost:4200
@@ -40,12 +76,14 @@
 ## 🛠️ Technology Stack
 
 ### Core
+
 - **Angular 20.3** - Modern web framework
 - **TypeScript 5.9** - Type-safe development
 - **Tailwind CSS 4.1** - Utility-first styling
 - **RxJS 7.8** - Reactive programming
 
 ### Development & Testing
+
 - **Jest 29** - Unit testing framework
 - **Jest Preset Angular** - Angular-specific Jest configuration
 - **Storybook 9** - Component development environment
@@ -54,13 +92,13 @@
 
 ## 🏃‍♂️ Development Environments
 
-| Environment | Command | Use Case |
-|-------------|---------|----------|
-| **🚀 Production** | `docker compose up --build` | Build production + Storybook |
-| **🔧 Development** | `docker compose up --build` | Dev server + Storybook (set `PROFILE=dev` in `.env`) |
-| **🧪 Testing** | `docker compose up --build` | Run tests (set `PROFILE=test` in `.env`) |
-| **💻 Local Dev** | `npm start` | Local coding, live reload |
-| **📖 Local Storybook** | `npm run storybook` | Component showcase locally |
+| Environment            | Command                     | Use Case                                             |
+| ---------------------- | --------------------------- | ---------------------------------------------------- |
+| **🚀 Production**      | `docker compose up --build` | Build production + Storybook                         |
+| **🔧 Development**     | `docker compose up --build` | Dev server + Storybook (set `PROFILE=dev` in `.env`) |
+| **🧪 Testing**         | `docker compose up --build` | Run tests (set `PROFILE=test` in `.env`)             |
+| **💻 Local Dev**       | `npm start`                 | Local coding, live reload                            |
+| **📖 Local Storybook** | `npm run storybook`         | Component showcase locally                           |
 
 > 💡 **Tip**: Configure `.env` file with `PROFILE=dev` or `PROFILE=test` to run different Docker environments. Production runs by default.
 
@@ -90,16 +128,16 @@ src/
 
 ## 📦 Available Scripts
 
-| Script | Description |
-|--------|-------------|
-| `npm start` | Start development server |
-| `npm run build` | Build for production |
-| `npm test` | Run Jest tests |
-| `npm run test:watch` | Run tests in watch mode |
-| `npm run test:coverage` | Generate coverage report |
-| `npm run lint` | Lint and fix TypeScript files |
-| `npm run format` | Format code with Prettier |
-| `npm run storybook` | Start Storybook server |
+| Script                    | Description                    |
+| ------------------------- | ------------------------------ |
+| `npm start`               | Start development server       |
+| `npm run build`           | Build for production           |
+| `npm test`                | Run Jest tests                 |
+| `npm run test:watch`      | Run tests in watch mode        |
+| `npm run test:coverage`   | Generate coverage report       |
+| `npm run lint`            | Lint and fix TypeScript files  |
+| `npm run format`          | Format code with Prettier      |
+| `npm run storybook`       | Start Storybook server         |
 | `npm run build-storybook` | Build Storybook for deployment |
 
 ## 🧪 Testing
@@ -154,6 +192,7 @@ npm run build-storybook
 Docker environments are controlled via `.env` file:
 
 ### Production (default)
+
 ```bash
 # No .env needed or PROFILE=prod
 docker compose up --build
@@ -161,6 +200,7 @@ docker compose up --build
 ```
 
 ### Development
+
 ```bash
 # .env file: PROFILE=dev
 docker compose up --build
@@ -168,6 +208,7 @@ docker compose up --build
 ```
 
 ### Testing
+
 ```bash
 # .env file: PROFILE=test
 docker compose up --build
