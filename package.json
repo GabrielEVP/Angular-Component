@@ -1,6 +1,6 @@
 {
   "name": "cashly-components",
-  "version": "1.0.7",
+  "version": "1.1.0",
   "description": "Angular components library with Button and Card components",
   "main": "dist/fesm2022/cashly-components.mjs",
   "module": "dist/fesm2022/cashly-components.mjs",
@@ -23,18 +23,23 @@
     "ui",
     "button",
     "card",
-    "cashly"
+    "cashly",
+    "tailwindcss",
+    "typescript"
   ],
-  "author": "Your Name",
+  "author": "Gabriel Vargas",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/yourusername/cashly-components.git"
+    "url": "git+https://gitlab.com/personal-proyect-gabriel/cashly/cashly-components.git"
   },
   "bugs": {
-    "url": "https://github.com/yourusername/cashly-components/issues"
+    "url": "https://gitlab.com/personal-proyect-gabriel/cashly/cashly-components/issues"
   },
-  "homepage": "https://github.com/yourusername/cashly-components#readme",
+  "homepage": "https://gitlab.com/personal-proyect-gabriel/cashly/cashly-components#readme",
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
     "ng": "ng",
     "start": "ng serve",

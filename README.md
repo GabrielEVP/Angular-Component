@@ -10,6 +10,20 @@ Install the library via npm:
 npm install cashly-components
 ```
 
+### 🎨 Import Styles
+
+Don't forget to import the component styles in your `src/styles.css`:
+
+```css
+/* Import Cashly Components styles */
+@import 'cashly-components/styles.css';
+
+/* Your Tailwind CSS imports */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+```
+
 ## �🚀 Quick Start
 
 ### Using the components in your Angular project
