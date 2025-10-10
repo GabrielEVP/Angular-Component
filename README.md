@@ -1,59 +1,189 @@
-# CashlyComponents
+# 🧩 Cashly Components
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.3.5.
+> A modern Angular component library built with Tailwind CSS, Storybook, and best practices
 
-## Development server
+## 🚀 Quick Start
 
-To start a local development server, run:
+### Prerequisites
+- Node.js 18+
+- npm or yarn
+- Docker & Docker Compose (optional)
 
-```bash
-ng serve
+### Get Started in 30 seconds
+
+1. **Clone and install:**
+   ```bash
+   git clone https://github.com/GabrielEVP/cashly-components.git
+   cd cashly-components
+   npm install
+   ```
+
+2. **Start development server:**
+   ```bash
+   npm start
+   # Open http://localhost:4200
+   ```
+
+3. **Launch Storybook:**
+   ```bash
+   npm run storybook
+   # Open http://localhost:6006
+   ```
+
+## 📚 Documentation
+
+- **[⚙️ Setup & Configuration](docs/SETUP.md)** - Installation, Docker environments, IDE setup
+- **[🎨 Component Development](docs/COMPONENTS.md)** - Creating components, patterns, best practices
+- **[🧪 Testing Guide](docs/TESTING.md)** - Testing strategy, Jest, test patterns
+- **[📖 Storybook Guide](docs/STORYBOOK.md)** - Component documentation, stories, deployment
+
+## 🛠️ Technology Stack
+
+### Core
+- **Angular 20.3** - Modern web framework
+- **TypeScript 5.9** - Type-safe development
+- **Tailwind CSS 4.1** - Utility-first styling
+- **RxJS 7.8** - Reactive programming
+
+### Development & Testing
+- **Jest 29** - Unit testing framework
+- **Jest Preset Angular** - Angular-specific Jest configuration
+- **Storybook 9** - Component development environment
+- **ESLint** - Code quality
+- **Prettier** - Code formatting
+
+## 🏃‍♂️ Development Environments
+
+| Environment | Command | Use Case |
+|-------------|---------|----------|
+| **🚀 Production** | `docker compose --profile production up --build` | Deployment, staging |
+| **🔧 Development** | `docker compose --profile development up --build` | Local coding with Docker |
+| **💻 Local Dev** | `npm start` | Local coding, live reload |
+| **📚 Storybook** | `docker compose --profile storybook up --build` | Component showcase with Docker |
+| **📖 Local Storybook** | `npm run storybook` | Component showcase locally |
+| **🧪 Testing** | `docker compose --profile test up --build` | Test automation |
+
+> 💡 **Tip**: Use `.env` file for environment-specific configuration
+
+## 🌟 Key Features
+
+- **🎨 Tailwind CSS 4** - Modern utility-first styling
+- **📖 Storybook Integration** - Interactive component documentation
+- **🧪 Jest Testing** - Comprehensive test coverage
+- **🔍 TypeScript Strict Mode** - Type safety
+- **📦 Component-based Architecture** - Reusable UI components
+- **🎯 ESLint + Prettier** - Consistent code style
+- **🔄 Hot Module Replacement** - Fast development workflow
+
+## 📁 Project Structure
+
+```
+src/
+├── app/
+│   ├── components/      # Reusable UI components
+│   │   ├── button/     # Button component
+│   │   └── card/       # Card component
+│   ├── app.ts          # Root component
+│   └── app.config.ts   # App configuration
+├── stories/            # Storybook stories
+└── styles.css          # Global styles
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## 📦 Available Scripts
 
-## Code scaffolding
+| Script | Description |
+|--------|-------------|
+| `npm start` | Start development server |
+| `npm run build` | Build for production |
+| `npm test` | Run Jest tests |
+| `npm run test:watch` | Run tests in watch mode |
+| `npm run test:coverage` | Generate coverage report |
+| `npm run lint` | Lint and fix TypeScript files |
+| `npm run format` | Format code with Prettier |
+| `npm run storybook` | Start Storybook server |
+| `npm run build-storybook` | Build Storybook for deployment |
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
+## 🧪 Testing
 
 ```bash
-ng build
+# Run all tests
+npm test
+
+# Watch mode
+npm run test:watch
+
+# Coverage report
+npm run test:coverage
+
+# Docker test environment
+npm run test:docker
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+## 🎨 Development
 
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+### Code Quality
 
 ```bash
-ng test
+# Lint check
+npm run lint:check
+
+# Auto-fix linting issues
+npm run lint
+
+# Format check
+npm run format:check
+
+# Auto-format code
+npm run format
 ```
 
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
+### Build
 
 ```bash
-ng e2e
+# Development build
+npm run build
+
+# Watch mode
+npm run watch
+
+# Storybook build
+npm run build-storybook
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+## 🐳 Docker Support
 
-## Additional Resources
+### Production
+```bash
+docker compose up --build
+```
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+### Development
+```bash
+DOCKERFILE=Dockerfile.dev docker compose up --build
+```
+
+### Testing
+```bash
+docker compose --profile test up --build
+```
+
+## 🤝 Contributing
+
+1. Fork the repository
+2. Create your feature branch (`git checkout -b feature/amazing-component`)
+3. Write tests for your component
+4. Ensure tests pass (`npm test`)
+5. Lint and format (`npm run lint && npm run format`)
+6. Commit your changes (`git commit -m 'Add amazing component'`)
+7. Push to the branch (`git push origin feature/amazing-component`)
+8. Open a Pull Request
+
+## 📄 License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+---
+
+**Built with ❤️ using Angular 20, Tailwind CSS 4, and modern web technologies.**
+
+For detailed documentation, visit our [docs folder](docs/) or check individual guides above.
