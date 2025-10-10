@@ -2,16 +2,27 @@ import type { Meta, StoryObj } from '@storybook/angular';
 import { CardComponent } from './card';
 
 const meta: Meta<CardComponent> = {
-  title: 'Components/Card',
+  title: 'Cashly/Card',
   component: CardComponent,
   parameters: {
     layout: 'centered',
     docs: {
       description: {
         component: `
-# Card Component
+# Cashly Card Component
 
 A minimalist and elegant card component with black styling, built with Tailwind CSS.
+
+## Usage
+
+\`\`\`html
+<cashly-card 
+  title="Card Title" 
+  subtitle="Card Subtitle"
+  content="Card content goes here"
+  variant="default">
+</cashly-card>
+\`\`\`
 
 ## Features
 

@@ -2,16 +2,26 @@ import type { Meta, StoryObj } from '@storybook/angular';
 import { ButtonComponent } from './button';
 
 const meta: Meta<ButtonComponent> = {
-  title: 'Components/Button',
+  title: 'Cashly/Button',
   component: ButtonComponent,
   parameters: {
     layout: 'centered',
     docs: {
       description: {
         component: `
-# Button Component
+# Cashly Button Component
 
 A minimalist and elegant button component with black styling, built with Tailwind CSS.
+
+## Usage
+
+\`\`\`html
+<cashly-button 
+  text="Click me" 
+  variant="primary" 
+  size="md">
+</cashly-button>
+\`\`\`
 
 ## Features
 
