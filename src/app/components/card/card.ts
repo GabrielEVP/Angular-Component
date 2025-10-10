@@ -5,7 +5,31 @@ import { CommonModule } from '@angular/common';
   selector: 'cashly-card',
   standalone: true,
   imports: [CommonModule],
-  templateUrl: './card.html',
+  template: `
+<div [ngClass]="cardClasses" (click)="onClick()">
+  @if (hasImage && variant !== 'minimal') {
+  <div
+    class="overflow-hidden"
+    [ngClass]="padding === 'none' ? 'rounded-t-lg' : '-mx-6 -mt-6 mb-4 rounded-t-lg'"
+  >
+    <img [src]="imageUrl" [alt]="imageAlt" class="w-full h-48 object-cover" />
+  </div>
+  } @if (hasHeader) {
+  <div class="mb-4">
+    @if (title) {
+    <h3 class="text-lg font-semibold text-black mb-1">{{ title }}</h3>
+    } @if (subtitle) {
+    <p class="text-sm text-gray-600">{{ subtitle }}</p>
+    }
+  </div>
+  } @if (hasContent) {
+  <div>
+    <p class="text-gray-800 leading-relaxed">{{ content }}</p>
+  </div>
+  }
+  <ng-content></ng-content>
+</div>
+  `,
 })
 export class CardComponent {
   @Input() title: string = '';
