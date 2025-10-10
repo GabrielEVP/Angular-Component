@@ -56,14 +56,13 @@
 
 | Environment | Command | Use Case |
 |-------------|---------|----------|
-| **🚀 Production** | `docker compose --profile production up --build` | Deployment, staging |
-| **🔧 Development** | `docker compose --profile development up --build` | Local coding with Docker |
+| **🚀 Production** | `docker compose up --build` | Build production + Storybook |
+| **🔧 Development** | `docker compose up --build` | Dev server + Storybook (set `PROFILE=dev` in `.env`) |
+| **🧪 Testing** | `docker compose up --build` | Run tests (set `PROFILE=test` in `.env`) |
 | **💻 Local Dev** | `npm start` | Local coding, live reload |
-| **📚 Storybook** | `docker compose --profile storybook up --build` | Component showcase with Docker |
 | **📖 Local Storybook** | `npm run storybook` | Component showcase locally |
-| **🧪 Testing** | `docker compose --profile test up --build` | Test automation |
 
-> 💡 **Tip**: Use `.env` file for environment-specific configuration
+> 💡 **Tip**: Configure `.env` file with `PROFILE=dev` or `PROFILE=test` to run different Docker environments. Production runs by default.
 
 ## 🌟 Key Features
 
@@ -152,19 +151,27 @@ npm run build-storybook
 
 ## 🐳 Docker Support
 
-### Production
+Docker environments are controlled via `.env` file:
+
+### Production (default)
 ```bash
+# No .env needed or PROFILE=prod
 docker compose up --build
+# Builds: Production app + Storybook build
 ```
 
 ### Development
 ```bash
-DOCKERFILE=Dockerfile.dev docker compose up --build
+# .env file: PROFILE=dev
+docker compose up --build
+# Runs: Dev server + Storybook dev server
 ```
 
 ### Testing
 ```bash
-docker compose --profile test up --build
+# .env file: PROFILE=test
+docker compose up --build
+# Runs: Test suite
 ```
 
 ## 🤝 Contributing

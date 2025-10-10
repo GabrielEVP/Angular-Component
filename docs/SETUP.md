@@ -26,20 +26,23 @@ npm install
 
 ### 3. Environment Configuration
 
-Create a `.env` file in the root directory (optional):
+Create a `.env` file in the root directory to control Docker environments:
 
 ```bash
 cp .env.example .env
 ```
 
-Available environment variables:
+Available profiles:
 
 ```bash
-# Development mode
-DOCKERFILE=Dockerfile.dev
+# Production (default) - builds production app + Storybook
+PROFILE=prod
 
-# Angular configuration
-NODE_ENV=development
+# Development - runs dev server + Storybook dev
+PROFILE=dev
+
+# Testing - runs test suite
+PROFILE=test
 ```
 
 ## Development Environments
@@ -66,39 +69,35 @@ Storybook will be available at `http://localhost:6006/`
 
 ### Docker Development
 
-Each Docker profile runs a specific environment:
-
-#### Production Profile
+Docker environments are controlled via the `PROFILE` variable in `.env`. Simply run:
 
 ```bash
-docker compose --profile production up --build
+docker compose up --build
 ```
 
-The application will be available at `http://localhost:80/`
+#### Production (Default)
 
-#### Development Profile
+No `.env` needed or set `PROFILE=prod`:
 
-```bash
-docker compose --profile development up --build
-```
+**Runs:**
+- Production build of Angular app (port 80)
+- Production build of Storybook (port 8080)
 
-The application will be available at `http://localhost:4200/` with hot reload
+#### Development
 
-#### Storybook Profile
+Set `PROFILE=dev` in `.env`:
 
-```bash
-docker compose --profile storybook up --build
-```
+**Runs:**
+- Development server with hot reload (port 4200)
+- Storybook development server (port 6006)
 
-Storybook will be available at `http://localhost:6006/`
+#### Testing
 
-#### Test Profile
+Set `PROFILE=test` in `.env`:
 
-```bash
-docker compose --profile test up --build
-```
-
-Runs all tests in Docker environment
+**Runs:**
+- Complete test suite with Jest
+- Generates coverage reports
 
 ## Configuration Files
 
