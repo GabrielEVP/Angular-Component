@@ -28,14 +28,35 @@
 
 :root {
   --light-bg-primary: #ffffff;
-  --light-bg-secondary: #f7f7f8;
+  --light-bg-secondary: #555555;
   --light-bg-tertiary: #1d1d1d;
   --light-bg-elevated: #fafafa;
   --light-border: #e4e4e7;
   --light-border-hover: #cccccd;
-  --light-text-primary: #0a0a0a;
+  --light-text-primary: #ffffff;
   --light-text-secondary: #555555;
   --light-text-tertiary: #888888;
+
+  --success-light: #2e7d32;
+  --error-light: #d32f2f;
+  --warning-light: #ea580c;
+  --info-light: #0284c7;
+
+  --hover-light: rgba(46, 46, 46, 0.1);
+  --active-light: #2e2e2e;
+  --focus-light: #1a1a1a;
+
+  --accent-light: #1a1a1a;
+  --primary-light: #000000;
+  --primary-text-light: #ffffff;
+  --tertiary-light: #eeeeef;
+
+  --shadow-light:
+    0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+  --shadow-md-light:
+    0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --shadow-lg-light:
+    0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
 
   --dark-bg-primary: #000000;
   --dark-bg-secondary: #0e0e0e;
@@ -47,39 +68,19 @@
   --dark-text-secondary: #e0e0e0;
   --dark-text-tertiary: #a0a0a0;
 
-  --success-light: #2e7d32;
   --success-dark: #14b8a6;
-  --error-light: #d32f2f;
   --error-dark: #ef4444;
-  --warning-light: #ea580c;
   --warning-dark: #fb923c;
-  --info-light: #0284c7;
   --info-dark: #38bdf8;
 
-  --hover-light: rgba(46, 46, 46, 0.1);
   --hover-dark: rgba(255, 255, 255, 0.08);
-  --active-light: #2e2e2e;
   --active-dark: rgba(255, 255, 255, 0.12);
-  --focus-light: #1a1a1a;
   --focus-dark: #38bdf8;
 
-  --accent-light: #1a1a1a;
   --accent-dark: #ffffff;
-
-  --primary-light: #000000;
   --primary-dark: #ffffff;
-  --primary-text-light: #ffffff;
   --primary-text-dark: #1a1a1a;
-
-  --tertiary-light: #eeeeef;
   --tertiary-dark: #1d1d1d;
-
-  --shadow-light:
-    0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
-  --shadow-md-light:
-    0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-  --shadow-lg-light:
-    0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
 
   --shadow-dark: 0 1px 3px 0 rgba(0, 0, 0, 0.5), 0 1px 2px 0 rgba(0, 0, 0, 0.3);
   --shadow-md-dark:
@@ -89,37 +90,6 @@
 }
 
 :root,
-.dark {
-  --ds-bg-primary: var(--dark-bg-primary);
-  --ds-bg-secondary: var(--dark-bg-secondary);
-  --ds-bg-tertiary: var(--dark-bg-tertiary);
-  --ds-bg-elevated: var(--dark-bg-elevated);
-  --ds-border: var(--dark-border);
-  --ds-border-hover: var(--dark-border-hover);
-  --ds-text-primary: var(--dark-text-primary);
-  --ds-text-secondary: var(--dark-text-secondary);
-  --ds-text-tertiary: var(--dark-text-tertiary);
-
-  --ds-success: var(--success-dark);
-  --ds-error: var(--error-dark);
-  --ds-warning: var(--warning-dark);
-  --ds-info: var(--info-dark);
-
-  --ds-hover: var(--hover-dark);
-  --ds-active: var(--active-dark);
-  --ds-focus: var(--focus-dark);
-  --ds-accent: var(--accent-dark);
-  --ds-primary: var(--primary-dark);
-  --ds-primary-text: var(--primary-text-dark);
-  --ds-tertiary: var(--tertiary-dark);
-
-  --ds-shadow: var(--shadow-dark);
-  --ds-shadow-md: var(--shadow-md-dark);
-  --ds-shadow-lg: var(--shadow-lg-dark);
-
-  color-scheme: dark;
-}
-
 .light {
   --ds-bg-primary: var(--light-bg-primary);
   --ds-bg-secondary: var(--light-bg-secondary);
@@ -149,6 +119,37 @@
   --ds-shadow-lg: var(--shadow-lg-light);
 
   color-scheme: light;
+}
+
+.dark {
+  --ds-bg-primary: var(--dark-bg-primary);
+  --ds-bg-secondary: var(--dark-bg-secondary);
+  --ds-bg-tertiary: var(--dark-bg-tertiary);
+  --ds-bg-elevated: var(--dark-bg-elevated);
+  --ds-border: var(--dark-border);
+  --ds-border-hover: var(--dark-border-hover);
+  --ds-text-primary: var(--dark-text-primary);
+  --ds-text-secondary: var(--dark-text-secondary);
+  --ds-text-tertiary: var(--dark-text-tertiary);
+
+  --ds-success: var(--success-dark);
+  --ds-error: var(--error-dark);
+  --ds-warning: var(--warning-dark);
+  --ds-info: var(--info-dark);
+
+  --ds-hover: var(--hover-dark);
+  --ds-active: var(--active-dark);
+  --ds-focus: var(--focus-dark);
+  --ds-accent: var(--accent-dark);
+  --ds-primary: var(--primary-dark);
+  --ds-primary-text: var(--primary-text-dark);
+  --ds-tertiary: var(--tertiary-dark);
+
+  --ds-shadow: var(--shadow-dark);
+  --ds-shadow-md: var(--shadow-md-dark);
+  --ds-shadow-lg: var(--shadow-lg-dark);
+
+  color-scheme: dark;
 }
 
 body {

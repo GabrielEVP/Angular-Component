@@ -46,7 +46,7 @@ Minimalist design focused on elegance and functionality, using a black and gray 
     },
     variant: {
       control: { type: 'select' },
-      options: ['primary', 'secondary', 'outline', 'ghost'],
+      options: ['primary', 'secondary'],
       description: 'Button visual variant',
     },
     size: {
@@ -103,42 +103,6 @@ export const Secondary: Story = {
     docs: {
       description: {
         story: 'Gray secondary button for secondary actions.',
-      },
-    },
-  },
-};
-
-export const Outline: Story = {
-  args: {
-    text: 'Outline Button',
-    variant: 'outline',
-    size: 'md',
-    disabled: false,
-    loading: false,
-    fullWidth: false,
-  },
-  parameters: {
-    docs: {
-      description: {
-        story: 'Button with black border and transparent background.',
-      },
-    },
-  },
-};
-
-export const Ghost: Story = {
-  args: {
-    text: 'Ghost Button',
-    variant: 'ghost',
-    size: 'md',
-    disabled: false,
-    loading: false,
-    fullWidth: false,
-  },
-  parameters: {
-    docs: {
-      description: {
-        story: 'Ghost button with transparent background.',
       },
     },
   },

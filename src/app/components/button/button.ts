@@ -9,7 +9,7 @@ import { CommonModule } from '@angular/common';
 })
 export class ButtonComponent {
   @Input() text: string = 'Button';
-  @Input() variant: 'primary' | 'secondary' | 'outline' | 'ghost' = 'primary';
+  @Input() variant: 'primary' | 'secondary' = 'primary';
   @Input() size: 'sm' | 'md' | 'lg' = 'md';
   @Input() disabled: boolean = false;
   @Input() fullWidth: boolean = false;
@@ -36,10 +36,6 @@ export class ButtonComponent {
         'bg-ds-primary text-ds-primary-text border-0 shadow-sm hover:shadow-md hover:bg-ds-bg-tertiary active:bg-ds-bg-elevated disabled:bg-ds-bg-tertiary disabled:text-ds-text-tertiary',
       secondary:
         'bg-ds-bg-secondary text-ds-text-primary border border-ds-border shadow-sm hover:shadow-md hover:bg-ds-bg-tertiary hover:border-ds-border-hover active:bg-ds-bg-elevated disabled:bg-ds-bg-tertiary disabled:text-ds-text-tertiary disabled:border-ds-border',
-      outline:
-        'bg-transparent text-ds-text-primary border-2 border-ds-text-primary hover:shadow-sm hover:bg-ds-hover hover:border-ds-border-hover active:bg-ds-active disabled:text-ds-text-tertiary disabled:border-ds-border',
-      ghost:
-        'bg-transparent text-ds-text-primary border-0 hover:bg-ds-hover active:bg-ds-active disabled:text-ds-text-tertiary',
     };
 
     const disabledClasses = 'opacity-40 cursor-not-allowed pointer-events-none';
