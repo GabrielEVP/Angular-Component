@@ -41,18 +41,14 @@ const preview: Preview = {
   decorators: [
     (story, context) => {
       const theme = context.globals['theme'] || 'dark';
-
       if (typeof document !== 'undefined') {
         document.documentElement.classList.remove('light', 'dark');
         document.documentElement.classList.add(theme);
-
         document.body.classList.remove('light', 'dark');
         document.body.classList.add(theme);
       }
-
       return story();
     },
   ],
 };
-
 export default preview;

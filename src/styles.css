@@ -1,9 +1,35 @@
 @import 'tailwindcss';
 
+@theme {
+  --color-ds-bg-primary: var(--ds-bg-primary);
+  --color-ds-bg-secondary: var(--ds-bg-secondary);
+  --color-ds-bg-tertiary: var(--ds-bg-tertiary);
+  --color-ds-bg-elevated: var(--ds-bg-elevated);
+
+  --color-ds-border: var(--ds-border);
+  --color-ds-border-hover: var(--ds-border-hover);
+
+  --color-ds-text-primary: var(--ds-text-primary);
+  --color-ds-text-secondary: var(--ds-text-secondary);
+  --color-ds-text-tertiary: var(--ds-text-tertiary);
+
+  --color-ds-primary: var(--ds-primary);
+  --color-ds-primary-text: var(--ds-primary-text);
+
+  --color-ds-success: var(--ds-success);
+  --color-ds-error: var(--ds-error);
+  --color-ds-warning: var(--ds-warning);
+  --color-ds-info: var(--ds-info);
+
+  --color-ds-hover: var(--ds-hover);
+  --color-ds-active: var(--ds-active);
+  --color-ds-tertiary: var(--ds-tertiary);
+}
+
 :root {
   --light-bg-primary: #ffffff;
   --light-bg-secondary: #f7f7f8;
-  --light-bg-tertiary: #eeeeef;
+  --light-bg-tertiary: #1d1d1d;
   --light-bg-elevated: #fafafa;
   --light-border: #e4e4e7;
   --light-border-hover: #cccccd;
@@ -40,7 +66,7 @@
   --accent-light: #1a1a1a;
   --accent-dark: #ffffff;
 
-  --primary-light: #1a1a1a;
+  --primary-light: #000000;
   --primary-dark: #ffffff;
   --primary-text-light: #ffffff;
   --primary-text-dark: #1a1a1a;
