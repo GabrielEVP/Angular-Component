@@ -10,7 +10,7 @@
     [attr.aria-disabled]="disabled"
   >
     <div [ngClass]="buttonClasses">
-      <span [ngClass]="{ 'text-gray-400': !selectedOption }">
+      <span [ngClass]="{ 'text-ds-tertiary': !selectedOption }">
         {{ displayValue }}
       </span>
       <svg
@@ -44,7 +44,7 @@
         </div>
       }
       @if (options.length === 0) {
-        <div [ngClass]="optionBaseClasses" class="text-gray-400 text-center">
+        <div [ngClass]="optionBaseClasses" class="text-ds-tertiary text-center">
           No options available
         </div>
       }

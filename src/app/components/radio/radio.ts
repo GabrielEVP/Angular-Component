@@ -55,7 +55,7 @@ export class RadioComponent implements ControlValueAccessor {
 
   get radioClasses(): string {
     const baseClasses =
-      'inline-flex items-center justify-center border-2 rounded-full transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500';
+      'inline-flex items-center justify-center border-2 rounded-full transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-ds-focus';
 
     const sizeClasses = {
       sm: 'w-4 h-4',
@@ -64,8 +64,8 @@ export class RadioComponent implements ControlValueAccessor {
     };
 
     const stateClasses = this.checked
-      ? 'bg-white border-black'
-      : 'bg-white border-gray-300 hover:border-gray-400';
+      ? 'bg-ds-primary border-ds-default'
+      : 'bg-ds-primary border-ds-default hover:border-ds-hover';
 
     const disabledClasses = this.disabled
       ? 'opacity-50 cursor-not-allowed'
@@ -81,7 +81,7 @@ export class RadioComponent implements ControlValueAccessor {
       lg: 'w-2.5 h-2.5',
     };
 
-    return `rounded-full bg-black ${sizeClasses[this.size]}`.trim();
+    return `rounded-full bg-ds-primary ${sizeClasses[this.size]}`.trim();
   }
 
   get labelClasses(): string {
@@ -91,6 +91,6 @@ export class RadioComponent implements ControlValueAccessor {
       lg: 'text-base',
     };
 
-    return `font-medium text-gray-900 ${sizeClasses[this.size]} ${this.disabled ? 'opacity-50' : ''}`.trim();
+    return `font-medium text-ds-primary ${sizeClasses[this.size]} ${this.disabled ? 'opacity-50' : ''}`.trim();
   }
 }

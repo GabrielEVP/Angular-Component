@@ -23,7 +23,7 @@ export class TooltipComponent {
 
   get tooltipClasses(): string {
     const baseClasses =
-      'absolute z-50 px-3 py-2 text-xs font-medium text-white bg-black rounded-lg shadow-lg transition-opacity duration-200 whitespace-nowrap pointer-events-none';
+      'absolute z-50 px-3 py-2 text-xs font-medium text-ds-primary bg-ds-primary rounded-lg shadow-lg transition-opacity duration-200 whitespace-nowrap pointer-events-none';
 
     const visibilityClasses = this.isVisible ? 'opacity-100' : 'opacity-0';
 
@@ -42,7 +42,7 @@ export class TooltipComponent {
   }
 
   get arrowClasses(): string {
-    const baseClasses = 'absolute w-2 h-2 bg-black transform rotate-45';
+    const baseClasses = 'absolute w-2 h-2 bg-ds-primary transform rotate-45';
 
     const positionClasses = {
       top: 'top-full left-1/2 -translate-x-1/2 -mt-1',

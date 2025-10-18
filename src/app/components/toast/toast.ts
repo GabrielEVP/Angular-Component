@@ -44,10 +44,10 @@ export class ToastComponent implements OnInit, OnDestroy {
       'flex items-start gap-3 p-4 rounded-lg shadow-lg border transition-all duration-300 min-w-[300px] max-w-md';
 
     const variantClasses = {
-      default: 'bg-white border-gray-200 text-gray-900',
-      success: 'bg-white border-green-200 text-gray-900',
-      error: 'bg-white border-red-200 text-gray-900',
-      warning: 'bg-white border-yellow-200 text-gray-900',
+      default: 'bg-ds-primary border-ds-default text-ds-primary',
+      success: 'bg-ds-primary border-ds-success/30 text-ds-primary',
+      error: 'bg-ds-primary border-ds-error/30 text-ds-primary',
+      warning: 'bg-ds-primary border-ds-warning/30 text-ds-primary',
     };
 
     return `${baseClasses} ${variantClasses[this.variant]}`.trim();
@@ -68,10 +68,10 @@ export class ToastComponent implements OnInit, OnDestroy {
     const baseClasses = 'flex-shrink-0 w-5 h-5';
 
     const variantClasses = {
-      default: 'text-gray-500',
-      success: 'text-green-500',
-      error: 'text-red-500',
-      warning: 'text-yellow-500',
+      default: 'text-ds-secondary',
+      success: 'text-ds-success',
+      error: 'text-ds-error',
+      warning: 'text-ds-warning',
     };
 
     return `${baseClasses} ${variantClasses[this.variant]}`.trim();

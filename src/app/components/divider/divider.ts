@@ -14,7 +14,7 @@ export class DividerComponent {
   @Input() thickness: 'thin' | 'medium' | 'thick' = 'thin';
 
   get dividerClasses(): string {
-    const baseClasses = 'bg-gray-300';
+    const baseClasses = 'bg-ds-elevated';
 
     const thicknessClasses = {
       thin: this.orientation === 'horizontal' ? 'h-px' : 'w-px',

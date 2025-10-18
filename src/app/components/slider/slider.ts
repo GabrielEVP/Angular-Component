@@ -57,7 +57,7 @@ export class SliderComponent implements ControlValueAccessor {
 
   get sliderClasses(): string {
     const baseClasses =
-      'w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer slider-thumb';
+      'w-full h-2 bg-ds-tertiary rounded-lg appearance-none cursor-pointer slider-thumb';
 
     const disabledClasses = this.disabled ? 'opacity-50 cursor-not-allowed' : '';
 

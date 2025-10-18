@@ -15,7 +15,7 @@ export class SkeletonComponent {
   @Input() animated: boolean = true;
 
   get skeletonClasses(): string {
-    const baseClasses = 'bg-gray-200';
+    const baseClasses = 'bg-ds-tertiary';
 
     const animationClasses = this.animated ? 'animate-pulse' : '';
 

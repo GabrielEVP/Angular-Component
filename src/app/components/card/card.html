@@ -9,14 +9,14 @@
   } @if (hasHeader) {
   <div class="mb-4">
     @if (title) {
-    <h3 class="text-lg font-semibold text-black mb-1">{{ title }}</h3>
+    <h3 class="text-lg font-semibold text-ds-primary mb-1">{{ title }}</h3>
     } @if (subtitle) {
-    <p class="text-sm text-gray-600">{{ subtitle }}</p>
+    <p class="text-sm text-ds-secondary">{{ subtitle }}</p>
     }
   </div>
   } @if (hasContent) {
   <div>
-    <p class="text-gray-800 leading-relaxed">{{ content }}</p>
+    <p class="text-ds-primary leading-relaxed">{{ content }}</p>
   </div>
   }
   <ng-content></ng-content>

@@ -3,7 +3,7 @@
     type="button"
     (click)="toggleDropdown()"
     [disabled]="disabled"
-    class="w-full flex items-center justify-between px-4 py-2 text-sm bg-white border border-gray-300 rounded-md hover:border-gray-400 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500 transition-all duration-200"
+    class="w-full flex items-center justify-between px-4 py-2 text-sm bg-ds-primary border border-ds-default rounded-md hover:border-ds-hover focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-ds-focus transition-all duration-200"
     [ngClass]="{
       'opacity-50 cursor-not-allowed': disabled,
       'cursor-pointer': !disabled
@@ -11,14 +11,14 @@
   >
     <span
       [ngClass]="{
-        'text-gray-400': !selectedValue,
-        'text-gray-900': selectedValue
+        'text-ds-tertiary': !selectedValue,
+        'text-ds-primary': selectedValue
       }"
     >
       {{ selectedLabel }}
     </span>
     <svg
-      class="w-4 h-4 text-gray-500 transition-transform duration-200"
+      class="w-4 h-4 text-ds-secondary transition-transform duration-200"
       [ngClass]="{ 'rotate-180': isOpen }"
       fill="none"
       stroke="currentColor"
@@ -35,19 +35,19 @@
 
   @if (isOpen) {
   <div
-    class="absolute z-50 w-full mt-1 bg-white border border-gray-300 rounded-md shadow-lg max-h-60 overflow-auto"
+    class="absolute z-50 w-full mt-1 bg-ds-primary border border-ds-default rounded-md shadow-lg max-h-60 overflow-auto"
   >
     @if (searchable) {
-    <div class="p-2 border-b border-gray-200">
+    <div class="p-2 border-b border-ds-default">
       <input
         type="text"
         [(ngModel)]="searchTerm"
         placeholder="Search..."
-        class="w-full px-3 py-2 text-sm border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-gray-500"
+        class="w-full px-3 py-2 text-sm border border-ds-default rounded-md focus:outline-none focus:ring-2 focus:ring-ds-focus"
       />
     </div>
     } @if (filteredOptions.length === 0) {
-    <div class="px-4 py-3 text-sm text-gray-500 text-center">
+    <div class="px-4 py-3 text-sm text-ds-secondary text-center">
       No results found
     </div>
     } @else {
@@ -59,9 +59,9 @@
         [disabled]="option.disabled"
         class="w-full px-4 py-2 text-left text-sm transition-colors duration-150"
         [ngClass]="{
-          'bg-black text-white': selectedValue === option.value,
-          'text-gray-900 hover:bg-gray-100': selectedValue !== option.value && !option.disabled,
-          'text-gray-400 cursor-not-allowed': option.disabled
+          'bg-ds-primary text-ds-primary': selectedValue === option.value,
+          'text-ds-primary hover:bg-ds-secondary': selectedValue !== option.value && !option.disabled,
+          'text-ds-tertiary cursor-not-allowed': option.disabled
         }"
       >
         {{ option.label }}

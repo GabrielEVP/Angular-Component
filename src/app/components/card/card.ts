@@ -18,13 +18,13 @@ export class CardComponent {
   @Input() clickable: boolean = false;
 
   get cardClasses(): string {
-    const baseClasses = 'bg-white transition-all duration-200';
+    const baseClasses = 'bg-ds-primary transition-all duration-200';
 
     const variantClasses = {
-      default: 'border border-gray-200 rounded-lg',
-      bordered: 'border-2 border-black rounded-lg',
-      elevated: 'shadow-lg rounded-lg border border-gray-100',
-      minimal: 'border-b border-gray-200',
+      default: 'border border-ds-default rounded-lg',
+      bordered: 'border-2 border-ds-default rounded-lg',
+      elevated: 'shadow-lg rounded-lg border border-ds-default',
+      minimal: 'border-b border-ds-default',
     };
 
     const paddingClasses = {
@@ -35,7 +35,7 @@ export class CardComponent {
     };
 
     const clickableClasses = this.clickable
-      ? 'cursor-pointer hover:shadow-md hover:border-gray-300'
+      ? 'cursor-pointer hover:shadow-md hover:border-ds-default'
       : '';
 
     return `${baseClasses} ${variantClasses[this.variant]} ${paddingClasses[this.padding]} ${clickableClasses}`.trim();

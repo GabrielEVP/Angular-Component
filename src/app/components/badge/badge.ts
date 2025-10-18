@@ -25,11 +25,11 @@ export class BadgeComponent {
     };
 
     const variantClasses = {
-      default: 'bg-black text-white',
-      secondary: 'bg-gray-200 text-gray-900',
-      outline: 'border border-black text-black bg-transparent',
-      destructive: 'bg-red-600 text-white',
-      success: 'bg-green-600 text-white',
+      default: 'bg-ds-primary text-ds-primary',
+      secondary: 'bg-ds-tertiary text-ds-primary',
+      outline: 'border border-ds-default text-ds-primary bg-transparent',
+      destructive: 'bg-ds-error text-ds-primary',
+      success: 'bg-ds-success text-ds-primary',
     };
 
     const roundedClasses = this.rounded ? 'rounded-full' : 'rounded-md';

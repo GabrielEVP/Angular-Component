@@ -61,8 +61,8 @@ export class SwitchComponent implements ControlValueAccessor {
     };
 
     const stateClasses = this.checked
-      ? 'bg-black'
-      : 'bg-gray-200';
+      ? 'bg-ds-primary'
+      : 'bg-ds-tertiary';
 
     const disabledClasses = this.disabled
       ? 'opacity-50 cursor-not-allowed'
@@ -72,7 +72,7 @@ export class SwitchComponent implements ControlValueAccessor {
   }
 
   get thumbClasses(): string {
-    const baseClasses = 'inline-block bg-white rounded-full transition-transform duration-200';
+    const baseClasses = 'inline-block bg-ds-primary rounded-full transition-transform duration-200';
 
     const sizeClasses = {
       sm: 'w-3 h-3',

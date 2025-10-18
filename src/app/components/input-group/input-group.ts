@@ -51,8 +51,8 @@ export class InputGroupComponent {
     };
 
     const stateClasses = this.disabled
-      ? 'bg-gray-100 cursor-not-allowed opacity-60 border-gray-300'
-      : 'bg-white border-gray-300 hover:border-gray-400';
+      ? 'bg-ds-secondary cursor-not-allowed opacity-60 border-ds-default'
+      : 'bg-ds-primary border-ds-default hover:border-ds-hover';
 
     return `${baseClasses} ${sizeClasses[this.size]} ${stateClasses}`.trim();
   }
@@ -67,14 +67,14 @@ export class InputGroupComponent {
     };
 
     const disabledClasses = this.disabled
-      ? 'bg-gray-100 cursor-not-allowed'
-      : 'bg-white';
+      ? 'bg-ds-secondary cursor-not-allowed'
+      : 'bg-ds-primary';
 
     return `${baseClasses} ${sizeClasses[this.size]} ${disabledClasses}`.trim();
   }
 
   get addonClasses(): string {
-    const baseClasses = 'inline-flex items-center bg-gray-100 border-r border-l border-gray-300';
+    const baseClasses = 'inline-flex items-center bg-ds-secondary border-r border-l border-ds-default';
 
     const sizeClasses = {
       sm: 'px-3 text-sm',
@@ -95,8 +95,8 @@ export class InputGroupComponent {
     };
 
     const stateClasses = this.disabled
-      ? 'bg-gray-200 text-gray-400 cursor-not-allowed'
-      : 'bg-black text-white hover:bg-gray-800 active:bg-gray-900';
+      ? 'bg-ds-tertiary text-ds-tertiary cursor-not-allowed'
+      : 'bg-ds-primary text-ds-primary hover:bg-ds-elevated active:bg-ds-elevated';
 
     return `${baseClasses} ${sizeClasses[this.size]} ${stateClasses}`.trim();
   }

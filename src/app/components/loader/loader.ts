@@ -14,8 +14,8 @@ export class LoaderComponent {
 
   get loaderClasses(): string {
     const colorClasses = {
-      black: 'text-black',
-      gray: 'text-gray-500',
+      black: 'text-ds-primary',
+      gray: 'text-ds-secondary',
     };
 
     return colorClasses[this.color];

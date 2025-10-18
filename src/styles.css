@@ -1,1 +1,105 @@
 @import 'tailwindcss';
+
+/* ========================================
+   CASHLY DESIGN SYSTEM - THEME VARIABLES
+   ======================================== */
+
+:root {
+  /* Light Mode Colors (Alternative Theme) */
+  --light-bg-primary: #ffffff;
+  --light-bg-secondary: #f8f9fa;
+  --light-bg-tertiary: #f1f3f5;
+  --light-bg-elevated: #ffffff;
+  --light-border: #e9ecef;
+  --light-border-hover: #dee2e6;
+  --light-text-primary: #212529;
+  --light-text-secondary: #495057;
+  --light-text-tertiary: #6c757d;
+
+  /* Dark Mode Colors (PRIMARY/DEFAULT) */
+  --dark-bg-primary: #000000;    /* color1 - Pure black */
+  --dark-bg-secondary: #0e0e0e;  /* color2 - Primary backgrounds */
+  --dark-bg-tertiary: #1d1d1d;   /* color3 - Secondary backgrounds, cards */
+  --dark-bg-elevated: #2b2b2b;   /* color4 - Elevated surfaces, hover states */
+  --dark-border: #393939;        /* color5 - Borders, dividers, subtle accents */
+  --dark-border-hover: #4a4a4a;
+  --dark-text-primary: #ffffff;
+  --dark-text-secondary: #e0e0e0;
+  --dark-text-tertiary: #a0a0a0;
+
+  /* Semantic Colors (adapt per theme) */
+  --success-light: #10b981;
+  --success-dark: #34d399;
+  --error-light: #ef4444;
+  --error-dark: #f87171;
+  --warning-light: #f59e0b;
+  --warning-dark: #fbbf24;
+  --info-light: #3b82f6;
+  --info-dark: #60a5fa;
+
+  /* Interactive States */
+  --hover-light: rgba(0, 0, 0, 0.05);
+  --hover-dark: rgba(255, 255, 255, 0.1);
+  --active-light: rgba(0, 0, 0, 0.1);
+  --active-dark: rgba(255, 255, 255, 0.15);
+  --focus-light: #3b82f6;
+  --focus-dark: #60a5fa;
+}
+
+/* DEFAULT: Dark Mode (as specified in requirements) */
+:root, .dark {
+  --ds-bg-primary: var(--dark-bg-primary);
+  --ds-bg-secondary: var(--dark-bg-secondary);
+  --ds-bg-tertiary: var(--dark-bg-tertiary);
+  --ds-bg-elevated: var(--dark-bg-elevated);
+  --ds-border: var(--dark-border);
+  --ds-border-hover: var(--dark-border-hover);
+  --ds-text-primary: var(--dark-text-primary);
+  --ds-text-secondary: var(--dark-text-secondary);
+  --ds-text-tertiary: var(--dark-text-tertiary);
+
+  --ds-success: var(--success-dark);
+  --ds-error: var(--error-dark);
+  --ds-warning: var(--warning-dark);
+  --ds-info: var(--info-dark);
+
+  --ds-hover: var(--hover-dark);
+  --ds-active: var(--active-dark);
+  --ds-focus: var(--focus-dark);
+}
+
+/* ALTERNATIVE: Light Mode */
+.light {
+  --ds-bg-primary: var(--light-bg-primary);
+  --ds-bg-secondary: var(--light-bg-secondary);
+  --ds-bg-tertiary: var(--light-bg-tertiary);
+  --ds-bg-elevated: var(--light-bg-elevated);
+  --ds-border: var(--light-border);
+  --ds-border-hover: var(--light-border-hover);
+  --ds-text-primary: var(--light-text-primary);
+  --ds-text-secondary: var(--light-text-secondary);
+  --ds-text-tertiary: var(--light-text-tertiary);
+
+  --ds-success: var(--success-light);
+  --ds-error: var(--error-light);
+  --ds-warning: var(--warning-light);
+  --ds-info: var(--info-light);
+
+  --ds-hover: var(--hover-light);
+  --ds-active: var(--active-light);
+  --ds-focus: var(--focus-light);
+}
+
+/* Base Styles */
+body {
+  background-color: var(--ds-bg-primary);
+  color: var(--ds-text-primary);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Ensure smooth transitions for theme changes */
+* {
+  transition-property: background-color, border-color, color, fill, stroke;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}

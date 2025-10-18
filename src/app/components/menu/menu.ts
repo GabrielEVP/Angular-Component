@@ -36,21 +36,21 @@ export class MenuComponent {
     const baseClasses = 'flex items-center gap-3 px-4 py-2.5 text-sm transition-all duration-200';
 
     if (item.separator) {
-      return 'border-t border-gray-200 my-1';
+      return 'border-t border-ds-default my-1';
     }
 
     if (item.disabled) {
-      return `${baseClasses} text-gray-400 cursor-not-allowed opacity-60`;
+      return `${baseClasses} text-ds-tertiary cursor-not-allowed opacity-60`;
     }
 
     const activeClasses = this.isActive(item)
-      ? 'bg-black text-white font-medium'
-      : 'text-gray-700 hover:bg-gray-100 hover:text-black';
+      ? 'bg-ds-primary text-ds-primary font-medium'
+      : 'text-ds-primary hover:bg-ds-secondary hover:text-ds-primary';
 
     return `${baseClasses} ${activeClasses} cursor-pointer`;
   }
 
   get menuClasses(): string {
-    return 'w-full bg-white border border-gray-200 rounded-lg shadow-sm overflow-hidden';
+    return 'w-full bg-ds-primary border border-ds-default rounded-lg shadow-sm overflow-hidden';
   }
 }

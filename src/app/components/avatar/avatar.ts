@@ -23,7 +23,7 @@ export class AvatarComponent {
 
   get avatarClasses(): string {
     const baseClasses =
-      'relative inline-flex items-center justify-center bg-gray-200 text-gray-700 font-semibold overflow-hidden border border-gray-300';
+      'relative inline-flex items-center justify-center bg-ds-tertiary text-ds-primary font-semibold overflow-hidden border border-ds-default';
 
     const sizeClasses = {
       sm: 'w-8 h-8 text-xs',
@@ -41,7 +41,7 @@ export class AvatarComponent {
   }
 
   get statusClasses(): string {
-    const baseClasses = 'absolute bottom-0 right-0 rounded-full border-2 border-white';
+    const baseClasses = 'absolute bottom-0 right-0 rounded-full border-2 border-ds-default';
 
     const sizeClasses = {
       sm: 'w-2 h-2',
@@ -51,9 +51,9 @@ export class AvatarComponent {
     };
 
     const statusColors = {
-      online: 'bg-green-500',
-      offline: 'bg-gray-400',
-      away: 'bg-yellow-500',
+      online: 'bg-ds-success',
+      offline: 'bg-ds-elevated',
+      away: 'bg-ds-warning',
       none: '',
     };
 

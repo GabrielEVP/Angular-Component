@@ -70,15 +70,15 @@ export class InputComponent implements ControlValueAccessor {
     };
 
     const stateClasses = this.error
-      ? 'border-red-500 focus:ring-red-500 focus:border-red-500'
-      : 'border-gray-300 focus:ring-gray-500 focus:border-gray-500 hover:border-gray-400';
+      ? 'border-ds-error focus:ring-red-500 focus:border-ds-error'
+      : 'border-ds-default focus:ring-ds-focus focus:border-ds-focus hover:border-ds-hover';
 
     const disabledClasses = this.disabled
-      ? 'bg-gray-100 cursor-not-allowed opacity-60'
-      : 'bg-white';
+      ? 'bg-ds-secondary cursor-not-allowed opacity-60'
+      : 'bg-ds-primary';
 
     const readonlyClasses = this.readonly
-      ? 'bg-gray-50 cursor-default'
+      ? 'bg-ds-secondary cursor-default'
       : '';
 
     const paddingClasses = this.prefixIcon ? 'pl-10' : this.suffixIcon ? 'pr-10' : '';

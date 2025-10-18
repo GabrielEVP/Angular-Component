@@ -3,7 +3,7 @@
   <label [ngClass]="labelClasses">
     {{ label }}
     @if (required) {
-    <span class="text-red-600 ml-0.5">*</span>
+    <span class="text-ds-error ml-0.5">*</span>
     }
   </label>
   }
@@ -19,7 +19,7 @@
     </div>
 
     @if (hasError) {
-    <p class="mt-1.5 text-sm text-red-600 flex items-start gap-1">
+    <p class="mt-1.5 text-sm text-ds-error flex items-start gap-1">
       <svg
         class="w-4 h-4 flex-shrink-0 mt-0.5"
         fill="none"
@@ -36,7 +36,7 @@
       <span>{{ error }}</span>
     </p>
     } @else if (hint) {
-    <p class="mt-1.5 text-sm text-gray-600">{{ hint }}</p>
+    <p class="mt-1.5 text-sm text-ds-secondary">{{ hint }}</p>
     }
   </div>
 </div>

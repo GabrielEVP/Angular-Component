@@ -41,9 +41,9 @@ export class AlertDialogComponent {
 
     const variantClasses = {
       default:
-        'bg-black text-white hover:bg-gray-800 focus:ring-gray-500 active:bg-gray-900',
+        'bg-ds-primary text-ds-primary hover:bg-ds-elevated focus:ring-ds-focus active:bg-ds-elevated',
       destructive:
-        'bg-red-600 text-white hover:bg-red-700 focus:ring-red-500 active:bg-red-800',
+        'bg-ds-error text-ds-primary hover:bg-red-700 focus:ring-red-500 active:bg-red-800',
     };
 
     return `${baseClasses} ${variantClasses[this.variant]}`.trim();

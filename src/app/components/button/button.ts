@@ -33,12 +33,12 @@ export class ButtonComponent {
 
     const variantClasses = {
       primary:
-        'bg-black text-white hover:bg-gray-800 focus:ring-gray-500 active:bg-gray-900',
+        'bg-ds-primary text-ds-primary hover:bg-ds-elevated focus:ring-ds-focus active:bg-ds-elevated',
       secondary:
-        'bg-gray-200 text-black hover:bg-gray-300 focus:ring-gray-400 active:bg-gray-400',
+        'bg-ds-tertiary text-ds-primary hover:bg-ds-elevated focus:ring-gray-400 active:bg-ds-elevated',
       outline:
-        'border border-black text-black bg-transparent hover:bg-black hover:text-white focus:ring-gray-500',
-      ghost: 'text-black bg-transparent hover:bg-gray-100 focus:ring-gray-400',
+        'border border-ds-default text-ds-primary bg-transparent hover:bg-ds-primary hover:text-ds-primary focus:ring-ds-focus',
+      ghost: 'text-ds-primary bg-transparent hover:bg-ds-secondary focus:ring-gray-400',
     };
 
     const disabledClasses = 'opacity-50 cursor-not-allowed';

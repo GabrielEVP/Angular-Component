@@ -84,7 +84,7 @@ export class SelectComponent implements ControlValueAccessor {
 
   get selectClasses(): string {
     const baseClasses =
-      'relative w-full border rounded-md transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-1 focus:ring-gray-500';
+      'relative w-full border rounded-md transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-1 focus:ring-ds-focus';
 
     const sizeClasses = {
       sm: 'text-sm',
@@ -93,8 +93,8 @@ export class SelectComponent implements ControlValueAccessor {
     };
 
     const stateClasses = this.disabled
-      ? 'bg-gray-100 cursor-not-allowed opacity-60 border-gray-300'
-      : 'bg-white border-gray-300 hover:border-gray-400 cursor-pointer';
+      ? 'bg-ds-secondary cursor-not-allowed opacity-60 border-ds-default'
+      : 'bg-ds-primary border-ds-default hover:border-ds-hover cursor-pointer';
 
     return `${baseClasses} ${sizeClasses[this.size]} ${stateClasses}`.trim();
   }
@@ -112,7 +112,7 @@ export class SelectComponent implements ControlValueAccessor {
   }
 
   get dropdownClasses(): string {
-    return 'absolute z-10 w-full mt-1 bg-white border border-gray-300 rounded-md shadow-lg max-h-60 overflow-auto';
+    return 'absolute z-10 w-full mt-1 bg-ds-primary border border-ds-default rounded-md shadow-lg max-h-60 overflow-auto';
   }
 
   get optionBaseClasses(): string {
@@ -129,12 +129,12 @@ export class SelectComponent implements ControlValueAccessor {
     const baseClasses = this.optionBaseClasses;
 
     if (option.disabled) {
-      return `${baseClasses} text-gray-400 cursor-not-allowed opacity-60`;
+      return `${baseClasses} text-ds-tertiary cursor-not-allowed opacity-60`;
     }
 
     const selectedClasses = this.isSelected(option)
-      ? 'bg-black text-white font-medium'
-      : 'text-gray-700 hover:bg-gray-100 cursor-pointer';
+      ? 'bg-ds-primary text-ds-primary font-medium'
+      : 'text-ds-primary hover:bg-ds-secondary cursor-pointer';
 
     return `${baseClasses} ${selectedClasses}`;
   }
