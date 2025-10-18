@@ -1,9 +1,5 @@
 import type { Preview } from '@storybook/angular';
 
-// Import Tailwind styles - critical for Tailwind v4
-import '../src/styles.css';
-import './tailwind-fallback.css';
-
 const preview: Preview = {
   parameters: {
     controls: {
@@ -47,17 +43,39 @@ const preview: Preview = {
     (story, context) => {
       const theme = context.globals['theme'] || 'dark';
 
-      // Apply theme to document root and body for proper cascading
       if (typeof document !== 'undefined') {
         document.documentElement.classList.remove('light', 'dark');
         document.documentElement.classList.add(theme);
 
-        // Also apply to body to ensure styles cascade properly
         document.body.classList.remove('light', 'dark');
         document.body.classList.add(theme);
 
-        // Force Tailwind to regenerate styles by updating a CSS variable
-        document.documentElement.style.setProperty('--storybook-theme', theme);
+        const style =
+          document.getElementById('storybook-theme-vars') ||
+          document.createElement('style');
+        style.id = 'storybook-theme-vars';
+        style.innerHTML = `
+          :root, .dark {
+            --ds-bg-primary: #000000;
+            --ds-bg-secondary: #0e0e0e;
+            --ds-bg-tertiary: #1d1d1d;
+            --ds-bg-elevated: #2b2b2b;
+            --ds-border: #393939;
+            --ds-text-primary: #ffffff;
+            --ds-text-secondary: #e0e0e0;
+          }
+          .light {
+            --ds-bg-primary: #ffffff;
+            --ds-bg-secondary: #fafbfc;
+            --ds-bg-tertiary: #f5f7fa;
+            --ds-bg-elevated: #ffffff;
+            --ds-border: #e1e4e8;
+            --ds-text-primary: #24292e;
+            --ds-text-secondary: #586069;
+          }
+          body { background-color: var(--ds-bg-primary); color: var(--ds-text-primary); }
+        `;
+        document.head.appendChild(style);
       }
 
       return story();

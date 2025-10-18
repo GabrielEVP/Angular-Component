@@ -1,4 +1,4 @@
-@tailwind utilities;
+@import 'tailwindcss';
 
 :root {
   --light-bg-primary: #ffffff;
