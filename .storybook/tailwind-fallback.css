@@ -1,0 +1,320 @@
+/* ESTILOS COMPILADOS PARA STORYBOOK - TAILWIND CSS v4 COMPATIBILITY */
+
+/* Import variables from main styles */
+@import '../src/styles.css';
+
+/* Reset básico */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+}
+body {
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  font-family: system-ui, sans-serif;
+  background-color: var(--ds-bg-primary);
+  color: var(--ds-text-primary);
+}
+
+/* Ensure Storybook root respects theme */
+#storybook-root {
+  background-color: var(--ds-bg-primary) !important;
+  color: var(--ds-text-primary) !important;
+  min-height: 100vh;
+}
+
+/* Design System Background Classes */
+.bg-ds-primary {
+  background-color: var(--ds-bg-primary) !important;
+}
+.bg-ds-secondary {
+  background-color: var(--ds-bg-secondary) !important;
+}
+.bg-ds-tertiary {
+  background-color: var(--ds-bg-tertiary) !important;
+}
+.bg-ds-elevated {
+  background-color: var(--ds-bg-elevated) !important;
+}
+
+/* Design System Text Colors */
+.text-ds-primary {
+  color: var(--ds-text-primary) !important;
+}
+.text-ds-secondary {
+  color: var(--ds-text-secondary) !important;
+}
+.text-ds-tertiary {
+  color: var(--ds-text-tertiary) !important;
+}
+
+/* Design System Border Classes */
+.border-ds-default {
+  border-color: var(--ds-border) !important;
+}
+
+/* UTILIDADES CRÍTICAS PARA LOS COMPONENTES */
+.inline-flex {
+  display: inline-flex !important;
+}
+.items-center {
+  align-items: center !important;
+}
+.justify-center {
+  justify-content: center !important;
+}
+.font-medium {
+  font-weight: 500 !important;
+}
+.font-semibold {
+  font-weight: 600 !important;
+}
+
+/* TEXTO */
+.text-sm {
+  font-size: 0.875rem !important;
+  line-height: 1.25rem !important;
+}
+.text-base {
+  font-size: 1rem !important;
+  line-height: 1.5rem !important;
+}
+.text-lg {
+  font-size: 1.125rem !important;
+  line-height: 1.75rem !important;
+}
+
+/* PADDING */
+.px-3 {
+  padding-left: 0.75rem !important;
+  padding-right: 0.75rem !important;
+}
+.px-4 {
+  padding-left: 1rem !important;
+  padding-right: 1rem !important;
+}
+.px-6 {
+  padding-left: 1.5rem !important;
+  padding-right: 1.5rem !important;
+}
+.py-1\.5 {
+  padding-top: 0.375rem !important;
+  padding-bottom: 0.375rem !important;
+}
+.py-2 {
+  padding-top: 0.5rem !important;
+  padding-bottom: 0.5rem !important;
+}
+.py-3 {
+  padding-top: 0.75rem !important;
+  padding-bottom: 0.75rem !important;
+}
+
+/* BORDES Y RADIOS */
+.rounded-md {
+  border-radius: 0.375rem !important;
+}
+.rounded-lg {
+  border-radius: 0.5rem !important;
+}
+.rounded-t-lg {
+  border-top-left-radius: 0.5rem !important;
+  border-top-right-radius: 0.5rem !important;
+}
+.border {
+  border-width: 1px !important;
+  border-style: solid !important;
+}
+
+/* DIMENSIONES */
+.w-full {
+  width: 100% !important;
+}
+.h-4 {
+  height: 1rem !important;
+}
+.w-4 {
+  width: 1rem !important;
+}
+.h-48 {
+  height: 12rem !important;
+}
+
+/* MARGENES */
+.mb-1 {
+  margin-bottom: 0.25rem !important;
+}
+.mb-4 {
+  margin-bottom: 1rem !important;
+}
+.mr-2 {
+  margin-right: 0.5rem !important;
+}
+.-ml-1 {
+  margin-left: -0.25rem !important;
+}
+.-mx-6 {
+  margin-left: -1.5rem !important;
+  margin-right: -1.5rem !important;
+}
+.-mt-6 {
+  margin-top: -1.5rem !important;
+}
+
+/* COLORES NEGROS Y GRISES */
+.bg-black {
+  background-color: rgb(0, 0, 0) !important;
+}
+.bg-gray-100 {
+  background-color: rgb(243, 244, 246) !important;
+}
+.bg-gray-200 {
+  background-color: rgb(229, 231, 235) !important;
+}
+.bg-gray-300 {
+  background-color: rgb(209, 213, 219) !important;
+}
+.bg-gray-400 {
+  background-color: rgb(156, 163, 175) !important;
+}
+.bg-gray-800 {
+  background-color: rgb(31, 41, 55) !important;
+}
+.bg-gray-900 {
+  background-color: rgb(17, 24, 39) !important;
+}
+.bg-transparent {
+  background-color: transparent !important;
+}
+
+.text-black {
+  color: rgb(0, 0, 0) !important;
+}
+.text-white {
+  color: rgb(255, 255, 255) !important;
+}
+.text-gray-600 {
+  color: rgb(75, 85, 99) !important;
+}
+.text-gray-800 {
+  color: rgb(31, 41, 55) !important;
+}
+
+.border-black {
+  border-color: rgb(0, 0, 0) !important;
+}
+
+/* ESTADOS */
+.opacity-25 {
+  opacity: 0.25 !important;
+}
+.opacity-50 {
+  opacity: 0.5 !important;
+}
+.opacity-75 {
+  opacity: 0.75 !important;
+}
+.cursor-not-allowed {
+  cursor: not-allowed !important;
+}
+
+/* TRANSICIONES */
+.transition-all {
+  transition-property: all !important;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1) !important;
+  transition-duration: 150ms !important;
+}
+.duration-200 {
+  transition-duration: 200ms !important;
+}
+
+/* FOCUS */
+.focus\:outline-none:focus {
+  outline: 2px solid transparent !important;
+  outline-offset: 2px !important;
+}
+.focus\:ring-2:focus {
+  box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.5) !important;
+}
+.focus\:ring-offset-2:focus {
+  box-shadow:
+    0 0 0 2px #fff,
+    0 0 0 4px rgba(0, 0, 0, 0.5) !important;
+}
+.focus\:ring-gray-500:focus {
+  box-shadow: 0 0 0 2px #6b7280 !important;
+}
+.focus\:ring-gray-400:focus {
+  box-shadow: 0 0 0 2px #9ca3af !important;
+}
+
+/* HOVER */
+.hover\:bg-gray-100:hover {
+  background-color: rgb(243, 244, 246) !important;
+}
+.hover\:bg-gray-300:hover {
+  background-color: rgb(209, 213, 219) !important;
+}
+.hover\:bg-gray-800:hover {
+  background-color: rgb(31, 41, 55) !important;
+}
+.hover\:bg-black:hover {
+  background-color: rgb(0, 0, 0) !important;
+}
+.hover\:text-white:hover {
+  color: rgb(255, 255, 255) !important;
+}
+
+/* ACTIVE */
+.active\:bg-gray-400:active {
+  background-color: rgb(156, 163, 175) !important;
+}
+.active\:bg-gray-900:active {
+  background-color: rgb(17, 24, 39) !important;
+}
+
+/* ANIMACIONES */
+.animate-spin {
+  animation: spin 1s linear infinite !important;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* UTILIDADES ADICIONALES */
+.object-cover {
+  object-fit: cover !important;
+}
+.overflow-hidden {
+  overflow: hidden !important;
+}
+.leading-relaxed {
+  line-height: 1.625 !important;
+}
+
+/* ESTILOS PARA CARDS */
+.rounded-t-lg {
+  border-top-left-radius: 0.5rem !important;
+  border-top-right-radius: 0.5rem !important;
+}
+.shadow-sm {
+  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05) !important;
+}
+.shadow {
+  box-shadow:
+    0 1px 3px 0 rgb(0 0 0 / 0.1),
+    0 1px 2px -1px rgb(0 0 0 / 0.1) !important;
+}
+.shadow-lg {
+  box-shadow:
+    0 10px 15px -3px rgb(0 0 0 / 0.1),
+    0 4px 6px -4px rgb(0 0 0 / 0.1) !important;
+}

@@ -1,11 +1,30 @@
 {
-  "extends": "../tsconfig.app.json",
+  "extends": "../tsconfig.json",
   "compilerOptions": {
+    "allowJs": true,
+    "checkJs": false,
     "types": ["node"],
     "allowSyntheticDefaultImports": true,
-    "resolveJsonModule": true
+    "resolveJsonModule": true,
+    "moduleResolution": "bundler",
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "strict": false,
+    "noImplicitAny": false,
+    "noImplicitReturns": false,
+    "noUnusedLocals": false,
+    "noUnusedParameters": false
   },
-  "exclude": ["../src/test.ts", "../src/**/*.spec.ts"],
-  "include": ["../src/**/*.stories.*", "./preview.ts"],
-  "files": ["./typings.d.ts"]
+  "include": [
+    "../src/**/*.stories.*",
+    "../src/**/*.ts",
+    "./preview.ts", 
+    "./main.ts",
+    "./typings.d.ts",
+    "./css.d.ts"
+  ],
+  "exclude": [
+    "../src/**/*.spec.ts",
+    "../src/test.ts"
+  ]
 }

@@ -1,5 +1,8 @@
-@tailwind base;
-@tailwind components;
+/* Tailwind CSS v4 imports */
+@import 'tailwindcss';
+
+/* Fallback for compatibility - will be processed by PostCSS */
+@import 'tailwindcss/preflight';
 @tailwind utilities;
 
 /* ========================================
@@ -19,11 +22,11 @@
   --light-text-tertiary: #6c757d;
 
   /* Dark Mode Colors (PRIMARY/DEFAULT) */
-  --dark-bg-primary: #000000;    /* color1 - Pure black */
-  --dark-bg-secondary: #0e0e0e;  /* color2 - Primary backgrounds */
-  --dark-bg-tertiary: #1d1d1d;   /* color3 - Secondary backgrounds, cards */
-  --dark-bg-elevated: #2b2b2b;   /* color4 - Elevated surfaces, hover states */
-  --dark-border: #393939;        /* color5 - Borders, dividers, subtle accents */
+  --dark-bg-primary: #000000; /* color1 - Pure black */
+  --dark-bg-secondary: #0e0e0e; /* color2 - Primary backgrounds */
+  --dark-bg-tertiary: #1d1d1d; /* color3 - Secondary backgrounds, cards */
+  --dark-bg-elevated: #2b2b2b; /* color4 - Elevated surfaces, hover states */
+  --dark-border: #393939; /* color5 - Borders, dividers, subtle accents */
   --dark-border-hover: #4a4a4a;
   --dark-text-primary: #ffffff;
   --dark-text-secondary: #e0e0e0;
@@ -49,7 +52,8 @@
 }
 
 /* DEFAULT: Dark Mode (as specified in requirements) */
-:root, .dark {
+:root,
+.dark {
   --ds-bg-primary: var(--dark-bg-primary);
   --ds-bg-secondary: var(--dark-bg-secondary);
   --ds-bg-tertiary: var(--dark-bg-tertiary);
@@ -96,7 +100,9 @@
 body {
   background-color: var(--ds-bg-primary);
   color: var(--ds-text-primary);
-  transition: background-color 0.3s ease, color 0.3s ease;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
 }
 
 /* Ensure smooth transitions for theme changes */

@@ -7,52 +7,53 @@ const config: StorybookConfig = {
     name: '@storybook/angular',
     options: {},
   },
-  core: {
-    builder: '@storybook/builder-webpack5',
-  },
-  webpackFinal: async (config) => {
-    // Add PostCSS loader for Tailwind CSS
+  webpackFinal: async config => {
+    // Ensure config.module exists
     config.module = config.module || {};
     config.module.rules = config.module.rules || [];
 
-    // Find the css rule and add postcss-loader
-    const cssRule = config.module.rules.find(
-      (rule) => rule && typeof rule === 'object' && rule.test && rule.test.toString().includes('css')
-    );
+    // Remove existing CSS rules that might conflict
+    config.module.rules = config.module.rules.filter((rule: unknown) => {
+      if (rule && typeof rule === 'object' && rule !== null && 'test' in rule) {
+        const testRegex = rule.test as RegExp;
+        const testStr = testRegex.toString();
+        // Keep all rules except those that handle CSS files
+        return !testStr.includes('\\.css');
+      }
+      return true;
+    });
 
-    if (cssRule && typeof cssRule === 'object' && Array.isArray(cssRule.use)) {
-      cssRule.use = cssRule.use.map((loader) => {
-        if (typeof loader === 'object' && loader.loader && loader.loader.includes('css-loader')) {
-          return {
-            ...loader,
-            options: {
-              ...loader.options,
-              importLoaders: 1,
-            },
-          };
-        }
-        return loader;
-      });
-
-      // Add postcss-loader after css-loader
-      const cssLoaderIndex = cssRule.use.findIndex(
-        (loader) => typeof loader === 'object' && loader.loader && loader.loader.includes('css-loader')
-      );
-
-      if (cssLoaderIndex !== -1) {
-        cssRule.use.splice(cssLoaderIndex + 1, 0, {
+    // Add our Tailwind CSS v4 compatible rule
+    config.module.rules.push({
+      test: /\.css$/,
+      use: [
+        {
+          loader: 'style-loader',
+          options: {
+            injectType: 'singletonStyleTag',
+          },
+        },
+        {
+          loader: 'css-loader',
+          options: {
+            importLoaders: 1,
+            sourceMap: false,
+          },
+        },
+        {
           loader: 'postcss-loader',
           options: {
             postcssOptions: {
+              config: false,
               plugins: [
-                require('tailwindcss'),
-                require('autoprefixer'),
+                // Directly import and configure Tailwind v4
+                ['@tailwindcss/postcss', {}],
               ],
             },
           },
-        });
-      }
-    }
+        },
+      ],
+    });
 
     return config;
   },

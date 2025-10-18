@@ -1,9 +1,10 @@
 /** @type {import('tailwindcss').Config} */
 export default {
   content: [
-    "./src/**/*.{html,ts}",
-    "./dist/**/*.{js,ts,html}",
-    "./.storybook/**/*.{js,ts,tsx}"
+    './src/**/*.{html,ts}',
+    './dist/**/*.{js,ts,html}',
+    './.storybook/**/*.{js,ts,tsx}',
+    './src/app/**/*.{html,ts,tsx,js,jsx}',
   ],
   darkMode: 'class', // Enable class-based dark mode
   theme: {
@@ -48,4 +49,4 @@ export default {
     },
   },
   plugins: [],
-}
+};
