@@ -86,6 +86,7 @@ Don't forget to import the component styles in your `src/styles.css`:
 - **[🎨 Component Development](docs/COMPONENTS.md)** - Creating components, patterns, best practices
 - **[🧪 Testing Guide](docs/TESTING.md)** - Testing strategy, Jest, test patterns
 - **[📖 Storybook Guide](docs/STORYBOOK.md)** - Component documentation, stories, deployment
+- **[🎨 Design System](docs/DESIGN.md)** - Color palette, design tokens, styling guidelines
 
 ## 🛠️ Technology Stack
 
