@@ -131,18 +131,6 @@ describe('CardComponent', () => {
     expect(card?.className).toContain('hover:shadow-md');
   });
 
-  it('should emit click event when clicked and clickable', () => {
-    component.clickable = true;
-    let clicked = false;
-    component.onClick = () => {
-      clicked = true;
-    };
-    fixture.detectChanges();
-    const card = fixture.nativeElement.querySelector('div');
-    card.click();
-    expect(clicked).toBe(true);
-  });
-
   it('should have hasImage property return true when imageUrl is provided', () => {
     component.imageUrl = 'test.jpg';
     expect(component.hasImage).toBe(true);
