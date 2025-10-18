@@ -32,12 +32,10 @@ export class ButtonComponent {
     };
 
     const variantClasses = {
-      primary: 'bg-ds-text-primary text-ds-bg-primary hover:opacity-90',
-      secondary:
-        'bg-ds-bg-tertiary text-ds-text-primary hover:bg-ds-bg-elevated',
-      outline:
-        'border border-ds-border text-ds-text-primary bg-transparent hover:bg-ds-bg-secondary',
-      ghost: 'text-ds-text-primary bg-transparent hover:bg-ds-bg-secondary',
+      primary: 'border-0',
+      secondary: 'border-0',
+      outline: 'border bg-transparent',
+      ghost: 'bg-transparent border-0',
     };
 
     const disabledClasses = 'opacity-50 cursor-not-allowed';
@@ -45,5 +43,22 @@ export class ButtonComponent {
     const widthClasses = this.fullWidth ? 'w-full' : '';
 
     return `${baseClasses} ${sizeClasses[this.size]} ${variantClasses[this.variant]} ${this.disabled ? disabledClasses : ''} ${widthClasses}`.trim();
+  }
+
+  get buttonStyle(): { [key: string]: string } {
+    if (this.variant === 'primary') {
+      return {
+        backgroundColor: '#1A1A1A',
+        color: '#FFFFFF',
+      };
+    }
+    if (this.variant === 'secondary') {
+      return {
+        backgroundColor: '#F7F7F8',
+        color: '#0A0A0A',
+        border: '1px solid #E4E4E7',
+      };
+    }
+    return {};
   }
 }

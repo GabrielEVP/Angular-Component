@@ -2,14 +2,14 @@
 
 :root {
   --light-bg-primary: #ffffff;
-  --light-bg-secondary: #fafbfc;
-  --light-bg-tertiary: #f5f7fa;
-  --light-bg-elevated: #ffffff;
-  --light-border: #e1e4e8;
-  --light-border-hover: #d1d5da;
-  --light-text-primary: #24292e;
-  --light-text-secondary: #586069;
-  --light-text-tertiary: #959da5;
+  --light-bg-secondary: #f7f7f8;
+  --light-bg-tertiary: #eeeeef;
+  --light-bg-elevated: #fafafa;
+  --light-border: #e4e4e7;
+  --light-border-hover: #cccccd;
+  --light-text-primary: #0a0a0a;
+  --light-text-secondary: #555555;
+  --light-text-tertiary: #888888;
 
   --dark-bg-primary: #000000;
   --dark-bg-secondary: #0e0e0e;
@@ -21,21 +21,32 @@
   --dark-text-secondary: #e0e0e0;
   --dark-text-tertiary: #a0a0a0;
 
-  --success-light: #0d9488;
+  --success-light: #2e7d32;
   --success-dark: #14b8a6;
-  --error-light: #dc2626;
+  --error-light: #d32f2f;
   --error-dark: #ef4444;
   --warning-light: #ea580c;
   --warning-dark: #fb923c;
   --info-light: #0284c7;
   --info-dark: #38bdf8;
 
-  --hover-light: rgba(0, 0, 0, 0.04);
+  --hover-light: rgba(46, 46, 46, 0.1);
   --hover-dark: rgba(255, 255, 255, 0.08);
-  --active-light: rgba(0, 0, 0, 0.08);
+  --active-light: #2e2e2e;
   --active-dark: rgba(255, 255, 255, 0.12);
-  --focus-light: #0284c7;
+  --focus-light: #1a1a1a;
   --focus-dark: #38bdf8;
+
+  --accent-light: #1a1a1a;
+  --accent-dark: #ffffff;
+
+  --primary-light: #1a1a1a;
+  --primary-dark: #ffffff;
+  --primary-text-light: #ffffff;
+  --primary-text-dark: #1a1a1a;
+
+  --tertiary-light: #eeeeef;
+  --tertiary-dark: #1d1d1d;
 
   --shadow-light:
     0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
@@ -71,6 +82,10 @@
   --ds-hover: var(--hover-dark);
   --ds-active: var(--active-dark);
   --ds-focus: var(--focus-dark);
+  --ds-accent: var(--accent-dark);
+  --ds-primary: var(--primary-dark);
+  --ds-primary-text: var(--primary-text-dark);
+  --ds-tertiary: var(--tertiary-dark);
 
   --ds-shadow: var(--shadow-dark);
   --ds-shadow-md: var(--shadow-md-dark);
@@ -98,6 +113,10 @@
   --ds-hover: var(--hover-light);
   --ds-active: var(--active-light);
   --ds-focus: var(--focus-light);
+  --ds-accent: var(--accent-light);
+  --ds-primary: var(--primary-light);
+  --ds-primary-text: var(--primary-text-light);
+  --ds-tertiary: var(--tertiary-light);
 
   --ds-shadow: var(--shadow-light);
   --ds-shadow-md: var(--shadow-md-light);
