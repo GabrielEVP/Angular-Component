@@ -11,30 +11,30 @@ const meta: Meta<BadgeComponent> = {
         component: `
 # Cashly Badge Component
 
-Componente de insignia (badge) minimalista y elegante para mostrar etiquetas, contadores y estados.
+Minimalist and elegant badge component for displaying labels, counters and states.
 
-## Uso
+## Usage
 
 \`\`\`html
 <cashly-badge
-  text="Nuevo"
+  text="New"
   variant="default"
   size="md"
   [rounded]="true">
 </cashly-badge>
 \`\`\`
 
-## Características
+## Features
 
-- **Variantes**: Default (negro), Secondary (gris), Outline, Destructive (rojo), Success (verde)
-- **Tamaños**: Small (sm), Medium (md), Large (lg)
-- **Formas**: Rectangular con bordes redondeados o completamente redondo
-- **Punto decorativo**: Opción de agregar un punto de color
-- **Transiciones**: Animaciones suaves de color
+- **Variants**: Default (black), Secondary (gray), Outline, Destructive (red), Success (green)
+- **Sizes**: Small (sm), Medium (md), Large (lg)
+- **Shapes**: Rectangular with rounded edges or fully rounded
+- **Decorative dot**: Option to add a colored dot
+- **Transitions**: Smooth color animations
 
-## Diseño
+## Design
 
-Diseño minimalista enfocado en claridad visual y versatilidad.
+Minimalist design focused on visual clarity and versatility.
         `,
       },
     },
@@ -43,25 +43,25 @@ Diseño minimalista enfocado en claridad visual y versatilidad.
   argTypes: {
     text: {
       control: { type: 'text' },
-      description: 'Texto del badge',
+      description: 'Badge text',
     },
     variant: {
       control: { type: 'select' },
       options: ['default', 'secondary', 'outline', 'destructive', 'success'],
-      description: 'Variante visual del badge',
+      description: 'Badge visual variant',
     },
     size: {
       control: { type: 'select' },
       options: ['sm', 'md', 'lg'],
-      description: 'Tamaño del badge',
+      description: 'Badge size',
     },
     rounded: {
       control: { type: 'boolean' },
-      description: 'Badge completamente redondeado',
+      description: 'Fully rounded badge',
     },
     dot: {
       control: { type: 'boolean' },
-      description: 'Mostrar punto decorativo',
+      description: 'Show decorative dot',
     },
   },
 };
@@ -80,7 +80,7 @@ export const Default: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Badge por defecto con fondo negro.',
+        story: 'Default badge with black background.',
       },
     },
   },
@@ -88,7 +88,7 @@ export const Default: Story = {
 
 export const Secondary: Story = {
   args: {
-    text: 'Secundario',
+    text: 'Secondary',
     variant: 'secondary',
     size: 'md',
     rounded: false,
@@ -97,7 +97,7 @@ export const Secondary: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Badge secundario con fondo gris.',
+        story: 'Secondary badge with gray background.',
       },
     },
   },
@@ -114,7 +114,7 @@ export const Outline: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Badge con borde negro y fondo transparente.',
+        story: 'Badge with black border and transparent background.',
       },
     },
   },
@@ -131,7 +131,7 @@ export const Destructive: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Badge destructivo con fondo rojo para errores o acciones peligrosas.',
+        story: 'Destructive badge with red background for errors or dangerous actions.',
       },
     },
   },
@@ -139,7 +139,7 @@ export const Destructive: Story = {
 
 export const Success: Story = {
   args: {
-    text: 'Éxito',
+    text: 'Success',
     variant: 'success',
     size: 'md',
     rounded: false,
@@ -148,7 +148,7 @@ export const Success: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Badge de éxito con fondo verde.',
+        story: 'Success badge with green background.',
       },
     },
   },
@@ -156,7 +156,7 @@ export const Success: Story = {
 
 export const Small: Story = {
   args: {
-    text: 'Pequeño',
+    text: 'Small',
     variant: 'default',
     size: 'sm',
     rounded: false,
@@ -165,7 +165,7 @@ export const Small: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Badge en tamaño pequeño.',
+        story: 'Badge in small size.',
       },
     },
   },
@@ -173,7 +173,7 @@ export const Small: Story = {
 
 export const Large: Story = {
   args: {
-    text: 'Grande',
+    text: 'Large',
     variant: 'default',
     size: 'lg',
     rounded: false,
@@ -182,7 +182,7 @@ export const Large: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Badge en tamaño grande.',
+        story: 'Badge in large size.',
       },
     },
   },
@@ -190,7 +190,7 @@ export const Large: Story = {
 
 export const Rounded: Story = {
   args: {
-    text: 'Redondeado',
+    text: 'Rounded',
     variant: 'default',
     size: 'md',
     rounded: true,
@@ -199,7 +199,7 @@ export const Rounded: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Badge completamente redondeado (pill-shaped).',
+        story: 'Fully rounded badge (pill-shaped).',
       },
     },
   },
@@ -207,7 +207,7 @@ export const Rounded: Story = {
 
 export const WithDot: Story = {
   args: {
-    text: 'Con punto',
+    text: 'With dot',
     variant: 'default',
     size: 'md',
     rounded: false,
@@ -216,7 +216,7 @@ export const WithDot: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Badge con punto decorativo.',
+        story: 'Badge with decorative dot.',
       },
     },
   },
@@ -233,7 +233,7 @@ export const Counter: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Badge usado como contador de notificaciones.',
+        story: 'Badge used as notification counter.',
       },
     },
   },
@@ -241,7 +241,7 @@ export const Counter: Story = {
 
 export const Status: Story = {
   args: {
-    text: 'Activo',
+    text: 'Active',
     variant: 'success',
     size: 'sm',
     rounded: true,
@@ -250,7 +250,7 @@ export const Status: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Badge de estado con punto indicador.',
+        story: 'Status badge with indicator dot.',
       },
     },
   },

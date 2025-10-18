@@ -11,14 +11,14 @@ const meta: Meta<DropdownComponent> = {
         component: `
 # Cashly Dropdown Component
 
-Componente de menú desplegable minimalista para mostrar opciones y acciones contextuales.
+Minimalist dropdown menu component for displaying contextual options and actions.
 
-## Uso
+## Usage
 
 \`\`\`html
 <cashly-dropdown
   [items]="menuItems"
-  triggerText="Opciones"
+  triggerText="Options"
   position="right"
   (itemClick)="handleItemClick($event)">
 </cashly-dropdown>
@@ -26,24 +26,24 @@ Componente de menú desplegable minimalista para mostrar opciones y acciones con
 
 \`\`\`typescript
 menuItems = [
-  { label: 'Editar', value: 'edit', icon: '✏️' },
-  { label: 'Eliminar', value: 'delete', icon: '🗑️', danger: true },
+  { label: 'Edit', value: 'edit', icon: '✏️' },
+  { label: 'Delete', value: 'delete', icon: '🗑️', danger: true },
   { separator: true },
-  { label: 'Configuración', value: 'settings' }
+  { label: 'Settings', value: 'settings' }
 ];
 \`\`\`
 
-## Características
+## Features
 
-- **Posiciones**: Left, Right
-- **Items**: Soporte para íconos, estados deshabilitados, separadores
-- **Acciones peligrosas**: Estilo especial para acciones destructivas
-- **Estados**: Normal, Disabled
-- **Eventos**: Emite evento al hacer clic en un item
+- **Positions**: Left, Right
+- **Items**: Support for icons, disabled states, separators
+- **Dangerous actions**: Special styling for destructive actions
+- **States**: Normal, Disabled
+- **Events**: Emits event on item click
 
-## Diseño
+## Design
 
-Diseño minimalista enfocado en claridad y facilidad de uso.
+Minimalist design focused on clarity and ease of use.
         `,
       },
     },
@@ -52,20 +52,20 @@ Diseño minimalista enfocado en claridad y facilidad de uso.
   argTypes: {
     items: {
       control: { type: 'object' },
-      description: 'Array de items del menú',
+      description: 'Array of menu items',
     },
     triggerText: {
       control: { type: 'text' },
-      description: 'Texto del botón disparador',
+      description: 'Trigger button text',
     },
     position: {
       control: { type: 'select' },
       options: ['left', 'right'],
-      description: 'Posición del menú desplegable',
+      description: 'Dropdown menu position',
     },
     disabled: {
       control: { type: 'boolean' },
-      description: 'Estado deshabilitado',
+      description: 'Disabled state',
     },
   },
 };
@@ -76,18 +76,18 @@ type Story = StoryObj<DropdownComponent>;
 export const Default: Story = {
   args: {
     items: [
-      { label: 'Perfil', value: 'profile' },
-      { label: 'Configuración', value: 'settings' },
-      { label: 'Cerrar sesión', value: 'logout' },
+      { label: 'Profile', value: 'profile' },
+      { label: 'Settings', value: 'settings' },
+      { label: 'Logout', value: 'logout' },
     ],
-    triggerText: 'Menú',
+    triggerText: 'Menu',
     position: 'right',
     disabled: false,
   },
   parameters: {
     docs: {
       description: {
-        story: 'Dropdown básico con opciones simples.',
+        story: 'Basic dropdown with simple options.',
       },
     },
   },
@@ -96,19 +96,19 @@ export const Default: Story = {
 export const WithIcons: Story = {
   args: {
     items: [
-      { label: 'Editar', value: 'edit', icon: '✏️' },
-      { label: 'Duplicar', value: 'duplicate', icon: '📋' },
-      { label: 'Compartir', value: 'share', icon: '🔗' },
-      { label: 'Eliminar', value: 'delete', icon: '🗑️' },
+      { label: 'Edit', value: 'edit', icon: '✏️' },
+      { label: 'Duplicate', value: 'duplicate', icon: '📋' },
+      { label: 'Share', value: 'share', icon: '🔗' },
+      { label: 'Delete', value: 'delete', icon: '🗑️' },
     ],
-    triggerText: 'Acciones',
+    triggerText: 'Actions',
     position: 'right',
     disabled: false,
   },
   parameters: {
     docs: {
       description: {
-        story: 'Dropdown con íconos en cada opción.',
+        story: 'Dropdown with icons on each option.',
       },
     },
   },
@@ -117,22 +117,22 @@ export const WithIcons: Story = {
 export const WithSeparators: Story = {
   args: {
     items: [
-      { label: 'Nuevo archivo', value: 'new-file' },
-      { label: 'Nueva carpeta', value: 'new-folder' },
+      { label: 'New file', value: 'new-file' },
+      { label: 'New folder', value: 'new-folder' },
       { separator: true },
-      { label: 'Abrir', value: 'open' },
-      { label: 'Guardar', value: 'save' },
+      { label: 'Open', value: 'open' },
+      { label: 'Save', value: 'save' },
       { separator: true },
-      { label: 'Salir', value: 'exit' },
+      { label: 'Exit', value: 'exit' },
     ],
-    triggerText: 'Archivo',
+    triggerText: 'File',
     position: 'right',
     disabled: false,
   },
   parameters: {
     docs: {
       description: {
-        story: 'Dropdown con separadores para agrupar opciones relacionadas.',
+        story: 'Dropdown with separators to group related options.',
       },
     },
   },
@@ -141,20 +141,20 @@ export const WithSeparators: Story = {
 export const WithDisabledItems: Story = {
   args: {
     items: [
-      { label: 'Cortar', value: 'cut', disabled: true },
-      { label: 'Copiar', value: 'copy' },
-      { label: 'Pegar', value: 'paste', disabled: true },
+      { label: 'Cut', value: 'cut', disabled: true },
+      { label: 'Copy', value: 'copy' },
+      { label: 'Paste', value: 'paste', disabled: true },
       { separator: true },
-      { label: 'Seleccionar todo', value: 'select-all' },
+      { label: 'Select all', value: 'select-all' },
     ],
-    triggerText: 'Editar',
+    triggerText: 'Edit',
     position: 'right',
     disabled: false,
   },
   parameters: {
     docs: {
       description: {
-        story: 'Dropdown con algunas opciones deshabilitadas.',
+        story: 'Dropdown with some disabled options.',
       },
     },
   },
@@ -163,19 +163,19 @@ export const WithDisabledItems: Story = {
 export const WithDangerAction: Story = {
   args: {
     items: [
-      { label: 'Ver detalles', value: 'view' },
-      { label: 'Editar', value: 'edit' },
+      { label: 'View details', value: 'view' },
+      { label: 'Edit', value: 'edit' },
       { separator: true },
-      { label: 'Eliminar permanentemente', value: 'delete', icon: '⚠️', danger: true },
+      { label: 'Delete permanently', value: 'delete', icon: '⚠️', danger: true },
     ],
-    triggerText: 'Opciones',
+    triggerText: 'Options',
     position: 'right',
     disabled: false,
   },
   parameters: {
     docs: {
       description: {
-        story: 'Dropdown con acción peligrosa destacada en rojo.',
+        story: 'Dropdown with dangerous action highlighted in red.',
       },
     },
   },
@@ -184,18 +184,18 @@ export const WithDangerAction: Story = {
 export const PositionLeft: Story = {
   args: {
     items: [
-      { label: 'Opción 1', value: '1' },
-      { label: 'Opción 2', value: '2' },
-      { label: 'Opción 3', value: '3' },
+      { label: 'Option 1', value: '1' },
+      { label: 'Option 2', value: '2' },
+      { label: 'Option 3', value: '3' },
     ],
-    triggerText: 'Menú',
+    triggerText: 'Menu',
     position: 'left',
     disabled: false,
   },
   parameters: {
     docs: {
       description: {
-        story: 'Dropdown alineado a la izquierda.',
+        story: 'Dropdown aligned to the left.',
       },
     },
   },
@@ -204,17 +204,17 @@ export const PositionLeft: Story = {
 export const Disabled: Story = {
   args: {
     items: [
-      { label: 'Opción 1', value: '1' },
-      { label: 'Opción 2', value: '2' },
+      { label: 'Option 1', value: '1' },
+      { label: 'Option 2', value: '2' },
     ],
-    triggerText: 'Deshabilitado',
+    triggerText: 'Disabled',
     position: 'right',
     disabled: true,
   },
   parameters: {
     docs: {
       description: {
-        story: 'Dropdown en estado deshabilitado.',
+        story: 'Dropdown in disabled state.',
       },
     },
   },
@@ -223,20 +223,20 @@ export const Disabled: Story = {
 export const UserMenu: Story = {
   args: {
     items: [
-      { label: 'Mi cuenta', value: 'account', icon: '👤' },
-      { label: 'Configuración', value: 'settings', icon: '⚙️' },
+      { label: 'My account', value: 'account', icon: '👤' },
+      { label: 'Settings', value: 'settings', icon: '⚙️' },
       { separator: true },
-      { label: 'Ayuda', value: 'help', icon: '❓' },
-      { label: 'Cerrar sesión', value: 'logout', icon: '🚪' },
+      { label: 'Help', value: 'help', icon: '❓' },
+      { label: 'Logout', value: 'logout', icon: '🚪' },
     ],
-    triggerText: 'Usuario',
+    triggerText: 'User',
     position: 'right',
     disabled: false,
   },
   parameters: {
     docs: {
       description: {
-        story: 'Ejemplo de menú de usuario completo.',
+        story: 'Complete user menu example.',
       },
     },
   },

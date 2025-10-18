@@ -42,13 +42,13 @@
       <input
         type="text"
         [(ngModel)]="searchTerm"
-        placeholder="Buscar..."
+        placeholder="Search..."
         class="w-full px-3 py-2 text-sm border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-gray-500"
       />
     </div>
     } @if (filteredOptions.length === 0) {
     <div class="px-4 py-3 text-sm text-gray-500 text-center">
-      No se encontraron resultados
+      No results found
     </div>
     } @else {
     <div class="py-1">

@@ -11,30 +11,30 @@ const meta: Meta<DividerComponent> = {
         component: `
 # Cashly Divider Component
 
-Componente de divisor minimalista para separar secciones de contenido visual o semánticamente.
+Minimalist divider component for separating content sections visually or semantically.
 
-## Uso
+## Usage
 
 \`\`\`html
 <cashly-divider
   orientation="horizontal"
-  label="O"
+  label="OR"
   labelPosition="center"
   thickness="thin">
 </cashly-divider>
 \`\`\`
 
-## Características
+## Features
 
-- **Orientaciones**: Horizontal, Vertical
-- **Grosores**: Thin (delgado), Medium (medio), Thick (grueso)
-- **Etiquetas**: Soporte para texto opcional
-- **Posiciones de etiqueta**: Left, Center, Right
-- **Versátil**: Útil para separar contenido y secciones
+- **Orientations**: Horizontal, Vertical
+- **Thicknesses**: Thin, Medium, Thick
+- **Labels**: Support for optional text
+- **Label positions**: Left, Center, Right
+- **Versatile**: Useful for separating content and sections
 
-## Diseño
+## Design
 
-Diseño minimalista con líneas sutiles en gris para separación visual elegante.
+Minimalist design with subtle gray lines for elegant visual separation.
         `,
       },
     },
@@ -44,21 +44,21 @@ Diseño minimalista con líneas sutiles en gris para separación visual elegante
     orientation: {
       control: { type: 'select' },
       options: ['horizontal', 'vertical'],
-      description: 'Orientación del divisor',
+      description: 'Divider orientation',
     },
     label: {
       control: { type: 'text' },
-      description: 'Texto opcional para el divisor',
+      description: 'Optional text for divider',
     },
     labelPosition: {
       control: { type: 'select' },
       options: ['left', 'center', 'right'],
-      description: 'Posición de la etiqueta',
+      description: 'Label position',
     },
     thickness: {
       control: { type: 'select' },
       options: ['thin', 'medium', 'thick'],
-      description: 'Grosor del divisor',
+      description: 'Divider thickness',
     },
   },
 };
@@ -76,7 +76,7 @@ export const Horizontal: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Divisor horizontal básico sin etiqueta.',
+        story: 'Basic horizontal divider without label.',
       },
     },
   },
@@ -92,7 +92,7 @@ export const WithCenteredLabel: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Divisor horizontal con etiqueta centrada.',
+        story: 'Horizontal divider with centered label.',
       },
     },
   },
@@ -101,14 +101,14 @@ export const WithCenteredLabel: Story = {
 export const WithLeftLabel: Story = {
   args: {
     orientation: 'horizontal',
-    label: 'Sección',
+    label: 'Section',
     labelPosition: 'left',
     thickness: 'thin',
   },
   parameters: {
     docs: {
       description: {
-        story: 'Divisor horizontal con etiqueta alineada a la izquierda.',
+        story: 'Horizontal divider with left-aligned label.',
       },
     },
   },
@@ -117,14 +117,14 @@ export const WithLeftLabel: Story = {
 export const WithRightLabel: Story = {
   args: {
     orientation: 'horizontal',
-    label: 'Fin',
+    label: 'End',
     labelPosition: 'right',
     thickness: 'thin',
   },
   parameters: {
     docs: {
       description: {
-        story: 'Divisor horizontal con etiqueta alineada a la derecha.',
+        story: 'Horizontal divider with right-aligned label.',
       },
     },
   },
@@ -140,7 +140,7 @@ export const Thin: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Divisor delgado (1px).',
+        story: 'Thin divider (1px).',
       },
     },
   },
@@ -156,7 +156,7 @@ export const Medium: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Divisor de grosor medio.',
+        story: 'Medium thickness divider.',
       },
     },
   },
@@ -172,7 +172,7 @@ export const Thick: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Divisor grueso.',
+        story: 'Thick divider.',
       },
     },
   },
@@ -188,7 +188,7 @@ export const Vertical: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Divisor vertical básico. Útil para separar elementos en layouts horizontales.',
+        story: 'Basic vertical divider. Useful for separating elements in horizontal layouts.',
       },
     },
   },
@@ -204,7 +204,7 @@ export const VerticalMedium: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Divisor vertical con grosor medio.',
+        story: 'Vertical divider with medium thickness.',
       },
     },
   },
@@ -213,14 +213,14 @@ export const VerticalMedium: Story = {
 export const SectionSeparator: Story = {
   args: {
     orientation: 'horizontal',
-    label: 'Continuar con',
+    label: 'Continue with',
     labelPosition: 'center',
     thickness: 'thin',
   },
   parameters: {
     docs: {
       description: {
-        story: 'Divisor usado para separar secciones con texto descriptivo.',
+        story: 'Divider used to separate sections with descriptive text.',
       },
     },
   },

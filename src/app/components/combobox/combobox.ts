@@ -23,7 +23,7 @@ export interface ComboboxOption {
 })
 export class ComboboxComponent implements ControlValueAccessor {
   @Input() options: ComboboxOption[] = [];
-  @Input() placeholder: string = 'Seleccionar...';
+  @Input() placeholder: string = 'Select...';
   @Input() disabled: boolean = false;
   @Input() searchable: boolean = true;
 

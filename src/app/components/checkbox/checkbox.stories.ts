@@ -11,29 +11,29 @@ const meta: Meta<CheckboxComponent> = {
         component: `
 # Cashly Checkbox Component
 
-Componente de casilla de verificación (checkbox) minimalista con soporte para estados indeterminado y deshabilitado.
+Minimalist checkbox component with support for indeterminate and disabled states.
 
-## Uso
+## Usage
 
 \`\`\`html
 <cashly-checkbox
-  label="Acepto los términos y condiciones"
+  label="I accept the terms and conditions"
   [checked]="true"
   size="md">
 </cashly-checkbox>
 \`\`\`
 
-## Características
+## Features
 
-- **Tamaños**: Small (sm), Medium (md), Large (lg)
-- **Estados**: Normal, Checked, Indeterminate, Disabled
-- **Forms**: Compatible con Angular Reactive Forms (ControlValueAccessor)
-- **Etiquetas**: Soporte para texto de etiqueta
-- **Accesibilidad**: Focus rings y estados de teclado
+- **Sizes**: Small (sm), Medium (md), Large (lg)
+- **States**: Normal, Checked, Indeterminate, Disabled
+- **Forms**: Compatible with Angular Reactive Forms (ControlValueAccessor)
+- **Labels**: Support for label text
+- **Accessibility**: Focus rings and keyboard states
 
-## Diseño
+## Design
 
-Diseño minimalista con fondo negro cuando está marcado, enfocado en claridad y usabilidad.
+Minimalist design with black background when checked, focused on clarity and usability.
         `,
       },
     },
@@ -42,24 +42,24 @@ Diseño minimalista con fondo negro cuando está marcado, enfocado en claridad y
   argTypes: {
     label: {
       control: { type: 'text' },
-      description: 'Texto de la etiqueta',
+      description: 'Label text',
     },
     checked: {
       control: { type: 'boolean' },
-      description: 'Estado marcado',
+      description: 'Checked state',
     },
     indeterminate: {
       control: { type: 'boolean' },
-      description: 'Estado indeterminado',
+      description: 'Indeterminate state',
     },
     disabled: {
       control: { type: 'boolean' },
-      description: 'Estado deshabilitado',
+      description: 'Disabled state',
     },
     size: {
       control: { type: 'select' },
       options: ['sm', 'md', 'lg'],
-      description: 'Tamaño del checkbox',
+      description: 'Checkbox size',
     },
   },
 };
@@ -69,7 +69,7 @@ type Story = StoryObj<CheckboxComponent>;
 
 export const Default: Story = {
   args: {
-    label: 'Checkbox por defecto',
+    label: 'Default checkbox',
     checked: false,
     indeterminate: false,
     disabled: false,
@@ -78,7 +78,7 @@ export const Default: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Checkbox por defecto sin marcar.',
+        story: 'Default unchecked checkbox.',
       },
     },
   },
@@ -86,7 +86,7 @@ export const Default: Story = {
 
 export const Checked: Story = {
   args: {
-    label: 'Checkbox marcado',
+    label: 'Checked checkbox',
     checked: true,
     indeterminate: false,
     disabled: false,
@@ -95,7 +95,7 @@ export const Checked: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Checkbox en estado marcado.',
+        story: 'Checkbox in checked state.',
       },
     },
   },
@@ -103,7 +103,7 @@ export const Checked: Story = {
 
 export const Indeterminate: Story = {
   args: {
-    label: 'Checkbox indeterminado',
+    label: 'Indeterminate checkbox',
     checked: false,
     indeterminate: true,
     disabled: false,
@@ -112,7 +112,7 @@ export const Indeterminate: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Checkbox en estado indeterminado, útil para selección parcial.',
+        story: 'Checkbox in indeterminate state, useful for partial selection.',
       },
     },
   },
@@ -120,7 +120,7 @@ export const Indeterminate: Story = {
 
 export const Disabled: Story = {
   args: {
-    label: 'Checkbox deshabilitado',
+    label: 'Disabled checkbox',
     checked: false,
     indeterminate: false,
     disabled: true,
@@ -129,7 +129,7 @@ export const Disabled: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Checkbox en estado deshabilitado.',
+        story: 'Checkbox in disabled state.',
       },
     },
   },
@@ -137,7 +137,7 @@ export const Disabled: Story = {
 
 export const DisabledChecked: Story = {
   args: {
-    label: 'Checkbox deshabilitado marcado',
+    label: 'Disabled checked checkbox',
     checked: true,
     indeterminate: false,
     disabled: true,
@@ -146,7 +146,7 @@ export const DisabledChecked: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Checkbox marcado en estado deshabilitado.',
+        story: 'Checked checkbox in disabled state.',
       },
     },
   },
@@ -154,7 +154,7 @@ export const DisabledChecked: Story = {
 
 export const Small: Story = {
   args: {
-    label: 'Checkbox pequeño',
+    label: 'Small checkbox',
     checked: false,
     indeterminate: false,
     disabled: false,
@@ -163,7 +163,7 @@ export const Small: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Checkbox en tamaño pequeño.',
+        story: 'Checkbox in small size.',
       },
     },
   },
@@ -171,7 +171,7 @@ export const Small: Story = {
 
 export const Large: Story = {
   args: {
-    label: 'Checkbox grande',
+    label: 'Large checkbox',
     checked: false,
     indeterminate: false,
     disabled: false,
@@ -180,7 +180,7 @@ export const Large: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Checkbox en tamaño grande.',
+        story: 'Checkbox in large size.',
       },
     },
   },
@@ -197,7 +197,7 @@ export const WithoutLabel: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Checkbox sin etiqueta de texto.',
+        story: 'Checkbox without text label.',
       },
     },
   },
@@ -205,7 +205,7 @@ export const WithoutLabel: Story = {
 
 export const LongLabel: Story = {
   args: {
-    label: 'He leído y acepto los términos y condiciones, la política de privacidad y el tratamiento de mis datos personales',
+    label: 'I have read and accept the terms and conditions, privacy policy and the processing of my personal data',
     checked: false,
     indeterminate: false,
     disabled: false,
@@ -215,7 +215,7 @@ export const LongLabel: Story = {
     layout: 'padded',
     docs: {
       description: {
-        story: 'Checkbox con etiqueta larga que se ajusta al ancho disponible.',
+        story: 'Checkbox with long label that adjusts to available width.',
       },
     },
   },

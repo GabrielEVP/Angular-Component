@@ -17,8 +17,8 @@ A versatile alert component for displaying important messages with different var
 
 \`\`\`html
 <cashly-alert
-  title="Título del Alert"
-  message="Mensaje del alert"
+  title="Alert Title"
+  message="Alert message"
   variant="default"
   [dismissible]="true">
 </cashly-alert>
@@ -69,8 +69,8 @@ type Story = StoryObj<AlertComponent>;
 
 export const Default: Story = {
   args: {
-    title: 'Información',
-    message: 'Este es un mensaje informativo general.',
+    title: 'Information',
+    message: 'This is a general informational message.',
     variant: 'default',
     dismissible: false,
     icon: true,
@@ -78,7 +78,7 @@ export const Default: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Alert con estilo por defecto para mensajes informativos.',
+        story: 'Alert with default style for informational messages.',
       },
     },
   },
@@ -87,7 +87,7 @@ export const Default: Story = {
 export const Error: Story = {
   args: {
     title: 'Error',
-    message: 'Ha ocurrido un error. Por favor, intenta nuevamente.',
+    message: 'An error has occurred. Please try again.',
     variant: 'error',
     dismissible: false,
     icon: true,
@@ -95,7 +95,7 @@ export const Error: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Alert de error para mostrar mensajes de error.',
+        story: 'Error alert for displaying error messages.',
       },
     },
   },
@@ -103,8 +103,8 @@ export const Error: Story = {
 
 export const Warning: Story = {
   args: {
-    title: 'Advertencia',
-    message: 'Esta acción puede tener consecuencias. Procede con cuidado.',
+    title: 'Warning',
+    message: 'This action may have consequences. Proceed with caution.',
     variant: 'warning',
     dismissible: false,
     icon: true,
@@ -112,7 +112,7 @@ export const Warning: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Alert de advertencia para mensajes de precaución.',
+        story: 'Warning alert for cautionary messages.',
       },
     },
   },
@@ -120,8 +120,8 @@ export const Warning: Story = {
 
 export const Success: Story = {
   args: {
-    title: 'Éxito',
-    message: 'La operación se completó exitosamente.',
+    title: 'Success',
+    message: 'The operation completed successfully.',
     variant: 'success',
     dismissible: false,
     icon: true,
@@ -129,7 +129,7 @@ export const Success: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Alert de éxito para confirmar operaciones exitosas.',
+        story: 'Success alert to confirm successful operations.',
       },
     },
   },
@@ -137,8 +137,8 @@ export const Success: Story = {
 
 export const Dismissible: Story = {
   args: {
-    title: 'Mensaje Dismissible',
-    message: 'Este alert puede ser cerrado por el usuario.',
+    title: 'Dismissible Message',
+    message: 'This alert can be closed by the user.',
     variant: 'default',
     dismissible: true,
     icon: true,
@@ -146,7 +146,7 @@ export const Dismissible: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Alert con botón de cierre.',
+        story: 'Alert with close button.',
       },
     },
   },
@@ -154,8 +154,8 @@ export const Dismissible: Story = {
 
 export const WithoutIcon: Story = {
   args: {
-    title: 'Sin Icono',
-    message: 'Este alert no muestra un icono.',
+    title: 'Without Icon',
+    message: 'This alert does not display an icon.',
     variant: 'default',
     dismissible: false,
     icon: false,
@@ -163,7 +163,7 @@ export const WithoutIcon: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Alert sin icono.',
+        story: 'Alert without icon.',
       },
     },
   },
@@ -171,7 +171,7 @@ export const WithoutIcon: Story = {
 
 export const TitleOnly: Story = {
   args: {
-    title: 'Solo Título',
+    title: 'Title Only',
     message: '',
     variant: 'default',
     dismissible: false,
@@ -180,7 +180,7 @@ export const TitleOnly: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Alert con solo título, sin mensaje.',
+        story: 'Alert with title only, no message.',
       },
     },
   },
@@ -189,7 +189,7 @@ export const TitleOnly: Story = {
 export const MessageOnly: Story = {
   args: {
     title: '',
-    message: 'Solo un mensaje sin título.',
+    message: 'Just a message without title.',
     variant: 'default',
     dismissible: false,
     icon: true,
@@ -197,7 +197,7 @@ export const MessageOnly: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Alert con solo mensaje, sin título.',
+        story: 'Alert with message only, no title.',
       },
     },
   },

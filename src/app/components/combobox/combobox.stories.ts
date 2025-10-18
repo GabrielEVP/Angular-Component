@@ -11,37 +11,37 @@ const meta: Meta<ComboboxComponent> = {
         component: `
 # Cashly Combobox Component
 
-Componente de selección combinada (combobox) con búsqueda integrada y soporte para formularios reactivos.
+Combined selection component (combobox) with integrated search and support for reactive forms.
 
-## Uso
+## Usage
 
 \`\`\`html
 <cashly-combobox
   [options]="countries"
-  placeholder="Seleccionar país..."
+  placeholder="Select country..."
   [searchable]="true">
 </cashly-combobox>
 \`\`\`
 
 \`\`\`typescript
 countries = [
-  { label: 'México', value: 'mx' },
-  { label: 'España', value: 'es' },
+  { label: 'Mexico', value: 'mx' },
+  { label: 'Spain', value: 'es' },
   { label: 'Argentina', value: 'ar' }
 ];
 \`\`\`
 
-## Características
+## Features
 
-- **Búsqueda**: Filtrado en tiempo real de opciones
-- **Forms**: Compatible con Angular Reactive Forms (ControlValueAccessor)
-- **Estados**: Normal, Disabled
-- **Opciones**: Soporte para opciones deshabilitadas
-- **Accesibilidad**: Navegación por teclado y ARIA
+- **Search**: Real-time option filtering
+- **Forms**: Compatible with Angular Reactive Forms (ControlValueAccessor)
+- **States**: Normal, Disabled
+- **Options**: Support for disabled options
+- **Accessibility**: Keyboard navigation and ARIA
 
-## Diseño
+## Design
 
-Diseño minimalista enfocado en usabilidad y experiencia de usuario.
+Minimalist design focused on usability and user experience.
         `,
       },
     },
@@ -50,19 +50,19 @@ Diseño minimalista enfocado en usabilidad y experiencia de usuario.
   argTypes: {
     options: {
       control: { type: 'object' },
-      description: 'Array de opciones del combobox',
+      description: 'Array of combobox options',
     },
     placeholder: {
       control: { type: 'text' },
-      description: 'Texto placeholder cuando no hay selección',
+      description: 'Placeholder text when no selection',
     },
     disabled: {
       control: { type: 'boolean' },
-      description: 'Estado deshabilitado',
+      description: 'Disabled state',
     },
     searchable: {
       control: { type: 'boolean' },
-      description: 'Habilitar búsqueda de opciones',
+      description: 'Enable option search',
     },
   },
 };
@@ -73,20 +73,20 @@ type Story = StoryObj<ComboboxComponent>;
 export const Default: Story = {
   args: {
     options: [
-      { label: 'México', value: 'mx' },
-      { label: 'España', value: 'es' },
+      { label: 'Mexico', value: 'mx' },
+      { label: 'Spain', value: 'es' },
       { label: 'Argentina', value: 'ar' },
       { label: 'Colombia', value: 'co' },
       { label: 'Chile', value: 'cl' },
     ],
-    placeholder: 'Seleccionar país...',
+    placeholder: 'Select country...',
     disabled: false,
     searchable: true,
   },
   parameters: {
     docs: {
       description: {
-        story: 'Combobox por defecto con búsqueda habilitada.',
+        story: 'Default combobox with search enabled.',
       },
     },
   },
@@ -95,18 +95,18 @@ export const Default: Story = {
 export const WithoutSearch: Story = {
   args: {
     options: [
-      { label: 'Opción 1', value: '1' },
-      { label: 'Opción 2', value: '2' },
-      { label: 'Opción 3', value: '3' },
+      { label: 'Option 1', value: '1' },
+      { label: 'Option 2', value: '2' },
+      { label: 'Option 3', value: '3' },
     ],
-    placeholder: 'Seleccionar opción...',
+    placeholder: 'Select option...',
     disabled: false,
     searchable: false,
   },
   parameters: {
     docs: {
       description: {
-        story: 'Combobox sin función de búsqueda.',
+        story: 'Combobox without search functionality.',
       },
     },
   },
@@ -115,17 +115,17 @@ export const WithoutSearch: Story = {
 export const Disabled: Story = {
   args: {
     options: [
-      { label: 'Opción 1', value: '1' },
-      { label: 'Opción 2', value: '2' },
+      { label: 'Option 1', value: '1' },
+      { label: 'Option 2', value: '2' },
     ],
-    placeholder: 'Seleccionar...',
+    placeholder: 'Select...',
     disabled: true,
     searchable: true,
   },
   parameters: {
     docs: {
       description: {
-        story: 'Combobox en estado deshabilitado.',
+        story: 'Combobox in disabled state.',
       },
     },
   },
@@ -134,19 +134,19 @@ export const Disabled: Story = {
 export const WithDisabledOptions: Story = {
   args: {
     options: [
-      { label: 'Disponible 1', value: '1' },
-      { label: 'No disponible', value: '2', disabled: true },
-      { label: 'Disponible 2', value: '3' },
-      { label: 'Agotado', value: '4', disabled: true },
+      { label: 'Available 1', value: '1' },
+      { label: 'Not available', value: '2', disabled: true },
+      { label: 'Available 2', value: '3' },
+      { label: 'Out of stock', value: '4', disabled: true },
     ],
-    placeholder: 'Seleccionar producto...',
+    placeholder: 'Select product...',
     disabled: false,
     searchable: true,
   },
   parameters: {
     docs: {
       description: {
-        story: 'Combobox con algunas opciones deshabilitadas.',
+        story: 'Combobox with some disabled options.',
       },
     },
   },
@@ -172,14 +172,14 @@ export const LongList: Story = {
       { label: 'Belarus', value: 'by' },
       { label: 'Belgium', value: 'be' },
     ],
-    placeholder: 'Buscar país...',
+    placeholder: 'Search country...',
     disabled: false,
     searchable: true,
   },
   parameters: {
     docs: {
       description: {
-        story: 'Combobox con lista larga de opciones, útil para demostrar la búsqueda.',
+        story: 'Combobox with long list of options, useful for demonstrating search.',
       },
     },
   },
@@ -188,22 +188,22 @@ export const LongList: Story = {
 export const Categories: Story = {
   args: {
     options: [
-      { label: 'Electrónica', value: 'electronics' },
-      { label: 'Ropa', value: 'clothing' },
-      { label: 'Hogar y Jardín', value: 'home' },
-      { label: 'Deportes', value: 'sports' },
-      { label: 'Juguetes', value: 'toys' },
-      { label: 'Libros', value: 'books' },
-      { label: 'Alimentos', value: 'food' },
+      { label: 'Electronics', value: 'electronics' },
+      { label: 'Clothing', value: 'clothing' },
+      { label: 'Home and Garden', value: 'home' },
+      { label: 'Sports', value: 'sports' },
+      { label: 'Toys', value: 'toys' },
+      { label: 'Books', value: 'books' },
+      { label: 'Food', value: 'food' },
     ],
-    placeholder: 'Seleccionar categoría...',
+    placeholder: 'Select category...',
     disabled: false,
     searchable: true,
   },
   parameters: {
     docs: {
       description: {
-        story: 'Combobox para selección de categorías.',
+        story: 'Combobox for category selection.',
       },
     },
   },

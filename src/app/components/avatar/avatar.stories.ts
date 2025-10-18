@@ -11,31 +11,31 @@ const meta: Meta<AvatarComponent> = {
         component: `
 # Cashly Avatar Component
 
-Componente de avatar minimalista y elegante con soporte para imágenes, iniciales y estados de presencia.
+Minimalist and elegant avatar component with support for images, initials and presence states.
 
-## Uso
+## Usage
 
 \`\`\`html
 <cashly-avatar
   src="https://example.com/image.jpg"
-  alt="Usuario"
+  alt="User"
   size="md"
   shape="circle"
   status="online">
 </cashly-avatar>
 \`\`\`
 
-## Características
+## Features
 
-- **Tamaños**: Small (sm), Medium (md), Large (lg), Extra Large (xl)
-- **Formas**: Circle, Square
-- **Estados**: Online, Offline, Away, None
-- **Fallback**: Muestra iniciales cuando no hay imagen
-- **Accesibilidad**: Atributos alt para lectores de pantalla
+- **Sizes**: Small (sm), Medium (md), Large (lg), Extra Large (xl)
+- **Shapes**: Circle, Square
+- **States**: Online, Offline, Away, None
+- **Fallback**: Shows initials when no image available
+- **Accessibility**: Alt attributes for screen readers
 
-## Diseño
+## Design
 
-Diseño minimalista enfocado en elegancia y funcionalidad, usando una paleta de colores en escala de grises.
+Minimalist design focused on elegance and functionality, using a grayscale color palette.
         `,
       },
     },
@@ -44,30 +44,30 @@ Diseño minimalista enfocado en elegancia y funcionalidad, usando una paleta de 
   argTypes: {
     src: {
       control: { type: 'text' },
-      description: 'URL de la imagen del avatar',
+      description: 'Avatar image URL',
     },
     alt: {
       control: { type: 'text' },
-      description: 'Texto alternativo para la imagen',
+      description: 'Alternative text for the image',
     },
     fallback: {
       control: { type: 'text' },
-      description: 'Texto para generar iniciales cuando falla la imagen',
+      description: 'Text to generate initials when image fails',
     },
     size: {
       control: { type: 'select' },
       options: ['sm', 'md', 'lg', 'xl'],
-      description: 'Tamaño del avatar',
+      description: 'Avatar size',
     },
     shape: {
       control: { type: 'select' },
       options: ['circle', 'square'],
-      description: 'Forma del avatar',
+      description: 'Avatar shape',
     },
     status: {
       control: { type: 'select' },
       options: ['online', 'offline', 'away', 'none'],
-      description: 'Estado de presencia del usuario',
+      description: 'User presence status',
     },
   },
 };
@@ -78,7 +78,7 @@ type Story = StoryObj<AvatarComponent>;
 export const Default: Story = {
   args: {
     src: 'https://i.pravatar.cc/150?img=1',
-    alt: 'Usuario',
+    alt: 'User',
     fallback: '',
     size: 'md',
     shape: 'circle',
@@ -87,7 +87,7 @@ export const Default: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Avatar por defecto con imagen circular.',
+        story: 'Default avatar with circular image.',
       },
     },
   },
@@ -96,8 +96,8 @@ export const Default: Story = {
 export const WithInitials: Story = {
   args: {
     src: '',
-    alt: 'Juan Pérez',
-    fallback: 'Juan Pérez',
+    alt: 'John Doe',
+    fallback: 'John Doe',
     size: 'md',
     shape: 'circle',
     status: 'none',
@@ -105,7 +105,7 @@ export const WithInitials: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Avatar mostrando iniciales cuando no hay imagen disponible.',
+        story: 'Avatar showing initials when no image is available.',
       },
     },
   },
@@ -114,7 +114,7 @@ export const WithInitials: Story = {
 export const Online: Story = {
   args: {
     src: 'https://i.pravatar.cc/150?img=2',
-    alt: 'Usuario en línea',
+    alt: 'Online user',
     fallback: '',
     size: 'md',
     shape: 'circle',
@@ -123,7 +123,7 @@ export const Online: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Avatar con indicador de estado en línea (verde).',
+        story: 'Avatar with online status indicator (green).',
       },
     },
   },
@@ -132,7 +132,7 @@ export const Online: Story = {
 export const Offline: Story = {
   args: {
     src: 'https://i.pravatar.cc/150?img=3',
-    alt: 'Usuario desconectado',
+    alt: 'Offline user',
     fallback: '',
     size: 'md',
     shape: 'circle',
@@ -141,7 +141,7 @@ export const Offline: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Avatar con indicador de estado desconectado (gris).',
+        story: 'Avatar with offline status indicator (gray).',
       },
     },
   },
@@ -150,7 +150,7 @@ export const Offline: Story = {
 export const Away: Story = {
   args: {
     src: 'https://i.pravatar.cc/150?img=4',
-    alt: 'Usuario ausente',
+    alt: 'Away user',
     fallback: '',
     size: 'md',
     shape: 'circle',
@@ -159,7 +159,7 @@ export const Away: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Avatar con indicador de estado ausente (amarillo).',
+        story: 'Avatar with away status indicator (yellow).',
       },
     },
   },
@@ -168,7 +168,7 @@ export const Away: Story = {
 export const Small: Story = {
   args: {
     src: 'https://i.pravatar.cc/150?img=5',
-    alt: 'Avatar pequeño',
+    alt: 'Small avatar',
     fallback: '',
     size: 'sm',
     shape: 'circle',
@@ -177,7 +177,7 @@ export const Small: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Avatar en tamaño pequeño.',
+        story: 'Avatar in small size.',
       },
     },
   },
@@ -186,7 +186,7 @@ export const Small: Story = {
 export const Large: Story = {
   args: {
     src: 'https://i.pravatar.cc/150?img=6',
-    alt: 'Avatar grande',
+    alt: 'Large avatar',
     fallback: '',
     size: 'lg',
     shape: 'circle',
@@ -195,7 +195,7 @@ export const Large: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Avatar en tamaño grande.',
+        story: 'Avatar in large size.',
       },
     },
   },
@@ -204,7 +204,7 @@ export const Large: Story = {
 export const ExtraLarge: Story = {
   args: {
     src: 'https://i.pravatar.cc/150?img=7',
-    alt: 'Avatar extra grande',
+    alt: 'Extra large avatar',
     fallback: '',
     size: 'xl',
     shape: 'circle',
@@ -213,7 +213,7 @@ export const ExtraLarge: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Avatar en tamaño extra grande con estado en línea.',
+        story: 'Avatar in extra large size with online status.',
       },
     },
   },
@@ -222,7 +222,7 @@ export const ExtraLarge: Story = {
 export const Square: Story = {
   args: {
     src: 'https://i.pravatar.cc/150?img=8',
-    alt: 'Avatar cuadrado',
+    alt: 'Square avatar',
     fallback: '',
     size: 'md',
     shape: 'square',
@@ -231,7 +231,7 @@ export const Square: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Avatar con forma cuadrada.',
+        story: 'Avatar with square shape.',
       },
     },
   },
@@ -240,7 +240,7 @@ export const Square: Story = {
 export const SquareWithStatus: Story = {
   args: {
     src: 'https://i.pravatar.cc/150?img=9',
-    alt: 'Avatar cuadrado con estado',
+    alt: 'Square avatar with status',
     fallback: '',
     size: 'lg',
     shape: 'square',
@@ -249,7 +249,7 @@ export const SquareWithStatus: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Avatar cuadrado grande con indicador de estado en línea.',
+        story: 'Large square avatar with online status indicator.',
       },
     },
   },
