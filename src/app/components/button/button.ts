@@ -32,14 +32,12 @@ export class ButtonComponent {
     };
 
     const variantClasses = {
-      primary:
-        'bg-black text-white hover:bg-gray-800 focus:ring-blue-500 active:bg-gray-900 border-0',
+      primary: 'bg-ds-text-primary text-ds-bg-primary hover:opacity-90',
       secondary:
-        'bg-gray-100 text-gray-900 hover:bg-gray-200 focus:ring-gray-400 active:bg-gray-300 border-0 dark:bg-gray-800 dark:text-white dark:hover:bg-gray-700',
+        'bg-ds-bg-tertiary text-ds-text-primary hover:bg-ds-bg-elevated',
       outline:
-        'border border-gray-300 text-gray-700 bg-transparent hover:bg-gray-50 hover:text-gray-900 focus:ring-blue-500 dark:border-gray-600 dark:text-gray-300 dark:hover:bg-gray-800',
-      ghost:
-        'text-gray-700 bg-transparent hover:bg-gray-100 focus:ring-gray-400 border-0 dark:text-gray-300 dark:hover:bg-gray-800',
+        'border border-ds-border text-ds-text-primary bg-transparent hover:bg-ds-bg-secondary',
+      ghost: 'text-ds-text-primary bg-transparent hover:bg-ds-bg-secondary',
     };
 
     const disabledClasses = 'opacity-50 cursor-not-allowed';
