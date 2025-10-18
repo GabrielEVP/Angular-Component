@@ -1,10 +1,7 @@
 import type { Preview } from '@storybook/angular';
-import { setCompactMode } from '@storybook/addon-docs';
 
 // Import global styles
 import '../src/styles.css';
-
-setCompactMode(true);
 
 const preview: Preview = {
   parameters: {
@@ -36,7 +33,7 @@ const preview: Preview = {
   },
   decorators: [
     (story, context) => {
-      const theme = context.globals.theme || 'dark';
+      const theme = context.globals['theme'] || 'dark';
 
       // Apply theme to document root
       if (typeof document !== 'undefined') {
