@@ -1,8 +1,5 @@
-/* Tailwind CSS v4 imports */
-@import 'tailwindcss';
-
-/* Fallback for compatibility - will be processed by PostCSS */
-@import 'tailwindcss/preflight';
+@tailwind base;
+@tailwind components;
 @tailwind utilities;
 
 /* ========================================
@@ -10,45 +7,54 @@
    ======================================== */
 
 :root {
-  /* Light Mode Colors (Alternative Theme) */
+  /* Light Mode Colors - Professional & Clean */
   --light-bg-primary: #ffffff;
-  --light-bg-secondary: #f8f9fa;
-  --light-bg-tertiary: #f1f3f5;
+  --light-bg-secondary: #fafbfc;
+  --light-bg-tertiary: #f5f7fa;
   --light-bg-elevated: #ffffff;
-  --light-border: #e9ecef;
-  --light-border-hover: #dee2e6;
-  --light-text-primary: #212529;
-  --light-text-secondary: #495057;
-  --light-text-tertiary: #6c757d;
+  --light-border: #e1e4e8;
+  --light-border-hover: #d1d5da;
+  --light-text-primary: #24292e;
+  --light-text-secondary: #586069;
+  --light-text-tertiary: #959da5;
 
-  /* Dark Mode Colors (PRIMARY/DEFAULT) */
-  --dark-bg-primary: #000000; /* color1 - Pure black */
-  --dark-bg-secondary: #0e0e0e; /* color2 - Primary backgrounds */
-  --dark-bg-tertiary: #1d1d1d; /* color3 - Secondary backgrounds, cards */
-  --dark-bg-elevated: #2b2b2b; /* color4 - Elevated surfaces, hover states */
-  --dark-border: #393939; /* color5 - Borders, dividers, subtle accents */
-  --dark-border-hover: #4a4a4a;
-  --dark-text-primary: #ffffff;
-  --dark-text-secondary: #e0e0e0;
-  --dark-text-tertiary: #a0a0a0;
+  /* Dark Mode Colors - Modern & High Contrast */
+  --dark-bg-primary: #0d1117;
+  --dark-bg-secondary: #161b22;
+  --dark-bg-tertiary: #21262d;
+  --dark-bg-elevated: #2d333b;
+  --dark-border: #30363d;
+  --dark-border-hover: #484f58;
+  --dark-text-primary: #f0f6fc;
+  --dark-text-secondary: #c9d1d9;
+  --dark-text-tertiary: #8b949e;
 
-  /* Semantic Colors (adapt per theme) */
-  --success-light: #10b981;
-  --success-dark: #34d399;
-  --error-light: #ef4444;
-  --error-dark: #f87171;
-  --warning-light: #f59e0b;
-  --warning-dark: #fbbf24;
-  --info-light: #3b82f6;
-  --info-dark: #60a5fa;
+  /* Semantic Colors - Vibrant & Accessible */
+  --success-light: #0d9488;
+  --success-dark: #14b8a6;
+  --error-light: #dc2626;
+  --error-dark: #ef4444;
+  --warning-light: #ea580c;
+  --warning-dark: #fb923c;
+  --info-light: #0284c7;
+  --info-dark: #38bdf8;
 
-  /* Interactive States */
-  --hover-light: rgba(0, 0, 0, 0.05);
-  --hover-dark: rgba(255, 255, 255, 0.1);
-  --active-light: rgba(0, 0, 0, 0.1);
-  --active-dark: rgba(255, 255, 255, 0.15);
-  --focus-light: #3b82f6;
-  --focus-dark: #60a5fa;
+  /* Interactive States - Smooth & Noticeable */
+  --hover-light: rgba(0, 0, 0, 0.04);
+  --hover-dark: rgba(255, 255, 255, 0.08);
+  --active-light: rgba(0, 0, 0, 0.08);
+  --active-dark: rgba(255, 255, 255, 0.12);
+  --focus-light: #0284c7;
+  --focus-dark: #38bdf8;
+
+  /* Shadows for depth */
+  --shadow-light: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+  --shadow-md-light: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --shadow-lg-light: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+
+  --shadow-dark: 0 1px 3px 0 rgba(0, 0, 0, 0.5), 0 1px 2px 0 rgba(0, 0, 0, 0.3);
+  --shadow-md-dark: 0 4px 6px -1px rgba(0, 0, 0, 0.5), 0 2px 4px -1px rgba(0, 0, 0, 0.3);
+  --shadow-lg-dark: 0 10px 15px -3px rgba(0, 0, 0, 0.5), 0 4px 6px -2px rgba(0, 0, 0, 0.3);
 }
 
 /* DEFAULT: Dark Mode (as specified in requirements) */
@@ -72,6 +78,12 @@
   --ds-hover: var(--hover-dark);
   --ds-active: var(--active-dark);
   --ds-focus: var(--focus-dark);
+
+  --ds-shadow: var(--shadow-dark);
+  --ds-shadow-md: var(--shadow-md-dark);
+  --ds-shadow-lg: var(--shadow-lg-dark);
+
+  color-scheme: dark;
 }
 
 /* ALTERNATIVE: Light Mode */
@@ -94,6 +106,12 @@
   --ds-hover: var(--hover-light);
   --ds-active: var(--active-light);
   --ds-focus: var(--focus-light);
+
+  --ds-shadow: var(--shadow-light);
+  --ds-shadow-md: var(--shadow-md-light);
+  --ds-shadow-lg: var(--shadow-lg-light);
+
+  color-scheme: light;
 }
 
 /* Base Styles */

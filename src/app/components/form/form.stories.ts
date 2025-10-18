@@ -11,32 +11,32 @@ const meta: Meta<FormFieldComponent> = {
         component: `
 # Cashly Form Field Component
 
-Componente contenedor de campo de formulario minimalista con soporte para etiquetas, errores y ayuda contextual.
+Minimalist form field container component with support for labels, errors and contextual help.
 
-## Uso
+## Usage
 
 \`\`\`html
 <cashly-form-field
-  label="Correo electrónico"
-  error="El correo es requerido"
-  hint="Ingresa tu correo electrónico"
+  label="Email"
+  error="Email is required"
+  hint="Enter your email address"
   [required]="true"
   labelPosition="top">
   <input type="email" class="form-control" />
 </cashly-form-field>
 \`\`\`
 
-## Características
+## Features
 
-- **Etiquetas**: Soporte para labels con indicador de campo requerido
-- **Posiciones**: Top (arriba), Left (izquierda)
-- **Errores**: Mensajes de validación en rojo
-- **Ayuda**: Texto de ayuda contextual
-- **Flexible**: Acepta cualquier control de formulario como contenido
+- **Labels**: Support for labels with required field indicator
+- **Positions**: Top, Left
+- **Errors**: Validation messages in red
+- **Help**: Contextual help text
+- **Flexible**: Accepts any form control as content
 
-## Diseño
+## Design
 
-Diseño minimalista enfocado en claridad y usabilidad de formularios.
+Minimalist design focused on clarity and form usability.
         `,
       },
     },
@@ -45,24 +45,24 @@ Diseño minimalista enfocado en claridad y usabilidad de formularios.
   argTypes: {
     label: {
       control: { type: 'text' },
-      description: 'Texto de la etiqueta',
+      description: 'Label text',
     },
     error: {
       control: { type: 'text' },
-      description: 'Mensaje de error de validación',
+      description: 'Validation error message',
     },
     hint: {
       control: { type: 'text' },
-      description: 'Texto de ayuda contextual',
+      description: 'Contextual help text',
     },
     required: {
       control: { type: 'boolean' },
-      description: 'Indica si el campo es requerido',
+      description: 'Indicates if field is required',
     },
     labelPosition: {
       control: { type: 'select' },
       options: ['top', 'left'],
-      description: 'Posición de la etiqueta',
+      description: 'Label position',
     },
   },
 };
@@ -72,7 +72,7 @@ type Story = StoryObj<FormFieldComponent>;
 
 export const Default: Story = {
   args: {
-    label: 'Nombre',
+    label: 'Name',
     error: '',
     hint: '',
     required: false,
@@ -81,7 +81,7 @@ export const Default: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Campo de formulario básico con etiqueta superior.',
+        story: 'Basic form field with top label.',
       },
     },
   },
@@ -89,7 +89,7 @@ export const Default: Story = {
 
 export const Required: Story = {
   args: {
-    label: 'Correo electrónico',
+    label: 'Email',
     error: '',
     hint: '',
     required: true,
@@ -98,7 +98,7 @@ export const Required: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Campo de formulario marcado como requerido con asterisco.',
+        story: 'Form field marked as required with asterisk.',
       },
     },
   },
@@ -106,16 +106,16 @@ export const Required: Story = {
 
 export const WithHint: Story = {
   args: {
-    label: 'Contraseña',
+    label: 'Password',
     error: '',
-    hint: 'Debe tener al menos 8 caracteres',
+    hint: 'Must be at least 8 characters',
     required: true,
     labelPosition: 'top',
   },
   parameters: {
     docs: {
       description: {
-        story: 'Campo de formulario con texto de ayuda contextual.',
+        story: 'Form field with contextual help text.',
       },
     },
   },
@@ -123,8 +123,8 @@ export const WithHint: Story = {
 
 export const WithError: Story = {
   args: {
-    label: 'Correo electrónico',
-    error: 'El correo electrónico es requerido',
+    label: 'Email',
+    error: 'Email is required',
     hint: '',
     required: true,
     labelPosition: 'top',
@@ -132,7 +132,7 @@ export const WithError: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Campo de formulario mostrando mensaje de error de validación.',
+        story: 'Form field showing validation error message.',
       },
     },
   },
@@ -140,16 +140,16 @@ export const WithError: Story = {
 
 export const WithErrorAndHint: Story = {
   args: {
-    label: 'Nombre de usuario',
-    error: 'El nombre de usuario ya está en uso',
-    hint: 'Solo letras, números y guiones bajos',
+    label: 'Username',
+    error: 'Username is already taken',
+    hint: 'Only letters, numbers and underscores',
     required: true,
     labelPosition: 'top',
   },
   parameters: {
     docs: {
       description: {
-        story: 'Campo de formulario con error y texto de ayuda.',
+        story: 'Form field with error and help text.',
       },
     },
   },
@@ -157,7 +157,7 @@ export const WithErrorAndHint: Story = {
 
 export const LabelLeft: Story = {
   args: {
-    label: 'Nombre completo',
+    label: 'Full name',
     error: '',
     hint: '',
     required: false,
@@ -166,7 +166,7 @@ export const LabelLeft: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Campo de formulario con etiqueta a la izquierda.',
+        story: 'Form field with label on the left.',
       },
     },
   },
@@ -174,16 +174,16 @@ export const LabelLeft: Story = {
 
 export const LabelLeftWithError: Story = {
   args: {
-    label: 'Teléfono',
-    error: 'Formato de teléfono inválido',
-    hint: 'Formato: +52 123 456 7890',
+    label: 'Phone',
+    error: 'Invalid phone format',
+    hint: 'Format: +1 123 456 7890',
     required: true,
     labelPosition: 'left',
   },
   parameters: {
     docs: {
       description: {
-        story: 'Campo con etiqueta izquierda, error y ayuda.',
+        story: 'Field with left label, error and help text.',
       },
     },
   },
@@ -191,16 +191,16 @@ export const LabelLeftWithError: Story = {
 
 export const LongLabel: Story = {
   args: {
-    label: '¿Deseas recibir notificaciones por correo electrónico?',
+    label: 'Do you want to receive email notifications?',
     error: '',
-    hint: 'Puedes cambiar esta preferencia en cualquier momento',
+    hint: 'You can change this preference at any time',
     required: false,
     labelPosition: 'top',
   },
   parameters: {
     docs: {
       description: {
-        story: 'Campo de formulario con etiqueta larga.',
+        story: 'Form field with long label.',
       },
     },
   },
@@ -208,16 +208,16 @@ export const LongLabel: Story = {
 
 export const MultipleErrors: Story = {
   args: {
-    label: 'Contraseña',
-    error: 'La contraseña debe tener al menos 8 caracteres, incluir una mayúscula y un número',
-    hint: 'Crea una contraseña segura',
+    label: 'Password',
+    error: 'Password must be at least 8 characters, include one uppercase letter and one number',
+    hint: 'Create a secure password',
     required: true,
     labelPosition: 'top',
   },
   parameters: {
     docs: {
       description: {
-        story: 'Campo mostrando mensaje de error con múltiples validaciones.',
+        story: 'Field showing error message with multiple validations.',
       },
     },
   },

@@ -10,7 +10,6 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Dark Mode Palette (PRIMARY/DEFAULT)
         'ds-bg-primary': 'var(--ds-bg-primary)',
         'ds-bg-secondary': 'var(--ds-bg-secondary)',
         'ds-bg-tertiary': 'var(--ds-bg-tertiary)',
@@ -20,13 +19,11 @@ export default {
         'ds-text-secondary': 'var(--ds-text-secondary)',
         'ds-text-tertiary': 'var(--ds-text-tertiary)',
 
-        // Semantic Colors (work in both modes)
         'ds-success': 'var(--ds-success)',
         'ds-error': 'var(--ds-error)',
         'ds-warning': 'var(--ds-warning)',
         'ds-info': 'var(--ds-info)',
 
-        // Interactive States
         'ds-hover': 'var(--ds-hover)',
         'ds-active': 'var(--ds-active)',
         'ds-focus': 'var(--ds-focus)',
@@ -45,6 +42,11 @@ export default {
         'ds-primary': 'var(--ds-text-primary)',
         'ds-secondary': 'var(--ds-text-secondary)',
         'ds-tertiary': 'var(--ds-text-tertiary)',
+      },
+      boxShadow: {
+        'ds-sm': 'var(--ds-shadow)',
+        'ds-md': 'var(--ds-shadow-md)',
+        'ds-lg': 'var(--ds-shadow-lg)',
       },
     },
   },

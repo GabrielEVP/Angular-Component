@@ -11,32 +11,32 @@ const meta: Meta<NoDataComponent> = {
         component: `
 # Cashly No Data Component
 
-Componente de estado vacío minimalista para mostrar cuando no hay datos o resultados disponibles.
+Minimalist empty state component to display when no data or results are available.
 
-## Uso
+## Usage
 
 \`\`\`html
 <cashly-no-data
-  title="No hay resultados"
-  description="No se encontraron elementos que coincidan con tu búsqueda"
+  title="No results"
+  description="No items found matching your search"
   icon="search"
-  actionText="Limpiar filtros"
+  actionText="Clear filters"
   size="md"
   (actionClick)="handleAction()">
 </cashly-no-data>
 \`\`\`
 
-## Características
+## Features
 
-- **Tamaños**: Small (sm), Medium (md), Large (lg)
-- **Íconos**: Default, Search, Folder, File
-- **Acción opcional**: Botón de acción personalizable
-- **Títulos y descripciones**: Texto completamente personalizable
-- **Eventos**: Emite evento al hacer clic en el botón de acción
+- **Sizes**: Small (sm), Medium (md), Large (lg)
+- **Icons**: Default, Search, Folder, File
+- **Optional action**: Customizable action button
+- **Titles and descriptions**: Fully customizable text
+- **Events**: Emits event when action button is clicked
 
-## Diseño
+## Design
 
-Diseño minimalista centrado y elegante para estados vacíos.
+Minimalist centered and elegant design for empty states.
         `,
       },
     },
@@ -45,25 +45,25 @@ Diseño minimalista centrado y elegante para estados vacíos.
   argTypes: {
     title: {
       control: { type: 'text' },
-      description: 'Título del estado vacío',
+      description: 'Empty state title',
     },
     description: {
       control: { type: 'text' },
-      description: 'Descripción del estado vacío',
+      description: 'Empty state description',
     },
     icon: {
       control: { type: 'select' },
       options: ['default', 'search', 'folder', 'file'],
-      description: 'Ícono a mostrar',
+      description: 'Icon to display',
     },
     actionText: {
       control: { type: 'text' },
-      description: 'Texto del botón de acción (opcional)',
+      description: 'Action button text (optional)',
     },
     size: {
       control: { type: 'select' },
       options: ['sm', 'md', 'lg'],
-      description: 'Tamaño del componente',
+      description: 'Component size',
     },
   },
 };
@@ -73,8 +73,8 @@ type Story = StoryObj<NoDataComponent>;
 
 export const Default: Story = {
   args: {
-    title: 'No hay datos',
-    description: 'No se encontraron resultados para mostrar',
+    title: 'No data',
+    description: 'No results found to display',
     icon: 'default',
     actionText: '',
     size: 'md',
@@ -82,7 +82,7 @@ export const Default: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Estado vacío por defecto sin acción.',
+        story: 'Default empty state without action.',
       },
     },
   },
@@ -90,16 +90,16 @@ export const Default: Story = {
 
 export const WithAction: Story = {
   args: {
-    title: 'No hay datos',
-    description: 'No se encontraron resultados para mostrar',
+    title: 'No data',
+    description: 'No results found to display',
     icon: 'default',
-    actionText: 'Agregar nuevo',
+    actionText: 'Add new',
     size: 'md',
   },
   parameters: {
     docs: {
       description: {
-        story: 'Estado vacío con botón de acción.',
+        story: 'Empty state with action button.',
       },
     },
   },
@@ -107,16 +107,16 @@ export const WithAction: Story = {
 
 export const SearchEmpty: Story = {
   args: {
-    title: 'No se encontraron resultados',
-    description: 'Intenta con otros términos de búsqueda',
+    title: 'No results found',
+    description: 'Try different search terms',
     icon: 'search',
-    actionText: 'Limpiar búsqueda',
+    actionText: 'Clear search',
     size: 'md',
   },
   parameters: {
     docs: {
       description: {
-        story: 'Estado vacío para búsqueda sin resultados.',
+        story: 'Empty state for search with no results.',
       },
     },
   },
@@ -124,16 +124,16 @@ export const SearchEmpty: Story = {
 
 export const FolderEmpty: Story = {
   args: {
-    title: 'Carpeta vacía',
-    description: 'Esta carpeta no contiene ningún archivo',
+    title: 'Empty folder',
+    description: 'This folder does not contain any files',
     icon: 'folder',
-    actionText: 'Subir archivo',
+    actionText: 'Upload file',
     size: 'md',
   },
   parameters: {
     docs: {
       description: {
-        story: 'Estado vacío para carpeta sin archivos.',
+        story: 'Empty state for folder with no files.',
       },
     },
   },
@@ -141,16 +141,16 @@ export const FolderEmpty: Story = {
 
 export const FileEmpty: Story = {
   args: {
-    title: 'No hay archivos',
-    description: 'Aún no has agregado ningún documento',
+    title: 'No files',
+    description: 'You have not added any documents yet',
     icon: 'file',
-    actionText: 'Crear documento',
+    actionText: 'Create document',
     size: 'md',
   },
   parameters: {
     docs: {
       description: {
-        story: 'Estado vacío para lista de archivos.',
+        story: 'Empty state for file list.',
       },
     },
   },
@@ -158,8 +158,8 @@ export const FileEmpty: Story = {
 
 export const Small: Story = {
   args: {
-    title: 'Sin notificaciones',
-    description: 'No tienes notificaciones nuevas',
+    title: 'No notifications',
+    description: 'You have no new notifications',
     icon: 'default',
     actionText: '',
     size: 'sm',
@@ -167,7 +167,7 @@ export const Small: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Estado vacío en tamaño pequeño.',
+        story: 'Empty state in small size.',
       },
     },
   },
@@ -175,16 +175,16 @@ export const Small: Story = {
 
 export const Large: Story = {
   args: {
-    title: 'Bienvenido',
-    description: 'Comienza agregando tu primer proyecto',
+    title: 'Welcome',
+    description: 'Get started by adding your first project',
     icon: 'default',
-    actionText: 'Crear proyecto',
+    actionText: 'Create project',
     size: 'lg',
   },
   parameters: {
     docs: {
       description: {
-        story: 'Estado vacío en tamaño grande.',
+        story: 'Empty state in large size.',
       },
     },
   },
@@ -192,16 +192,16 @@ export const Large: Story = {
 
 export const NoResults: Story = {
   args: {
-    title: 'Sin resultados',
-    description: 'No hay elementos que coincidan con los filtros aplicados',
+    title: 'No results',
+    description: 'No items match the applied filters',
     icon: 'search',
-    actionText: 'Limpiar filtros',
+    actionText: 'Clear filters',
     size: 'md',
   },
   parameters: {
     docs: {
       description: {
-        story: 'Estado vacío para filtros sin resultados.',
+        story: 'Empty state for filters with no results.',
       },
     },
   },
@@ -209,16 +209,16 @@ export const NoResults: Story = {
 
 export const EmptyList: Story = {
   args: {
-    title: 'Lista vacía',
-    description: 'Agrega elementos para comenzar',
+    title: 'Empty list',
+    description: 'Add items to get started',
     icon: 'default',
-    actionText: 'Agregar elemento',
+    actionText: 'Add item',
     size: 'md',
   },
   parameters: {
     docs: {
       description: {
-        story: 'Estado vacío para listas sin elementos.',
+        story: 'Empty state for lists with no items.',
       },
     },
   },
@@ -226,16 +226,16 @@ export const EmptyList: Story = {
 
 export const ErrorState: Story = {
   args: {
-    title: 'Error al cargar',
-    description: 'No se pudieron cargar los datos. Por favor intenta nuevamente',
+    title: 'Error loading',
+    description: 'Could not load data. Please try again',
     icon: 'default',
-    actionText: 'Reintentar',
+    actionText: 'Retry',
     size: 'md',
   },
   parameters: {
     docs: {
       description: {
-        story: 'Estado vacío usado como estado de error.',
+        story: 'Empty state used as error state.',
       },
     },
   },

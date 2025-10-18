@@ -11,15 +11,15 @@ const meta: Meta<AlertDialogComponent> = {
         component: `
 # Cashly Alert Dialog Component
 
-Un componente de diálogo modal para confirmaciones y alertas importantes.
+A modal dialog component for confirmations and important alerts.
 
 ## Usage
 
 \`\`\`html
 <cashly-alert-dialog
   [(isOpen)]="isOpen"
-  title="Confirmar acción"
-  description="¿Estás seguro de continuar?"
+  title="Confirm action"
+  description="Are you sure you want to continue?"
   (onConfirm)="handleConfirm()"
   (onCancel)="handleCancel()">
 </cashly-alert-dialog>
@@ -28,13 +28,13 @@ Un componente de diálogo modal para confirmaciones y alertas importantes.
 ## Features
 
 - **Variants**: Default, Destructive
-- **Customizable**: Títulos, descripciones y textos de botones personalizables
-- **Events**: Callbacks para confirmar y cancelar
-- **Backdrop**: Click fuera del diálogo para cerrar
+- **Customizable**: Customizable titles, descriptions and button texts
+- **Events**: Callbacks for confirm and cancel
+- **Backdrop**: Click outside dialog to close
 
 ## Design
 
-Diseño modal limpio con backdrop y animaciones suaves.
+Clean modal design with backdrop and smooth animations.
         `,
       },
     },
@@ -75,16 +75,16 @@ type Story = StoryObj<AlertDialogComponent>;
 export const Default: Story = {
   args: {
     isOpen: true,
-    title: 'Confirmar acción',
-    description: '¿Estás seguro que deseas continuar con esta acción?',
+    title: 'Confirm action',
+    description: 'Are you sure you want to continue with this action?',
     variant: 'default',
-    cancelText: 'Cancelar',
-    confirmText: 'Confirmar',
+    cancelText: 'Cancel',
+    confirmText: 'Confirm',
   },
   parameters: {
     docs: {
       description: {
-        story: 'Diálogo de confirmación estándar.',
+        story: 'Standard confirmation dialog.',
       },
     },
   },
@@ -93,16 +93,16 @@ export const Default: Story = {
 export const Destructive: Story = {
   args: {
     isOpen: true,
-    title: 'Eliminar elemento',
-    description: 'Esta acción no se puede deshacer. ¿Estás seguro de eliminar este elemento?',
+    title: 'Delete item',
+    description: 'This action cannot be undone. Are you sure you want to delete this item?',
     variant: 'destructive',
-    cancelText: 'Cancelar',
-    confirmText: 'Eliminar',
+    cancelText: 'Cancel',
+    confirmText: 'Delete',
   },
   parameters: {
     docs: {
       description: {
-        story: 'Diálogo para acciones destructivas con botón rojo.',
+        story: 'Dialog for destructive actions with red button.',
       },
     },
   },
@@ -111,16 +111,16 @@ export const Destructive: Story = {
 export const WithoutDescription: Story = {
   args: {
     isOpen: true,
-    title: '¿Continuar?',
+    title: 'Continue?',
     description: '',
     variant: 'default',
     cancelText: 'No',
-    confirmText: 'Sí',
+    confirmText: 'Yes',
   },
   parameters: {
     docs: {
       description: {
-        story: 'Diálogo con solo título, sin descripción.',
+        story: 'Dialog with only title, no description.',
       },
     },
   },
@@ -129,16 +129,16 @@ export const WithoutDescription: Story = {
 export const CustomButtons: Story = {
   args: {
     isOpen: true,
-    title: 'Guardar cambios',
-    description: '¿Deseas guardar los cambios antes de salir?',
+    title: 'Save changes',
+    description: 'Do you want to save changes before leaving?',
     variant: 'default',
-    cancelText: 'No guardar',
-    confirmText: 'Guardar',
+    cancelText: 'Don\'t save',
+    confirmText: 'Save',
   },
   parameters: {
     docs: {
       description: {
-        story: 'Diálogo con textos de botones personalizados.',
+        story: 'Dialog with custom button texts.',
       },
     },
   },

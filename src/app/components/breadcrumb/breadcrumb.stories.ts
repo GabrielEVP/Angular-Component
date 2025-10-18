@@ -11,9 +11,9 @@ const meta: Meta<BreadcrumbComponent> = {
         component: `
 # Cashly Breadcrumb Component
 
-Componente de navegación de migas de pan (breadcrumb) minimalista para mostrar la jerarquía de ubicación actual.
+Minimalist breadcrumb navigation component to display current location hierarchy.
 
-## Uso
+## Usage
 
 \`\`\`html
 <cashly-breadcrumb
@@ -24,22 +24,22 @@ Componente de navegación de migas de pan (breadcrumb) minimalista para mostrar 
 
 \`\`\`typescript
 breadcrumbItems = [
-  { label: 'Inicio', href: '/' },
-  { label: 'Productos', href: '/productos' },
-  { label: 'Detalles', active: true }
+  { label: 'Home', href: '/' },
+  { label: 'Products', href: '/products' },
+  { label: 'Details', active: true }
 ];
 \`\`\`
 
-## Características
+## Features
 
-- **Separadores**: Chevron (›), Slash (/), Dot (•)
-- **Items**: Soporte para enlaces y elemento activo
-- **Navegación**: Fácil navegación por la jerarquía del sitio
-- **Accesibilidad**: Estructura semántica para lectores de pantalla
+- **Separators**: Chevron (›), Slash (/), Dot (•)
+- **Items**: Support for links and active element
+- **Navigation**: Easy navigation through site hierarchy
+- **Accessibility**: Semantic structure for screen readers
 
-## Diseño
+## Design
 
-Diseño minimalista enfocado en claridad y facilidad de navegación.
+Minimalist design focused on clarity and ease of navigation.
         `,
       },
     },
@@ -48,12 +48,12 @@ Diseño minimalista enfocado en claridad y facilidad de navegación.
   argTypes: {
     items: {
       control: { type: 'object' },
-      description: 'Array de items del breadcrumb',
+      description: 'Array of breadcrumb items',
     },
     separator: {
       control: { type: 'select' },
       options: ['slash', 'chevron', 'dot'],
-      description: 'Tipo de separador entre items',
+      description: 'Type of separator between items',
     },
   },
 };
@@ -64,16 +64,16 @@ type Story = StoryObj<BreadcrumbComponent>;
 export const Default: Story = {
   args: {
     items: [
-      { label: 'Inicio', href: '/' },
-      { label: 'Productos', href: '/productos' },
-      { label: 'Detalles', active: true },
+      { label: 'Home', href: '/' },
+      { label: 'Products', href: '/products' },
+      { label: 'Details', active: true },
     ],
     separator: 'chevron',
   },
   parameters: {
     docs: {
       description: {
-        story: 'Breadcrumb por defecto con separador chevron.',
+        story: 'Default breadcrumb with chevron separator.',
       },
     },
   },
@@ -82,17 +82,17 @@ export const Default: Story = {
 export const WithSlashSeparator: Story = {
   args: {
     items: [
-      { label: 'Inicio', href: '/' },
-      { label: 'Categorías', href: '/categorias' },
-      { label: 'Electrónica', href: '/categorias/electronica' },
-      { label: 'Computadoras', active: true },
+      { label: 'Home', href: '/' },
+      { label: 'Categories', href: '/categories' },
+      { label: 'Electronics', href: '/categories/electronics' },
+      { label: 'Computers', active: true },
     ],
     separator: 'slash',
   },
   parameters: {
     docs: {
       description: {
-        story: 'Breadcrumb con separador de barra diagonal (/).',
+        story: 'Breadcrumb with slash separator (/).',
       },
     },
   },
@@ -101,16 +101,16 @@ export const WithSlashSeparator: Story = {
 export const WithDotSeparator: Story = {
   args: {
     items: [
-      { label: 'Panel', href: '/panel' },
-      { label: 'Configuración', href: '/panel/configuracion' },
-      { label: 'Perfil', active: true },
+      { label: 'Dashboard', href: '/dashboard' },
+      { label: 'Settings', href: '/dashboard/settings' },
+      { label: 'Profile', active: true },
     ],
     separator: 'dot',
   },
   parameters: {
     docs: {
       description: {
-        story: 'Breadcrumb con separador de punto (•).',
+        story: 'Breadcrumb with dot separator (•).',
       },
     },
   },
@@ -119,15 +119,15 @@ export const WithDotSeparator: Story = {
 export const TwoLevels: Story = {
   args: {
     items: [
-      { label: 'Inicio', href: '/' },
-      { label: 'Acerca de', active: true },
+      { label: 'Home', href: '/' },
+      { label: 'About', active: true },
     ],
     separator: 'chevron',
   },
   parameters: {
     docs: {
       description: {
-        story: 'Breadcrumb simple con dos niveles.',
+        story: 'Simple breadcrumb with two levels.',
       },
     },
   },
@@ -136,19 +136,19 @@ export const TwoLevels: Story = {
 export const DeepNavigation: Story = {
   args: {
     items: [
-      { label: 'Inicio', href: '/' },
-      { label: 'Tienda', href: '/tienda' },
-      { label: 'Categorías', href: '/tienda/categorias' },
-      { label: 'Ropa', href: '/tienda/categorias/ropa' },
-      { label: 'Hombre', href: '/tienda/categorias/ropa/hombre' },
-      { label: 'Camisetas', active: true },
+      { label: 'Home', href: '/' },
+      { label: 'Shop', href: '/shop' },
+      { label: 'Categories', href: '/shop/categories' },
+      { label: 'Clothing', href: '/shop/categories/clothing' },
+      { label: 'Men', href: '/shop/categories/clothing/men' },
+      { label: 'T-Shirts', active: true },
     ],
     separator: 'chevron',
   },
   parameters: {
     docs: {
       description: {
-        story: 'Breadcrumb con navegación profunda de múltiples niveles.',
+        story: 'Breadcrumb with deep multi-level navigation.',
       },
     },
   },
@@ -157,16 +157,16 @@ export const DeepNavigation: Story = {
 export const WithoutLinks: Story = {
   args: {
     items: [
-      { label: 'Paso 1' },
-      { label: 'Paso 2' },
-      { label: 'Paso 3', active: true },
+      { label: 'Step 1' },
+      { label: 'Step 2' },
+      { label: 'Step 3', active: true },
     ],
     separator: 'chevron',
   },
   parameters: {
     docs: {
       description: {
-        story: 'Breadcrumb sin enlaces, útil para indicadores de proceso.',
+        story: 'Breadcrumb without links, useful for process indicators.',
       },
     },
   },
