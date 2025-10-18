@@ -18,13 +18,10 @@
   "include": [
     "../src/**/*.stories.*",
     "../src/**/*.ts",
-    "./preview.ts", 
+    "./preview.ts",
     "./main.ts",
     "./typings.d.ts",
     "./css.d.ts"
   ],
-  "exclude": [
-    "../src/**/*.spec.ts",
-    "../src/test.ts"
-  ]
+  "exclude": ["../src/**/*.spec.ts", "../src/test.ts"]
 }
