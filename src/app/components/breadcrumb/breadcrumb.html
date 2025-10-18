@@ -1,0 +1,41 @@
+<nav class="flex items-center space-x-2 text-sm">
+  @for (item of items; track item.label; let isLast = $last; let i = $index) {
+  <div class="flex items-center">
+    @if (item.href && !item.active && !isLast) {
+    <a
+      [href]="item.href"
+      class="text-gray-600 hover:text-black transition-colors duration-200 font-medium"
+    >
+      {{ item.label }}
+    </a>
+    } @else {
+    <span
+      [ngClass]="{
+        'text-black font-semibold': item.active || isLast,
+        'text-gray-600': !item.active && !isLast
+      }"
+    >
+      {{ item.label }}
+    </span>
+    } @if (!isLast) {
+    <span class="mx-2 text-gray-400">
+      @if (separator === 'chevron') {
+      <svg
+        class="w-4 h-4"
+        fill="none"
+        stroke="currentColor"
+        viewBox="0 0 24 24"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          d="M9 5l7 7-7 7"
+        />
+      </svg>
+      } @else { {{ separatorIcon }} }
+    </span>
+    }
+  </div>
+  }
+</nav>

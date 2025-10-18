@@ -1,0 +1,19 @@
+<div [ngClass]="containerClasses">
+  @if (orientation === 'horizontal') { @if (label) {
+  <div class="flex items-center w-full" [ngClass]="labelAlignClasses">
+    @if (labelPosition === 'center' || labelPosition === 'right') {
+    <div class="flex-1" [ngClass]="dividerClasses"></div>
+    }
+    <span class="px-4 text-sm text-gray-600 font-medium whitespace-nowrap">{{
+      label
+    }}</span>
+    @if (labelPosition === 'center' || labelPosition === 'left') {
+    <div class="flex-1" [ngClass]="dividerClasses"></div>
+    }
+  </div>
+  } @else {
+  <div [ngClass]="dividerClasses"></div>
+  } } @else {
+  <div [ngClass]="dividerClasses"></div>
+  }
+</div>

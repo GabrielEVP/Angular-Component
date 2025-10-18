@@ -1,0 +1,24 @@
+<div class="relative w-full">
+  @if (prefixIcon) {
+  <div class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500">
+    <span [ngClass]="iconSize">{{ prefixIcon }}</span>
+  </div>
+  }
+
+  <input
+    [type]="type"
+    [value]="value"
+    [placeholder]="placeholder"
+    [disabled]="disabled"
+    [readonly]="readonly"
+    [ngClass]="inputClasses"
+    (input)="onInput($event)"
+    (blur)="onBlur()"
+  />
+
+  @if (suffixIcon) {
+  <div class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500">
+    <span [ngClass]="iconSize">{{ suffixIcon }}</span>
+  </div>
+  }
+</div>

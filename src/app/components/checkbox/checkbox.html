@@ -1,0 +1,44 @@
+<label class="inline-flex items-center gap-2 cursor-pointer">
+  <div
+    [ngClass]="checkboxClasses"
+    (click)="toggle()"
+    (keydown.space)="toggle()"
+    tabindex="0"
+    role="checkbox"
+    [attr.aria-checked]="indeterminate ? 'mixed' : checked"
+    [attr.aria-disabled]="disabled"
+  >
+    @if (checked && !indeterminate) {
+    <svg
+      class="w-full h-full p-0.5"
+      fill="none"
+      stroke="currentColor"
+      viewBox="0 0 24 24"
+    >
+      <path
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="3"
+        d="M5 13l4 4L19 7"
+      />
+    </svg>
+    } @if (indeterminate) {
+    <svg
+      class="w-full h-full p-1"
+      fill="none"
+      stroke="currentColor"
+      viewBox="0 0 24 24"
+    >
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 12h14" />
+    </svg>
+    }
+  </div>
+  @if (label) {
+  <span
+    class="text-sm font-medium text-gray-900"
+    [ngClass]="{ 'opacity-50': disabled }"
+  >
+    {{ label }}
+  </span>
+  }
+</label>

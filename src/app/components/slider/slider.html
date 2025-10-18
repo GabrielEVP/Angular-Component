@@ -1,0 +1,66 @@
+<div class="w-full">
+  @if (label) {
+  <label class="block text-sm font-medium text-gray-900 mb-2">
+    {{ label }}
+  </label>
+  }
+  <div class="flex items-center gap-3">
+    <input
+      type="range"
+      [min]="min"
+      [max]="max"
+      [step]="step"
+      [value]="value"
+      [disabled]="disabled"
+      [ngClass]="sliderClasses"
+      (input)="onInput($event)"
+      class="flex-1"
+    />
+    @if (showValue) {
+    <span
+      class="text-sm font-medium text-gray-900 min-w-[3rem] text-right"
+      [ngClass]="{ 'opacity-50': disabled }"
+    >
+      {{ value }}
+    </span>
+    }
+  </div>
+</div>
+
+<style>
+  input[type="range"]::-webkit-slider-thumb {
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: black;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  input[type="range"]::-webkit-slider-thumb:hover {
+    transform: scale(1.1);
+  }
+
+  input[type="range"]::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: black;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s;
+  }
+
+  input[type="range"]::-moz-range-thumb:hover {
+    transform: scale(1.1);
+  }
+
+  input[type="range"]:disabled::-webkit-slider-thumb {
+    cursor: not-allowed;
+  }
+
+  input[type="range"]:disabled::-moz-range-thumb {
+    cursor: not-allowed;
+  }
+</style>

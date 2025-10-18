@@ -1,0 +1,82 @@
+<div class="relative w-full">
+  <button
+    type="button"
+    (click)="toggleDropdown()"
+    [disabled]="disabled"
+    class="w-full flex items-center justify-between px-4 py-2 text-sm bg-white border border-gray-300 rounded-md hover:border-gray-400 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500 transition-all duration-200"
+    [ngClass]="{
+      'opacity-50 cursor-not-allowed': disabled,
+      'cursor-pointer': !disabled
+    }"
+  >
+    <span
+      [ngClass]="{
+        'text-gray-400': !selectedValue,
+        'text-gray-900': selectedValue
+      }"
+    >
+      {{ selectedLabel }}
+    </span>
+    <svg
+      class="w-4 h-4 text-gray-500 transition-transform duration-200"
+      [ngClass]="{ 'rotate-180': isOpen }"
+      fill="none"
+      stroke="currentColor"
+      viewBox="0 0 24 24"
+    >
+      <path
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="2"
+        d="M19 9l-7 7-7-7"
+      />
+    </svg>
+  </button>
+
+  @if (isOpen) {
+  <div
+    class="absolute z-50 w-full mt-1 bg-white border border-gray-300 rounded-md shadow-lg max-h-60 overflow-auto"
+  >
+    @if (searchable) {
+    <div class="p-2 border-b border-gray-200">
+      <input
+        type="text"
+        [(ngModel)]="searchTerm"
+        placeholder="Buscar..."
+        class="w-full px-3 py-2 text-sm border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-gray-500"
+      />
+    </div>
+    } @if (filteredOptions.length === 0) {
+    <div class="px-4 py-3 text-sm text-gray-500 text-center">
+      No se encontraron resultados
+    </div>
+    } @else {
+    <div class="py-1">
+      @for (option of filteredOptions; track option.value) {
+      <button
+        type="button"
+        (click)="selectOption(option)"
+        [disabled]="option.disabled"
+        class="w-full px-4 py-2 text-left text-sm transition-colors duration-150"
+        [ngClass]="{
+          'bg-black text-white': selectedValue === option.value,
+          'text-gray-900 hover:bg-gray-100': selectedValue !== option.value && !option.disabled,
+          'text-gray-400 cursor-not-allowed': option.disabled
+        }"
+      >
+        {{ option.label }}
+      </button>
+      }
+    </div>
+    }
+  </div>
+  }
+</div>
+
+@if (isOpen) {
+<div
+  class="fixed inset-0 z-40"
+  (click)="toggleDropdown()"
+  style="background: transparent"
+></div>
+}

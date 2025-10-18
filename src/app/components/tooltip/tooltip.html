@@ -1,0 +1,16 @@
+<div
+  class="relative inline-block"
+  (mouseenter)="show()"
+  (mouseleave)="hide()"
+  (focus)="show()"
+  (blur)="hide()"
+>
+  <ng-content></ng-content>
+
+  @if (content) {
+  <div [ngClass]="[tooltipClasses, tooltipPositionClasses]">
+    {{ content }}
+    <div [ngClass]="arrowClasses"></div>
+  </div>
+  }
+</div>

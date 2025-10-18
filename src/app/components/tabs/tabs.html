@@ -1,0 +1,25 @@
+<div class="w-full">
+  <div [ngClass]="tabsContainerClasses" role="tablist">
+    @for (tab of tabs; track tab.id) {
+    <button
+      role="tab"
+      [attr.aria-selected]="isActive(tab.id)"
+      [attr.aria-disabled]="tab.disabled"
+      [ngClass]="getTabClasses(tab)"
+      (click)="selectTab(tab.id, tab.disabled)"
+      (keydown.enter)="selectTab(tab.id, tab.disabled)"
+      (keydown.space)="selectTab(tab.id, tab.disabled); $event.preventDefault()"
+    >
+      {{ tab.label }}
+    </button>
+    }
+  </div>
+
+  <div class="mt-4" role="tabpanel">
+    @if (activeTab) {
+    <div class="text-sm text-gray-900">
+      {{ activeTab.content }}
+    </div>
+    }
+  </div>
+</div>

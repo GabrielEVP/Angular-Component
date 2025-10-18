@@ -1,0 +1,66 @@
+<div class="flex items-center gap-2">
+  <button
+    type="button"
+    [ngClass]="navButtonClasses"
+    [disabled]="currentPage === 1"
+    (click)="onPrevious()"
+    aria-label="Previous page"
+  >
+    <svg
+      class="w-4 h-4"
+      fill="none"
+      stroke="currentColor"
+      viewBox="0 0 24 24"
+    >
+      <path
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="2"
+        d="M15 19l-7-7 7-7"
+      />
+    </svg>
+  </button>
+
+  @for (page of pages; track page) {
+    @if (page === -1) {
+      <span [ngClass]="ellipsisClasses">...</span>
+    } @else {
+      <button
+        type="button"
+        [ngClass]="getPageButtonClasses(page)"
+        (click)="onPageChange(page)"
+        [attr.aria-current]="page === currentPage ? 'page' : null"
+      >
+        {{ page }}
+      </button>
+    }
+  }
+
+  <button
+    type="button"
+    [ngClass]="navButtonClasses"
+    [disabled]="currentPage === totalPages"
+    (click)="onNext()"
+    aria-label="Next page"
+  >
+    <svg
+      class="w-4 h-4"
+      fill="none"
+      stroke="currentColor"
+      viewBox="0 0 24 24"
+    >
+      <path
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="2"
+        d="M9 5l7 7-7 7"
+      />
+    </svg>
+  </button>
+
+  @if (showTotal) {
+    <span [ngClass]="totalTextClasses" class="ml-2">
+      Page {{ currentPage }} of {{ totalPages }}
+    </span>
+  }
+</div>

@@ -1,0 +1,17 @@
+<div class="w-full">
+  @if (showLabel) {
+    <div class="flex justify-between items-center mb-2">
+      <span [ngClass]="labelClasses">{{ normalizedValue }}%</span>
+    </div>
+  }
+  <div [ngClass]="containerClasses">
+    <div
+      [ngClass]="barClasses"
+      [style]="barStyle"
+      role="progressbar"
+      [attr.aria-valuenow]="normalizedValue"
+      [attr.aria-valuemin]="0"
+      [attr.aria-valuemax]="100"
+    ></div>
+  </div>
+</div>

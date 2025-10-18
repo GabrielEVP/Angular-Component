@@ -1,0 +1,36 @@
+<div [ngClass]="containerClasses">
+  @if (prefix && !prefixButton) {
+    <span [ngClass]="addonClasses">{{ prefix }}</span>
+  }
+  @if (prefixButton && prefixButtonText) {
+    <button
+      type="button"
+      [ngClass]="buttonClasses"
+      [disabled]="disabled"
+      (click)="onPrefixButtonClick()"
+    >
+      {{ prefixButtonText }}
+    </button>
+  }
+  <input
+    type="text"
+    [ngClass]="inputClasses"
+    [placeholder]="placeholder"
+    [disabled]="disabled"
+    [value]="value"
+    (input)="onInput($event)"
+  />
+  @if (suffix && !suffixButton) {
+    <span [ngClass]="addonClasses">{{ suffix }}</span>
+  }
+  @if (suffixButton && suffixButtonText) {
+    <button
+      type="button"
+      [ngClass]="buttonClasses"
+      [disabled]="disabled"
+      (click)="onSuffixButtonClick()"
+    >
+      {{ suffixButtonText }}
+    </button>
+  }
+</div>

@@ -1,0 +1,14 @@
+<div [ngClass]="avatarClasses">
+  @if (src && !imageError) {
+  <img
+    [src]="src"
+    [alt]="alt"
+    (error)="onImageError()"
+    class="w-full h-full object-cover"
+  />
+  } @else {
+  <span>{{ initials }}</span>
+  } @if (status !== 'none') {
+  <span [ngClass]="statusClasses"></span>
+  }
+</div>

@@ -1,0 +1,20 @@
+<label class="inline-flex items-center gap-2 cursor-pointer">
+  <div
+    [ngClass]="radioClasses"
+    (click)="select()"
+    (keydown.space)="select()"
+    tabindex="0"
+    role="radio"
+    [attr.aria-checked]="checked"
+    [attr.aria-disabled]="disabled"
+  >
+    @if (checked) {
+      <div [ngClass]="dotClasses"></div>
+    }
+  </div>
+  @if (label) {
+    <span [ngClass]="labelClasses">
+      {{ label }}
+    </span>
+  }
+</label>

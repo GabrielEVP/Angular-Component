@@ -1,0 +1,53 @@
+<div class="relative">
+  <div
+    [ngClass]="selectClasses"
+    (click)="toggleDropdown()"
+    (keydown.enter)="toggleDropdown()"
+    (keydown.space)="toggleDropdown()"
+    tabindex="0"
+    role="combobox"
+    [attr.aria-expanded]="isOpen"
+    [attr.aria-disabled]="disabled"
+  >
+    <div [ngClass]="buttonClasses">
+      <span [ngClass]="{ 'text-gray-400': !selectedOption }">
+        {{ displayValue }}
+      </span>
+      <svg
+        class="w-4 h-4 transition-transform duration-200"
+        [ngClass]="{ 'rotate-180': isOpen }"
+        fill="none"
+        stroke="currentColor"
+        viewBox="0 0 24 24"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          d="M19 9l-7 7-7-7"
+        />
+      </svg>
+    </div>
+  </div>
+
+  @if (isOpen && !disabled) {
+    <div [ngClass]="dropdownClasses" role="listbox">
+      @for (option of options; track option.value) {
+        <div
+          [ngClass]="getOptionClasses(option)"
+          (click)="selectOption(option)"
+          role="option"
+          [attr.aria-selected]="isSelected(option)"
+          [attr.aria-disabled]="option.disabled"
+        >
+          {{ option.label }}
+        </div>
+      }
+      @if (options.length === 0) {
+        <div [ngClass]="optionBaseClasses" class="text-gray-400 text-center">
+          No options available
+        </div>
+      }
+    </div>
+  }
+</div>
