@@ -28,7 +28,7 @@ export class AlertComponent {
       default: 'bg-gray-50 border-gray-300 text-gray-900',
       error: 'bg-red-50 border-red-300 text-red-900',
       warning: 'bg-yellow-50 border-yellow-300 text-yellow-900',
-      success: 'bg-green-50 border-green-300 text-green-900',
+      success: 'bg-white border-green-200 text-gray-900',
     };
 
     return `${baseClasses} ${variantClasses[this.variant]}`.trim();
@@ -39,7 +39,7 @@ export class AlertComponent {
       default: 'text-gray-600',
       error: 'text-red-600',
       warning: 'text-yellow-600',
-      success: 'text-green-600',
+      success: 'text-green-500',
     };
 
     return colors[this.variant];

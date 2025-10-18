@@ -2,7 +2,7 @@ import { Component, Input, Output, EventEmitter } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
 export interface DropdownItem {
-  label: string;
+  label?: string;
   value?: any;
   icon?: string;
   disabled?: boolean;
