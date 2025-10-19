@@ -1,0 +1,12 @@
+<div
+  data-item
+  role="option"
+  [attr.aria-disabled]="disabled"
+  [attr.aria-selected]="active"
+  [ngClass]="itemClasses"
+  (click)="onClick()"
+>
+  <div data-content>
+    <ng-content></ng-content>
+  </div>
+</div>

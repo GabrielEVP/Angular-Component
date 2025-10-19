@@ -3,17 +3,17 @@
   class="fixed inset-0 z-50 flex items-center justify-center"
   (click)="closeBackdrop($event)"
 >
-  <div class="absolute inset-0 bg-ds-primary/50 backdrop-blur-sm"></div>
+  <div class="absolute inset-0 bg-black/50 backdrop-blur-sm"></div>
 
   <div
-    class="relative bg-ds-primary rounded-lg shadow-xl max-w-md w-full mx-4 p-6 animate-in fade-in zoom-in duration-200"
+    class="relative bg-ds-bg-elevated rounded-lg shadow-xl max-w-md w-full mx-4 p-6 border border-ds-border"
   >
     <div class="space-y-4">
       @if (title) {
       <div class="space-y-2">
-        <h2 class="text-lg font-semibold text-ds-primary">{{ title }}</h2>
+        <h2 class="text-lg font-semibold text-ds-text-primary">{{ title }}</h2>
         @if (description) {
-        <p class="text-sm text-ds-secondary">{{ description }}</p>
+        <p class="text-sm text-ds-text-secondary">{{ description }}</p>
         }
       </div>
       }
@@ -21,15 +21,18 @@
       <ng-content></ng-content>
 
       <div class="flex justify-end gap-3 pt-2">
-        <button
+        <cashly-button
+          [text]="cancelText"
+          variant="secondary"
+          size="sm"
           (click)="cancel()"
-          class="px-4 py-2 text-sm font-medium text-ds-primary bg-ds-secondary rounded-md hover:bg-ds-tertiary focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-ds-focus transition-all duration-200"
-        >
-          {{ cancelText }}
-        </button>
-        <button (click)="confirm()" [ngClass]="confirmButtonClasses">
-          {{ confirmText }}
-        </button>
+        ></cashly-button>
+        <cashly-button
+          [text]="confirmText"
+          [variant]="variant === 'destructive' ? 'primary' : 'primary'"
+          size="sm"
+          (click)="confirm()"
+        ></cashly-button>
       </div>
     </div>
   </div>

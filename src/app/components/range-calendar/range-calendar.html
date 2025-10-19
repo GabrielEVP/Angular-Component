@@ -1,0 +1,83 @@
+<div
+  data-calendar
+  class="w-full max-w-sm p-4 bg-ds-bg-elevated rounded-lg border border-ds-border"
+>
+  <div data-month-header class="flex items-center justify-between mb-4">
+    <button
+      type="button"
+      class="p-2 hover:bg-ds-hover rounded-md transition-colors"
+      (click)="previousMonth()"
+    >
+      <svg
+        class="w-5 h-5"
+        fill="none"
+        stroke="currentColor"
+        viewBox="0 0 24 24"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          d="M15 19l-7-7 7-7"
+        ></path>
+      </svg>
+    </button>
+
+    <h3 class="font-semibold text-ds-text-primary">{{ currentMonthYear }}</h3>
+
+    <button
+      type="button"
+      class="p-2 hover:bg-ds-hover rounded-md transition-colors"
+      (click)="nextMonth()"
+    >
+      <svg
+        class="w-5 h-5"
+        fill="none"
+        stroke="currentColor"
+        viewBox="0 0 24 24"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          d="M9 5l7 7-7 7"
+        ></path>
+      </svg>
+    </button>
+  </div>
+
+  <div class="grid grid-cols-7 gap-1 mb-2">
+    @for (day of weekDays; track day) {
+    <div
+      class="w-10 h-10 flex items-center justify-center text-xs font-medium text-ds-text-secondary"
+    >
+      {{ day }}
+    </div>
+    }
+  </div>
+
+  <div data-days-grid class="grid grid-cols-7 gap-1">
+    @for (date of daysInMonth; track date.getTime()) {
+    <button
+      type="button"
+      [ngClass]="getDayClasses(date)"
+      [disabled]="isDisabled(date)"
+      (click)="selectDate(date)"
+    >
+      {{ date.getDate() }}
+    </button>
+    }
+  </div>
+
+  @if (startDate && endDate) {
+  <div class="mt-4 pt-4 border-t border-ds-border">
+    <div class="flex items-center justify-between text-sm">
+      <span class="text-ds-text-secondary">Selected Range:</span>
+      <span class="font-medium text-ds-text-primary">
+        {{ startDate.toLocaleDateString() }} - {{ endDate.toLocaleDateString()
+        }}
+      </span>
+    </div>
+  </div>
+  }
+</div>
