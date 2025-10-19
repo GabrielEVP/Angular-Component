@@ -70,7 +70,7 @@ describe('TextareaComponent', () => {
     });
 
     it('should emit valueChange event', () => {
-      const spy = vi.spyOn(component.valueChange, 'emit');
+      const spy = jest.spyOn(component.valueChange, 'emit');
       component.value = 'Test value';
       fixture.detectChanges();
 
@@ -254,7 +254,7 @@ describe('TextareaComponent', () => {
 
   describe('Events', () => {
     it('should emit blur event', () => {
-      const spy = vi.spyOn(component.blurEvent, 'emit');
+      const spy = jest.spyOn(component.blurEvent, 'emit');
       const textarea = fixture.nativeElement.querySelector('textarea');
 
       textarea.dispatchEvent(new Event('blur'));
@@ -262,7 +262,7 @@ describe('TextareaComponent', () => {
     });
 
     it('should emit focus event', () => {
-      const spy = vi.spyOn(component.focusEvent, 'emit');
+      const spy = jest.spyOn(component.focusEvent, 'emit');
       const textarea = fixture.nativeElement.querySelector('textarea');
 
       textarea.dispatchEvent(new Event('focus'));

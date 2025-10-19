@@ -1,6 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { LabelComponent } from './label';
-import { vi } from 'vitest';
 
 describe('LabelComponent', () => {
   let component: LabelComponent;
@@ -175,7 +174,7 @@ describe('LabelComponent', () => {
 
   describe('Click Events', () => {
     it('should emit labelClick event when clicked', () => {
-      const spy = vi.spyOn(component.labelClick, 'emit');
+      const spy = jest.spyOn(component.labelClick, 'emit');
       const label = fixture.nativeElement.querySelector('label');
 
       label.click();
@@ -186,7 +185,7 @@ describe('LabelComponent', () => {
     it('should not prevent default label behavior', () => {
       const label = fixture.nativeElement.querySelector('label');
       const event = new MouseEvent('click');
-      const preventDefaultSpy = vi.spyOn(event, 'preventDefault');
+      const preventDefaultSpy = jest.spyOn(event, 'preventDefault');
 
       label.dispatchEvent(event);
 

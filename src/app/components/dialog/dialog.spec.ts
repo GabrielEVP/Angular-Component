@@ -71,7 +71,7 @@ describe('DialogComponent', () => {
 
   describe('Open/Close', () => {
     it('should emit openChange on close', () => {
-      const spy = vi.spyOn(component.openChange, 'emit');
+      const spy = jest.spyOn(component.openChange, 'emit');
       component.open = true;
       component.close();
 
@@ -306,14 +306,14 @@ describe('DialogComponent', () => {
 
   describe('Events', () => {
     it('should emit closed event', () => {
-      const spy = vi.spyOn(component.closed, 'emit');
+      const spy = jest.spyOn(component.closed, 'emit');
       component.close();
 
       expect(spy).toHaveBeenCalled();
     });
 
     it('should emit backdropClick event', () => {
-      const spy = vi.spyOn(component.backdropClick, 'emit');
+      const spy = jest.spyOn(component.backdropClick, 'emit');
       component.open = true;
       fixture.detectChanges();
 

@@ -46,32 +46,17 @@ describe('ButtonComponent', () => {
     component.variant = 'primary';
     fixture.detectChanges();
     const button = fixture.nativeElement.querySelector('button');
-    expect(button?.className).toContain('bg-black');
-    expect(button?.className).toContain('text-white');
+    expect(button?.className).toContain('bg-ds-primary');
+    expect(button?.className).toContain('text-ds-primary-text');
   });
 
   it('should apply correct classes for secondary variant', () => {
     component.variant = 'secondary';
     fixture.detectChanges();
     const button = fixture.nativeElement.querySelector('button');
-    expect(button?.className).toContain('bg-gray-200');
-    expect(button?.className).toContain('text-black');
-  });
-
-  it('should apply correct classes for outline variant', () => {
-    component.variant = 'outline';
-    fixture.detectChanges();
-    const button = fixture.nativeElement.querySelector('button');
-    expect(button?.className).toContain('border-black');
-    expect(button?.className).toContain('text-black');
-  });
-
-  it('should apply correct classes for ghost variant', () => {
-    component.variant = 'ghost';
-    fixture.detectChanges();
-    const button = fixture.nativeElement.querySelector('button');
-    expect(button?.className).toContain('text-black');
-    expect(button?.className).toContain('hover:bg-gray-100');
+    expect(button?.className).toContain('bg-transparent');
+    expect(button?.className).toContain('text-ds-text-primary');
+    expect(button?.className).toContain('border-ds-border');
   });
 
   it('should apply correct classes for small size', () => {

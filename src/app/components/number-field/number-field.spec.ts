@@ -57,7 +57,7 @@ describe('NumberFieldComponent', () => {
     });
 
     it('should emit valueChange event', () => {
-      const spy = vi.spyOn(component.valueChange, 'emit');
+      const spy = jest.spyOn(component.valueChange, 'emit');
       component.onValueChange(50);
 
       expect(spy).toHaveBeenCalledWith(50);
@@ -280,7 +280,7 @@ describe('NumberFieldComponent', () => {
 
   describe('Events', () => {
     it('should emit blur event', () => {
-      const spy = vi.spyOn(component.blurEvent, 'emit');
+      const spy = jest.spyOn(component.blurEvent, 'emit');
       const input = fixture.nativeElement.querySelector('input');
 
       input.dispatchEvent(new Event('blur'));
@@ -288,7 +288,7 @@ describe('NumberFieldComponent', () => {
     });
 
     it('should emit focus event', () => {
-      const spy = vi.spyOn(component.focusEvent, 'emit');
+      const spy = jest.spyOn(component.focusEvent, 'emit');
       const input = fixture.nativeElement.querySelector('input');
 
       input.dispatchEvent(new Event('focus'));

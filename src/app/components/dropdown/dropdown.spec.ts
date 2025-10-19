@@ -157,7 +157,7 @@ describe('DropdownComponent', () => {
   });
 
   it('should toggle dropdown when trigger is clicked', () => {
-    spyOn(component, 'toggleDropdown');
+    jest.spyOn(component, 'toggleDropdown');
     const trigger = fixture.nativeElement.querySelector('button');
     trigger?.click();
     expect(component.toggleDropdown).toHaveBeenCalled();

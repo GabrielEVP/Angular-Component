@@ -116,7 +116,7 @@ describe('ToastComponent', () => {
 
     component.ngOnInit();
 
-    spyOn(window, 'clearTimeout');
+    jest.spyOn(window, 'clearTimeout');
 
     component.ngOnDestroy();
 

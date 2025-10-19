@@ -104,13 +104,13 @@ describe('SheetComponent', () => {
     });
 
     it('should emit openChange', () => {
-      const spy = vi.spyOn(component.openChange, 'emit');
+      const spy = jest.spyOn(component.openChange, 'emit');
       component.close();
       expect(spy).toHaveBeenCalledWith(false);
     });
 
     it('should emit closed event', () => {
-      const spy = vi.spyOn(component.closed, 'emit');
+      const spy = jest.spyOn(component.closed, 'emit');
       component.close();
       expect(spy).toHaveBeenCalled();
     });

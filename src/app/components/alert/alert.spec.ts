@@ -53,29 +53,29 @@ describe('AlertComponent', () => {
   it('should apply correct classes for default variant', () => {
     component.variant = 'default';
     fixture.detectChanges();
-    expect(component.alertClasses).toContain('bg-gray-50');
-    expect(component.alertClasses).toContain('border-gray-300');
+    expect(component.alertClasses).toContain('bg-ds-bg-secondary');
+    expect(component.alertClasses).toContain('border-ds-border');
   });
 
   it('should apply correct classes for error variant', () => {
     component.variant = 'error';
     fixture.detectChanges();
-    expect(component.alertClasses).toContain('bg-red-50');
-    expect(component.alertClasses).toContain('border-red-300');
+    expect(component.alertClasses).toContain('bg-ds-error/10');
+    expect(component.alertClasses).toContain('border-ds-error/30');
   });
 
   it('should apply correct classes for warning variant', () => {
     component.variant = 'warning';
     fixture.detectChanges();
-    expect(component.alertClasses).toContain('bg-yellow-50');
-    expect(component.alertClasses).toContain('border-yellow-300');
+    expect(component.alertClasses).toContain('bg-ds-warning/10');
+    expect(component.alertClasses).toContain('border-ds-warning/30');
   });
 
   it('should apply correct classes for success variant', () => {
     component.variant = 'success';
     fixture.detectChanges();
-    expect(component.alertClasses).toContain('bg-green-50');
-    expect(component.alertClasses).toContain('border-green-300');
+    expect(component.alertClasses).toContain('bg-ds-success/10');
+    expect(component.alertClasses).toContain('border-ds-success/30');
   });
 
   it('should show dismiss button when dismissible is true', () => {
@@ -101,21 +101,21 @@ describe('AlertComponent', () => {
 
   it('should show correct icon color for error variant', () => {
     component.variant = 'error';
-    expect(component.iconColor).toBe('text-red-600');
+    expect(component.iconColor).toBe('text-ds-error');
   });
 
   it('should show correct icon color for warning variant', () => {
     component.variant = 'warning';
-    expect(component.iconColor).toBe('text-yellow-600');
+    expect(component.iconColor).toBe('text-ds-warning');
   });
 
   it('should show correct icon color for success variant', () => {
     component.variant = 'success';
-    expect(component.iconColor).toBe('text-green-600');
+    expect(component.iconColor).toBe('text-ds-success');
   });
 
   it('should show correct icon color for default variant', () => {
     component.variant = 'default';
-    expect(component.iconColor).toBe('text-gray-600');
+    expect(component.iconColor).toBe('text-ds-text-secondary');
   });
 });

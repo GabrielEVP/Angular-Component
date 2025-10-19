@@ -50,7 +50,7 @@ describe('SidebarComponent', () => {
     });
 
     it('should emit openChange on toggle', () => {
-      const spy = vi.spyOn(component.openChange, 'emit');
+      const spy = jest.spyOn(component.openChange, 'emit');
       component.toggle();
 
       expect(spy).toHaveBeenCalled();
@@ -64,7 +64,7 @@ describe('SidebarComponent', () => {
     });
 
     it('should emit closed event', () => {
-      const spy = vi.spyOn(component.closed, 'emit');
+      const spy = jest.spyOn(component.closed, 'emit');
       component.close();
 
       expect(spy).toHaveBeenCalled();
@@ -164,7 +164,7 @@ describe('SidebarComponent', () => {
     });
 
     it('should emit collapsedChange', () => {
-      const spy = vi.spyOn(component.collapsedChange, 'emit');
+      const spy = jest.spyOn(component.collapsedChange, 'emit');
       component.toggleCollapse();
 
       expect(spy).toHaveBeenCalled();

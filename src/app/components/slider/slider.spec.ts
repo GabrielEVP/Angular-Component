@@ -106,7 +106,7 @@ describe('SliderComponent', () => {
   });
 
   it('should register onChange callback', () => {
-    const fn = jasmine.createSpy('onChange');
+    const fn = jest.fn();
     component.registerOnChange(fn);
 
     const mockEvent = {
@@ -119,7 +119,7 @@ describe('SliderComponent', () => {
   });
 
   it('should call onTouched on input', () => {
-    const fn = jasmine.createSpy('onTouched');
+    const fn = jest.fn();
     component.registerOnTouched(fn);
 
     const mockEvent = {

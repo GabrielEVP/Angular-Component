@@ -461,7 +461,7 @@ describe('PinInputComponent', () => {
 
   describe('Complete Event', () => {
     it('should emit complete event when all fields filled', () => {
-      spyOn(component.complete, 'emit');
+      jest.spyOn(component.complete, 'emit');
 
       component.values = ['1', '2', '3', ''];
       component.notifyValueChange();

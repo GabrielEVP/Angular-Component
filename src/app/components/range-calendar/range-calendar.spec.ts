@@ -113,7 +113,7 @@ describe('RangeCalendarComponent', () => {
 
   describe('Events', () => {
     it('should emit rangeChange when range complete', () => {
-      const spy = vi.spyOn(component.rangeChange, 'emit');
+      const spy = jest.spyOn(component.rangeChange, 'emit');
       const start = new Date(2024, 0, 10);
       const end = new Date(2024, 0, 20);
       component.selectDate(start);

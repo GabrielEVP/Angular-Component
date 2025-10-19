@@ -78,7 +78,7 @@ describe('EmptyComponent', () => {
     component.actionText = 'Add Item';
     fixture.detectChanges();
 
-    spyOn(component.actionClick, 'emit');
+    jest.spyOn(component.actionClick, 'emit');
 
     const button = fixture.nativeElement.querySelector('button');
     button?.click();

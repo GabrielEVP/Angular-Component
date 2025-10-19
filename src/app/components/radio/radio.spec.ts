@@ -120,7 +120,7 @@ describe('RadioComponent', () => {
   });
 
   it('should register onChange callback', () => {
-    const fn = jasmine.createSpy('onChange');
+    const fn = jest.fn();
     component.registerOnChange(fn);
     component.value = 'test';
 
@@ -130,7 +130,7 @@ describe('RadioComponent', () => {
   });
 
   it('should call onTouched when selected', () => {
-    const fn = jasmine.createSpy('onTouched');
+    const fn = jest.fn();
     component.registerOnTouched(fn);
 
     component.select();

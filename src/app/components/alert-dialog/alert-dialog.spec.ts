@@ -67,13 +67,13 @@ describe('AlertDialogComponent', () => {
   });
 
   it('should emit onCancel when cancel is called', () => {
-    spyOn(component.onCancel, 'emit');
+    jest.spyOn(component.onCancel, 'emit');
     component.cancel();
     expect(component.onCancel.emit).toHaveBeenCalled();
   });
 
   it('should emit onConfirm when confirm is called', () => {
-    spyOn(component.onConfirm, 'emit');
+    jest.spyOn(component.onConfirm, 'emit');
     component.confirm();
     expect(component.onConfirm.emit).toHaveBeenCalled();
   });
@@ -85,7 +85,7 @@ describe('AlertDialogComponent', () => {
   });
 
   it('should emit isOpenChange when cancel is called', () => {
-    spyOn(component.isOpenChange, 'emit');
+    jest.spyOn(component.isOpenChange, 'emit');
     component.cancel();
     expect(component.isOpenChange.emit).toHaveBeenCalledWith(false);
   });

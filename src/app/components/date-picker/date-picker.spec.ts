@@ -149,14 +149,14 @@ describe('DatePickerComponent', () => {
 
   describe('Events', () => {
     it('should emit valueChange', () => {
-      const spy = vi.spyOn(component.valueChange, 'emit');
+      const spy = jest.spyOn(component.valueChange, 'emit');
       const date = new Date(2024, 5, 15);
       component.selectDate(date);
       expect(spy).toHaveBeenCalledWith(date);
     });
 
     it('should emit openChange', () => {
-      const spy = vi.spyOn(component.openChange, 'emit');
+      const spy = jest.spyOn(component.openChange, 'emit');
       component.toggleCalendar();
       expect(spy).toHaveBeenCalledWith(true);
     });

@@ -68,7 +68,7 @@ describe('ToggleComponent', () => {
     });
 
     it('should emit pressedChange event', () => {
-      const spy = vi.spyOn(component.pressedChange, 'emit');
+      const spy = jest.spyOn(component.pressedChange, 'emit');
       const button = fixture.nativeElement.querySelector('button');
 
       button.click();
@@ -211,7 +211,7 @@ describe('ToggleComponent', () => {
 
   describe('Events', () => {
     it('should emit toggle event on click', () => {
-      const spy = vi.spyOn(component.toggleEvent, 'emit');
+      const spy = jest.spyOn(component.toggleEvent, 'emit');
       const button = fixture.nativeElement.querySelector('button');
 
       button.click();
@@ -222,7 +222,7 @@ describe('ToggleComponent', () => {
       component.disabled = true;
       fixture.detectChanges();
 
-      const spy = vi.spyOn(component.toggleEvent, 'emit');
+      const spy = jest.spyOn(component.toggleEvent, 'emit');
       const button = fixture.nativeElement.querySelector('button');
 
       button.click();

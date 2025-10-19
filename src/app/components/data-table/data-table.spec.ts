@@ -63,7 +63,7 @@ describe('DataTableComponent', () => {
     });
 
     it('should emit sortChange', () => {
-      const spy = vi.spyOn(component.sortChange, 'emit');
+      const spy = jest.spyOn(component.sortChange, 'emit');
       component.sort('id');
       expect(spy).toHaveBeenCalledWith({ key: 'id', direction: 'asc' });
     });
@@ -101,7 +101,7 @@ describe('DataTableComponent', () => {
     });
 
     it('should emit selectionChange', () => {
-      const spy = vi.spyOn(component.selectionChange, 'emit');
+      const spy = jest.spyOn(component.selectionChange, 'emit');
       component.toggleRow(component.data[0]);
       expect(spy).toHaveBeenCalled();
     });
@@ -139,7 +139,7 @@ describe('DataTableComponent', () => {
     });
 
     it('should emit pageChange', () => {
-      const spy = vi.spyOn(component.pageChange, 'emit');
+      const spy = jest.spyOn(component.pageChange, 'emit');
       component.nextPage();
       expect(spy).toHaveBeenCalledWith(2);
     });

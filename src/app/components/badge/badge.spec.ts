@@ -42,32 +42,32 @@ describe('BadgeComponent', () => {
 
   it('should apply correct classes for default variant', () => {
     component.variant = 'default';
-    expect(component.badgeClasses).toContain('bg-black');
-    expect(component.badgeClasses).toContain('text-white');
+    expect(component.badgeClasses).toContain('bg-ds-text-primary');
+    expect(component.badgeClasses).toContain('text-ds-bg-primary');
   });
 
   it('should apply correct classes for secondary variant', () => {
     component.variant = 'secondary';
-    expect(component.badgeClasses).toContain('bg-gray-200');
-    expect(component.badgeClasses).toContain('text-gray-900');
+    expect(component.badgeClasses).toContain('bg-ds-bg-tertiary');
+    expect(component.badgeClasses).toContain('text-ds-text-primary');
   });
 
   it('should apply correct classes for outline variant', () => {
     component.variant = 'outline';
     expect(component.badgeClasses).toContain('border');
-    expect(component.badgeClasses).toContain('border-black');
-    expect(component.badgeClasses).toContain('text-black');
+    expect(component.badgeClasses).toContain('border-ds-border');
+    expect(component.badgeClasses).toContain('text-ds-text-primary');
   });
 
   it('should apply correct classes for destructive variant', () => {
     component.variant = 'destructive';
-    expect(component.badgeClasses).toContain('bg-red-600');
+    expect(component.badgeClasses).toContain('bg-ds-error');
     expect(component.badgeClasses).toContain('text-white');
   });
 
   it('should apply correct classes for success variant', () => {
     component.variant = 'success';
-    expect(component.badgeClasses).toContain('bg-green-600');
+    expect(component.badgeClasses).toContain('bg-ds-success');
     expect(component.badgeClasses).toContain('text-white');
   });
 

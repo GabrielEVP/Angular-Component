@@ -80,7 +80,7 @@ describe('CarouselComponent', () => {
     });
 
     it('should emit slideChange', () => {
-      const spy = vi.spyOn(component.slideChange, 'emit');
+      const spy = jest.spyOn(component.slideChange, 'emit');
       component.next();
       expect(spy).toHaveBeenCalledWith(1);
     });

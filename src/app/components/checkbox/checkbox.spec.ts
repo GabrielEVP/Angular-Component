@@ -154,7 +154,7 @@ describe('CheckboxComponent', () => {
   });
 
   it('should call toggle when checkbox is clicked', () => {
-    spyOn(component, 'toggle');
+    jest.spyOn(component, 'toggle');
     const checkbox = fixture.nativeElement.querySelector('[role="checkbox"]');
     checkbox.click();
     expect(component.toggle).toHaveBeenCalled();

@@ -162,7 +162,7 @@ describe('NoDataComponent', () => {
 
   it('should call onActionClick when button is clicked', () => {
     component.actionText = 'Add Item';
-    spyOn(component, 'onActionClick');
+    jest.spyOn(component, 'onActionClick');
     fixture.detectChanges();
 
     const button = fixture.nativeElement.querySelector('button');
