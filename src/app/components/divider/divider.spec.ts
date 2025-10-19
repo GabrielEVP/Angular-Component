@@ -39,7 +39,7 @@ describe('DividerComponent', () => {
   it('should apply correct classes for horizontal thin divider', () => {
     component.orientation = 'horizontal';
     component.thickness = 'thin';
-    expect(component.dividerClasses).toContain('bg-gray-300');
+    expect(component.dividerClasses).toContain('bg-ds-elevated');
     expect(component.dividerClasses).toContain('h-px');
   });
 

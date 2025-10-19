@@ -48,7 +48,7 @@ describe('CardComponent', () => {
     const card = fixture.nativeElement.querySelector('div');
     expect(card?.className).toContain('bg-ds-bg-primary');
     expect(card?.className).toContain('border-2');
-    expect(card?.className).toContain('border-ds-text-primary');
+    expect(card?.className).toContain('border-ds-border');
   });
 
   it('should apply correct classes for elevated variant', () => {

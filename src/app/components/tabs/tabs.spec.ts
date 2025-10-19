@@ -110,7 +110,7 @@ describe('TabsComponent', () => {
     const tab: TabItem = { id: 'tab2', label: 'Tab 2', content: 'Content 2' };
     const classes = component.getTabClasses(tab);
 
-    expect(classes).toContain('text-gray-500');
+    expect(classes).toContain('text-ds-text-secondary');
     expect(classes).toContain('hover:text-gray-700');
   });
 

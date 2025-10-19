@@ -93,7 +93,7 @@ describe('AvatarComponent', () => {
 
   it('should apply correct status classes for offline', () => {
     component.status = 'offline';
-    expect(component.statusClasses).toContain('bg-ds-text-tertiary');
+    expect(component.statusClasses).toContain('bg-ds-elevated');
   });
 
   it('should apply correct status classes for away', () => {
@@ -141,7 +141,7 @@ describe('AvatarComponent', () => {
     component.status = 'online';
     fixture.detectChanges();
     const statusIndicator =
-      fixture.nativeElement.querySelector('.bg-green-500');
+      fixture.nativeElement.querySelector('.bg-ds-success');
     expect(statusIndicator).toBeTruthy();
   });
 

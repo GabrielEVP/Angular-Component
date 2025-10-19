@@ -63,8 +63,8 @@ describe('ButtonComponent', () => {
     component.size = 'sm';
     fixture.detectChanges();
     const button = fixture.nativeElement.querySelector('button');
-    expect(button?.className).toContain('px-3');
-    expect(button?.className).toContain('py-1.5');
+    expect(button?.className).toContain('px-4');
+    expect(button?.className).toContain('py-2');
     expect(button?.className).toContain('text-sm');
   });
 
@@ -72,7 +72,7 @@ describe('ButtonComponent', () => {
     component.size = 'lg';
     fixture.detectChanges();
     const button = fixture.nativeElement.querySelector('button');
-    expect(button?.className).toContain('px-6');
+    expect(button?.className).toContain('px-8');
     expect(button?.className).toContain('py-3');
     expect(button?.className).toContain('text-base');
   });

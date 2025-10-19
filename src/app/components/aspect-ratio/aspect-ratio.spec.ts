@@ -78,6 +78,7 @@ describe('AspectRatioComponent', () => {
   describe('Predefined Ratios', () => {
     it('should handle video preset (16/9)', () => {
       component.preset = 'video';
+      component.ngOnChanges();
       fixture.detectChanges();
 
       expect(component.paddingPercentage).toBeCloseTo(56.25);
@@ -85,6 +86,7 @@ describe('AspectRatioComponent', () => {
 
     it('should handle square preset (1/1)', () => {
       component.preset = 'square';
+      component.ngOnChanges();
       fixture.detectChanges();
 
       expect(component.paddingPercentage).toBe(100);
@@ -92,6 +94,7 @@ describe('AspectRatioComponent', () => {
 
     it('should handle portrait preset (3/4)', () => {
       component.preset = 'portrait';
+      component.ngOnChanges();
       fixture.detectChanges();
 
       expect(component.paddingPercentage).toBeCloseTo(133.333, 2);
@@ -99,6 +102,7 @@ describe('AspectRatioComponent', () => {
 
     it('should handle ultrawide preset (21/9)', () => {
       component.preset = 'ultrawide';
+      component.ngOnChanges();
       fixture.detectChanges();
 
       expect(component.paddingPercentage).toBeCloseTo(42.857, 2);
@@ -106,6 +110,7 @@ describe('AspectRatioComponent', () => {
 
     it('should handle classic preset (4/3)', () => {
       component.preset = 'classic';
+      component.ngOnChanges();
       fixture.detectChanges();
 
       expect(component.paddingPercentage).toBe(75);
@@ -114,6 +119,7 @@ describe('AspectRatioComponent', () => {
     it('should prioritize ratio over preset', () => {
       component.preset = 'video';
       component.ratio = 1;
+      component.ngOnChanges();
       fixture.detectChanges();
 
       expect(component.paddingPercentage).toBe(100);
@@ -141,6 +147,7 @@ describe('AspectRatioComponent', () => {
   describe('Dynamic Padding', () => {
     it('should apply correct padding-bottom style', () => {
       component.ratio = 16 / 9;
+      component.ngOnChanges();
       fixture.detectChanges();
 
       const paddingDiv = fixture.nativeElement.querySelector(
@@ -153,6 +160,7 @@ describe('AspectRatioComponent', () => {
 
     it('should update padding when ratio changes', () => {
       component.ratio = 16 / 9;
+      component.ngOnChanges();
       fixture.detectChanges();
       let paddingDiv = fixture.nativeElement.querySelector(
         'div > div:first-child'
@@ -161,6 +169,7 @@ describe('AspectRatioComponent', () => {
       expect(style).toContain('56.25%');
 
       component.ratio = 1;
+      component.ngOnChanges();
       fixture.detectChanges();
       paddingDiv = fixture.nativeElement.querySelector('div > div:first-child');
       style = paddingDiv.getAttribute('style');
@@ -171,6 +180,7 @@ describe('AspectRatioComponent', () => {
   describe('Edge Cases', () => {
     it('should handle very small ratio', () => {
       component.ratio = 0.1;
+      component.ngOnChanges();
       fixture.detectChanges();
 
       expect(component.paddingPercentage).toBe(1000);
@@ -178,6 +188,7 @@ describe('AspectRatioComponent', () => {
 
     it('should handle very large ratio', () => {
       component.ratio = 10;
+      component.ngOnChanges();
       fixture.detectChanges();
 
       expect(component.paddingPercentage).toBe(10);

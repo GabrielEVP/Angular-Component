@@ -67,7 +67,7 @@ describe('SkeletonComponent', () => {
   it('should apply correct variant classes for rectangle', () => {
     component.variant = 'rectangle';
     fixture.detectChanges();
-    expect(component.skeletonClasses).toContain('rounded-lg');
+    expect(component.skeletonClasses).toContain('rounded-md');
   });
 
   it('should apply correct size classes for text variant small', () => {

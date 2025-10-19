@@ -132,19 +132,19 @@ describe('ToastComponent', () => {
   it('should apply correct variant classes for success', () => {
     component.variant = 'success';
     fixture.detectChanges();
-    expect(component.toastClasses).toContain('border-green-200');
+    expect(component.toastClasses).toContain('border-ds-success/30');
   });
 
   it('should apply correct variant classes for error', () => {
     component.variant = 'error';
     fixture.detectChanges();
-    expect(component.toastClasses).toContain('border-red-200');
+    expect(component.toastClasses).toContain('border-ds-error/30');
   });
 
   it('should apply correct variant classes for warning', () => {
     component.variant = 'warning';
     fixture.detectChanges();
-    expect(component.toastClasses).toContain('border-yellow-200');
+    expect(component.toastClasses).toContain('border-ds-warning/30');
   });
 
   it('should apply correct position classes for top-right', () => {
@@ -178,25 +178,25 @@ describe('ToastComponent', () => {
   it('should apply correct icon classes for default variant', () => {
     component.variant = 'default';
     fixture.detectChanges();
-    expect(component.iconClasses).toContain('text-gray-500');
+    expect(component.iconClasses).toContain('text-ds-text-secondary');
   });
 
   it('should apply correct icon classes for success variant', () => {
     component.variant = 'success';
     fixture.detectChanges();
-    expect(component.iconClasses).toContain('text-green-500');
+    expect(component.iconClasses).toContain('text-ds-success');
   });
 
   it('should apply correct icon classes for error variant', () => {
     component.variant = 'error';
     fixture.detectChanges();
-    expect(component.iconClasses).toContain('text-red-500');
+    expect(component.iconClasses).toContain('text-ds-error');
   });
 
   it('should apply correct icon classes for warning variant', () => {
     component.variant = 'warning';
     fixture.detectChanges();
-    expect(component.iconClasses).toContain('text-yellow-500');
+    expect(component.iconClasses).toContain('text-ds-warning');
   });
 
   it('should return correct icon path for each variant', () => {

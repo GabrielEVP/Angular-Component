@@ -63,7 +63,7 @@ describe('InputComponent', () => {
   it('should apply correct classes for medium size', () => {
     component.size = 'md';
     fixture.detectChanges();
-    expect(component.inputClasses).toContain('px-4');
+    expect(component.inputClasses).toContain('px-3');
     expect(component.inputClasses).toContain('py-2');
     expect(component.inputClasses).toContain('text-sm');
   });
@@ -72,15 +72,15 @@ describe('InputComponent', () => {
     component.size = 'lg';
     fixture.detectChanges();
     expect(component.inputClasses).toContain('px-4');
-    expect(component.inputClasses).toContain('py-3');
+    expect(component.inputClasses).toContain('py-2.5');
     expect(component.inputClasses).toContain('text-base');
   });
 
   it('should apply error classes when error is true', () => {
     component.error = true;
     fixture.detectChanges();
-    expect(component.inputClasses).toContain('border-red-500');
-    expect(component.inputClasses).toContain('focus:ring-red-500');
+    expect(component.inputClasses).toContain('border-ds-error');
+    expect(component.inputClasses).toContain('focus:ring-ds-error');
   });
 
   it('should apply disabled classes when disabled is true', () => {
