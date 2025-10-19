@@ -1,6 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { CalendarComponent } from './calendar';
-import { vi } from 'vitest';
 
 describe('CalendarComponent', () => {
   let component: CalendarComponent;
@@ -155,7 +154,7 @@ describe('CalendarComponent', () => {
     });
 
     it('should regenerate calendar when goToToday is called', () => {
-      const spy = vi.spyOn(component, 'generateCalendar');
+      const spy = jest.spyOn(component, 'generateCalendar');
       component.goToToday();
 
       expect(spy).toHaveBeenCalled();
@@ -482,7 +481,7 @@ describe('CalendarComponent', () => {
 
   describe('User Interactions', () => {
     it('should call previousMonth when previous button is clicked', () => {
-      const spy = vi.spyOn(component, 'previousMonth');
+      const spy = jest.spyOn(component, 'previousMonth');
       const prevButton = fixture.nativeElement.querySelector(
         'button[aria-label="Previous month"]'
       );
@@ -491,7 +490,7 @@ describe('CalendarComponent', () => {
     });
 
     it('should call nextMonth when next button is clicked', () => {
-      const spy = vi.spyOn(component, 'nextMonth');
+      const spy = jest.spyOn(component, 'nextMonth');
       const nextButton = fixture.nativeElement.querySelector(
         'button[aria-label="Next month"]'
       );
@@ -500,7 +499,7 @@ describe('CalendarComponent', () => {
     });
 
     it('should call previousYear when previous year button is clicked', () => {
-      const spy = vi.spyOn(component, 'previousYear');
+      const spy = jest.spyOn(component, 'previousYear');
       const prevYearButton = fixture.nativeElement.querySelector(
         'button[aria-label="Previous year"]'
       );
@@ -509,7 +508,7 @@ describe('CalendarComponent', () => {
     });
 
     it('should call nextYear when next year button is clicked', () => {
-      const spy = vi.spyOn(component, 'nextYear');
+      const spy = jest.spyOn(component, 'nextYear');
       const nextYearButton = fixture.nativeElement.querySelector(
         'button[aria-label="Next year"]'
       );
@@ -518,7 +517,7 @@ describe('CalendarComponent', () => {
     });
 
     it('should call goToToday when today button is clicked', () => {
-      const spy = vi.spyOn(component, 'goToToday');
+      const spy = jest.spyOn(component, 'goToToday');
       const buttons = fixture.nativeElement.querySelectorAll('button');
       const todayBtn = Array.from(buttons).find((btn: Element) =>
         btn.textContent?.includes('Today:')
