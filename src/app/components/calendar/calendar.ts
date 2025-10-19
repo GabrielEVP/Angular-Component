@@ -1,10 +1,15 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
 export interface CalendarDay {
   date: Date;
   day: number;
   isCurrentMonth: boolean;
+}
+
+export interface WeekDay {
+  short: string;
+  full: string;
 }
 
 @Component({
@@ -19,7 +24,18 @@ export class CalendarComponent implements OnInit {
   selectedDate: Date | null = null;
   calendarDays: CalendarDay[] = [];
 
-  readonly weekDays = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  @Input() disableOtherMonthDays = false;
+
+  readonly weekDays: WeekDay[] = [
+    { short: 'Sun', full: 'Sunday' },
+    { short: 'Mon', full: 'Monday' },
+    { short: 'Tue', full: 'Tuesday' },
+    { short: 'Wed', full: 'Wednesday' },
+    { short: 'Thu', full: 'Thursday' },
+    { short: 'Fri', full: 'Friday' },
+    { short: 'Sat', full: 'Saturday' },
+  ];
+
   readonly monthNames = [
     'January',
     'February',
@@ -49,6 +65,15 @@ export class CalendarComponent implements OnInit {
     return this.monthNames[this.currentMonth];
   }
 
+  get todayFormatted(): string {
+    const today = new Date();
+    return today.toLocaleDateString('en-US', {
+      month: 'short',
+      day: 'numeric',
+      year: 'numeric',
+    });
+  }
+
   previousMonth(): void {
     if (this.currentMonth === 0) {
       this.currentMonth = 11;
@@ -66,6 +91,24 @@ export class CalendarComponent implements OnInit {
     } else {
       this.currentMonth++;
     }
+    this.generateCalendar();
+  }
+
+  previousYear(): void {
+    this.currentYear--;
+    this.generateCalendar();
+  }
+
+  nextYear(): void {
+    this.currentYear++;
+    this.generateCalendar();
+  }
+
+  goToToday(): void {
+    const today = new Date();
+    this.currentMonth = today.getMonth();
+    this.currentYear = today.getFullYear();
+    this.selectedDate = today;
     this.generateCalendar();
   }
 
@@ -141,20 +184,27 @@ export class CalendarComponent implements OnInit {
 
   getDayClasses(calendarDay: CalendarDay): string {
     const baseClasses =
-      'relative inline-flex items-center justify-center w-10 h-10 text-sm font-medium rounded-lg transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-ds-focus focus:ring-offset-2 focus:ring-offset-ds-bg-primary';
+      'relative inline-flex items-center justify-center w-11 h-11 text-sm font-medium rounded-xl transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ds-primary focus-visible:ring-offset-1 disabled:cursor-not-allowed disabled:opacity-30';
 
-    const currentMonthClasses = calendarDay.isCurrentMonth
-      ? 'text-ds-text-primary hover:bg-ds-hover'
-      : 'text-ds-text-tertiary opacity-40 hover:bg-ds-hover hover:opacity-60';
+    const isSelectedDay = this.isSelected(calendarDay.date);
+    const isTodayDay = this.isToday(calendarDay.date);
 
-    const todayClasses = this.isToday(calendarDay.date)
-      ? 'font-bold ring-2 ring-ds-primary ring-inset'
-      : '';
+    let stateClasses = '';
 
-    const selectedClasses = this.isSelected(calendarDay.date)
-      ? 'bg-ds-primary text-ds-primary-text hover:bg-ds-primary/90'
-      : '';
+    if (isSelectedDay) {
+      stateClasses =
+        'bg-ds-primary text-ds-bg-primary font-semibold hover:bg-ds-primary-hover shadow-md scale-105 ring-2 ring-ds-primary/20 ring-offset-1';
+    } else if (isTodayDay) {
+      stateClasses =
+        'font-bold text-ds-primary bg-ds-primary/10 ring-1 ring-inset ring-ds-primary/30 hover:bg-ds-primary/20 hover:ring-ds-primary/50';
+    } else if (calendarDay.isCurrentMonth) {
+      stateClasses =
+        'text-ds-text-primary hover:bg-ds-hover hover:scale-105 active:scale-95';
+    } else {
+      stateClasses =
+        'text-ds-text-tertiary hover:bg-ds-hover/50 hover:text-ds-text-secondary';
+    }
 
-    return `${baseClasses} ${currentMonthClasses} ${todayClasses} ${selectedClasses}`.trim();
+    return `${baseClasses} ${stateClasses}`.trim();
   }
 }

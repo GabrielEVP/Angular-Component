@@ -6,29 +6,24 @@ export type Theme = 'light' | 'dark';
   providedIn: 'root',
 })
 export class ThemeService {
-  // Default to dark mode as per requirements
   private _theme = signal<Theme>('dark');
 
   public readonly theme = this._theme.asReadonly();
 
   constructor() {
-    // Initialize theme on service creation
     this.initializeTheme();
 
-    // Apply theme changes to document
     effect(() => {
       this.applyTheme(this._theme());
     });
   }
 
   private initializeTheme(): void {
-    // Check localStorage for saved preference
     const savedTheme = localStorage.getItem('cashly-theme') as Theme | null;
 
     if (savedTheme) {
       this._theme.set(savedTheme);
     } else {
-      // Default to dark mode (PRIMARY theme)
       this._theme.set('dark');
       localStorage.setItem('cashly-theme', 'dark');
     }
@@ -37,13 +32,10 @@ export class ThemeService {
   private applyTheme(theme: Theme): void {
     const root = document.documentElement;
 
-    // Remove existing theme classes
     root.classList.remove('light', 'dark');
 
-    // Add new theme class
     root.classList.add(theme);
 
-    // Save to localStorage
     localStorage.setItem('cashly-theme', theme);
   }
 

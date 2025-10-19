@@ -1,57 +1,115 @@
 <article
-  class="inline-block rounded-xl bg-ds-bg-elevated border border-ds-border shadow-md p-4 w-full max-w-sm"
+  class="inline-block rounded-2xl bg-ds-bg-elevated border border-ds-border shadow-lg p-6 w-full max-w-md"
 >
-  <header
-    class="flex items-center justify-between mb-4 pb-3 border-b border-ds-border"
-  >
+  <header class="mb-6 space-y-4">
+    <nav class="flex items-center justify-between">
+      <button
+        type="button"
+        (click)="previousYear()"
+        aria-label="Previous year"
+        class="inline-flex items-center justify-center w-8 h-8 rounded-md text-ds-text-secondary hover:text-ds-text-primary hover:bg-ds-hover transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ds-primary focus-visible:ring-offset-1"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke-width="2.5"
+          stroke="currentColor"
+          class="w-4 h-4"
+          aria-hidden="true"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M18.75 19.5l-7.5-7.5 7.5-7.5m-6 15L5.25 12l7.5-7.5"
+          />
+        </svg>
+      </button>
+
+      <div class="flex items-center gap-3">
+        <button
+          type="button"
+          (click)="previousMonth()"
+          aria-label="Previous month"
+          class="inline-flex items-center justify-center w-9 h-9 rounded-lg text-ds-text-primary hover:bg-ds-hover active:scale-95 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ds-primary focus-visible:ring-offset-1"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke-width="2.5"
+            stroke="currentColor"
+            class="w-5 h-5"
+            aria-hidden="true"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M15.75 19.5L8.25 12l7.5-7.5"
+            />
+          </svg>
+        </button>
+
+        <h2
+          class="text-lg font-bold text-ds-text-primary min-w-[180px] text-center"
+        >
+          {{ monthName }} {{ currentYear }}
+        </h2>
+
+        <button
+          type="button"
+          (click)="nextMonth()"
+          aria-label="Next month"
+          class="inline-flex items-center justify-center w-9 h-9 rounded-lg text-ds-text-primary hover:bg-ds-hover active:scale-95 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ds-primary focus-visible:ring-offset-1"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke-width="2.5"
+            stroke="currentColor"
+            class="w-5 h-5"
+            aria-hidden="true"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M8.25 4.5l7.5 7.5-7.5 7.5"
+            />
+          </svg>
+        </button>
+      </div>
+
+      <button
+        type="button"
+        (click)="nextYear()"
+        aria-label="Next year"
+        class="inline-flex items-center justify-center w-8 h-8 rounded-md text-ds-text-secondary hover:text-ds-text-primary hover:bg-ds-hover transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ds-primary focus-visible:ring-offset-1"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke-width="2.5"
+          stroke="currentColor"
+          class="w-4 h-4"
+          aria-hidden="true"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M5.25 4.5l7.5 7.5-7.5 7.5m6-15l7.5 7.5-7.5 7.5"
+          />
+        </svg>
+      </button>
+    </nav>
+
     <button
       type="button"
-      (click)="previousMonth()"
-      aria-label="Previous month"
-      class="inline-flex items-center justify-center w-9 h-9 rounded-lg text-ds-text-primary hover:bg-ds-hover transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-ds-focus focus:ring-offset-2 focus:ring-offset-ds-bg-primary"
+      (click)="goToToday()"
+      class="w-full py-2 px-3 text-sm font-medium text-ds-primary hover:text-ds-primary-hover border border-ds-primary/20 hover:border-ds-primary/40 rounded-lg hover:bg-ds-primary/5 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ds-primary focus-visible:ring-offset-1"
     >
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        fill="none"
-        viewBox="0 0 24 24"
-        stroke-width="2"
-        stroke="currentColor"
-        class="w-5 h-5"
-        aria-hidden="true"
-      >
-        <path
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          d="M15.75 19.5L8.25 12l7.5-7.5"
-        />
-      </svg>
-    </button>
-
-    <h2 class="text-base font-semibold text-ds-text-primary">
-      {{ monthName }} {{ currentYear }}
-    </h2>
-
-    <button
-      type="button"
-      (click)="nextMonth()"
-      aria-label="Next month"
-      class="inline-flex items-center justify-center w-9 h-9 rounded-lg text-ds-text-primary hover:bg-ds-hover transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-ds-focus focus:ring-offset-2 focus:ring-offset-ds-bg-primary"
-    >
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        fill="none"
-        viewBox="0 0 24 24"
-        stroke-width="2"
-        stroke="currentColor"
-        class="w-5 h-5"
-        aria-hidden="true"
-      >
-        <path
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          d="M8.25 4.5l7.5 7.5-7.5 7.5"
-        />
-      </svg>
+      Today: {{ todayFormatted }}
     </button>
   </header>
 
@@ -62,13 +120,15 @@
       class="w-full border-collapse"
     >
       <thead>
-        <tr>
+        <tr class="border-b border-ds-border/50">
           @for (weekDay of weekDays; track weekDay) {
           <th
             scope="col"
-            class="w-10 h-10 text-center text-xs font-semibold text-ds-text-secondary pb-2"
+            class="w-11 h-11 text-center text-xs font-bold uppercase tracking-wide text-ds-text-secondary pb-3"
           >
-            <abbr [title]="weekDay" class="no-underline">{{ weekDay }}</abbr>
+            <abbr [title]="weekDay.full" class="no-underline cursor-help">
+              {{ weekDay.short }}
+            </abbr>
           </th>
           }
         </tr>
@@ -79,16 +139,23 @@
         <tr>
           @for (dayIndex of [0, 1, 2, 3, 4, 5, 6]; track dayIndex) { @if
           (calendarDays[week * 7 + dayIndex]; as calendarDay) {
-          <td class="p-0.5">
+          <td class="p-1 relative">
             <button
               type="button"
               role="gridcell"
               [attr.aria-selected]="isSelected(calendarDay.date)"
               [attr.aria-label]="calendarDay.date.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })"
+              [disabled]="!calendarDay.isCurrentMonth && disableOtherMonthDays"
               [ngClass]="getDayClasses(calendarDay)"
               (click)="selectDate(calendarDay.date)"
             >
-              {{ calendarDay.day }}
+              <span class="relative z-10">{{ calendarDay.day }}</span>
+              @if (isToday(calendarDay.date)) {
+              <span
+                class="absolute bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-ds-primary"
+                aria-hidden="true"
+              ></span>
+              }
             </button>
           </td>
           } }

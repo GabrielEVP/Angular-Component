@@ -1,0 +1,6 @@
+<div [ngClass]="containerClasses">
+  <div [style.padding-bottom.%]="paddingPercentage"></div>
+  <div [ngClass]="innerClasses">
+    <ng-content></ng-content>
+  </div>
+</div>

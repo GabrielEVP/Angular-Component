@@ -1,0 +1,18 @@
+<button
+  type="button"
+  role="switch"
+  [attr.aria-pressed]="pressed"
+  [attr.aria-label]="effectiveAriaLabel"
+  [attr.aria-describedby]="ariaDescribedBy"
+  [disabled]="disabled"
+  [ngClass]="buttonClasses"
+  (click)="onToggle()"
+>
+  @if (icon) {
+    <span>{{ icon }}</span>
+  }
+  @if (label) {
+    <span>{{ label }}</span>
+  }
+  <ng-content></ng-content>
+</button>

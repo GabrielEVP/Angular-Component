@@ -11,27 +11,42 @@ const meta: Meta<CalendarComponent> = {
         component: `
 # Cashly Calendar Component
 
-A fully accessible calendar component with month navigation and date selection.
+A beautifully designed, fully accessible calendar component with advanced navigation and date selection.
 
 ## Usage
 
 \`\`\`html
 <cashly-calendar></cashly-calendar>
+<cashly-calendar [disableOtherMonthDays]="true"></cashly-calendar>
 \`\`\`
 
 ## Features
 
-- **Month Navigation**: Navigate between months with previous/next buttons
-- **Date Selection**: Click to select any date
-- **Today Highlight**: Current date is highlighted with a ring
+- **Advanced Navigation**: Navigate by month or year with intuitive controls
+- **Quick Today Access**: Jump to today's date with a single click
+- **Date Selection**: Click to select any date with visual feedback
+- **Today Highlight**: Current date is highlighted with a distinctive indicator dot
+- **Improved Visual Hierarchy**: Better spacing, typography, and visual states
+- **Smooth Animations**: Subtle scale and transition effects for better UX
 - **Semantic HTML**: Uses proper table structure with ARIA labels
-- **Accessibility**: Full keyboard navigation and screen reader support
-- **Responsive**: Adapts to container size
+- **Full Accessibility**: Complete keyboard navigation and screen reader support
+- **Responsive Design**: Adapts elegantly to container size
 - **Theme Support**: Automatic light/dark mode support using design system tokens
 
-## Design
+## Design Improvements
 
-Uses the Cashly design system with semantic colors that automatically adapt to light and dark themes.
+- Larger, more touch-friendly day buttons (11x11 vs 10x10)
+- Better visual distinction between selected, today, and hover states
+- Year navigation for faster date selection
+- "Today" quick action button showing current date
+- Improved spacing and padding for better readability
+- Subtle animations and scale effects on interaction
+- Better color contrast and accessibility
+- Full day names on hover for better context
+
+## Inputs
+
+- \`disableOtherMonthDays\`: Disable clicking on days from other months (default: false)
         `,
       },
     },
@@ -50,7 +65,23 @@ export const Default: Story = {
     docs: {
       description: {
         story:
-          'Default calendar showing the current month with today highlighted.',
+          'Default calendar showing the current month with improved design, today highlighted with a dot indicator, and quick navigation controls.',
+      },
+    },
+  },
+};
+
+export const WithDisabledOtherMonthDays: Story = {
+  render: () => ({
+    props: {
+      disableOtherMonthDays: true,
+    },
+  }),
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Calendar with days from other months disabled, preventing selection of dates outside current month.',
       },
     },
   },
@@ -107,44 +138,6 @@ export const December2024: Story = {
   },
 };
 
-export const LightMode: Story = {
-  render: () => ({
-    props: {},
-  }),
-  parameters: {
-    backgrounds: { default: 'light' },
-    docs: {
-      description: {
-        story: 'Calendar in light mode using design system light theme tokens.',
-      },
-    },
-  },
-  decorators: [
-    story => ({
-      template: `<div class="light p-8">${story}</div>`,
-    }),
-  ],
-};
-
-export const DarkMode: Story = {
-  render: () => ({
-    props: {},
-  }),
-  parameters: {
-    backgrounds: { default: 'dark' },
-    docs: {
-      description: {
-        story: 'Calendar in dark mode using design system dark theme tokens.',
-      },
-    },
-  },
-  decorators: [
-    story => ({
-      template: `<div class="dark p-8 bg-ds-bg-primary">${story}</div>`,
-    }),
-  ],
-};
-
 export const WithSelectedAndToday: Story = {
   render: () => {
     const today = new Date();
@@ -158,7 +151,23 @@ export const WithSelectedAndToday: Story = {
     docs: {
       description: {
         story:
-          'Calendar showing both today (with ring) and a selected date (20th).',
+          'Calendar showing both today (with dot indicator and ring) and a selected date (20th with primary background). Demonstrates the improved visual hierarchy.',
+      },
+    },
+  },
+};
+
+export const YearNavigation: Story = {
+  render: () => ({
+    props: {
+      currentYear: 2030,
+    },
+  }),
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Calendar demonstrating year navigation buttons. Use the double arrow buttons on the sides to quickly jump between years.',
       },
     },
   },

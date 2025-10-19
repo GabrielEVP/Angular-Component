@@ -1,5 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { CalendarComponent } from './calendar';
+import { vi } from 'vitest';
 
 describe('CalendarComponent', () => {
   let component: CalendarComponent;
@@ -87,6 +88,77 @@ describe('CalendarComponent', () => {
 
       expect(component.currentMonth).toBe(0);
       expect(component.currentYear).toBe(2025);
+    });
+  });
+
+  describe('Year Navigation', () => {
+    it('should navigate to previous year', () => {
+      const initialYear = component.currentYear;
+      const initialMonth = component.currentMonth;
+
+      component.previousYear();
+      fixture.detectChanges();
+
+      expect(component.currentYear).toBe(initialYear - 1);
+      expect(component.currentMonth).toBe(initialMonth);
+    });
+
+    it('should navigate to next year', () => {
+      const initialYear = component.currentYear;
+      const initialMonth = component.currentMonth;
+
+      component.nextYear();
+      fixture.detectChanges();
+
+      expect(component.currentYear).toBe(initialYear + 1);
+      expect(component.currentMonth).toBe(initialMonth);
+    });
+
+    it('should preserve month when navigating years', () => {
+      component.currentMonth = 5;
+      component.currentYear = 2024;
+
+      component.previousYear();
+      expect(component.currentMonth).toBe(5);
+      expect(component.currentYear).toBe(2023);
+
+      component.nextYear();
+      component.nextYear();
+      expect(component.currentMonth).toBe(5);
+      expect(component.currentYear).toBe(2025);
+    });
+  });
+
+  describe('Go To Today', () => {
+    it('should navigate to current month and year when goToToday is called', () => {
+      const today = new Date();
+      component.currentMonth = 5;
+      component.currentYear = 2020;
+
+      component.goToToday();
+
+      expect(component.currentMonth).toBe(today.getMonth());
+      expect(component.currentYear).toBe(today.getFullYear());
+    });
+
+    it('should select today when goToToday is called', () => {
+      const today = new Date();
+      component.currentMonth = 5;
+      component.currentYear = 2020;
+
+      component.goToToday();
+
+      expect(component.selectedDate).toBeTruthy();
+      expect(component.selectedDate?.getDate()).toBe(today.getDate());
+      expect(component.selectedDate?.getMonth()).toBe(today.getMonth());
+      expect(component.selectedDate?.getFullYear()).toBe(today.getFullYear());
+    });
+
+    it('should regenerate calendar when goToToday is called', () => {
+      const spy = vi.spyOn(component, 'generateCalendar');
+      component.goToToday();
+
+      expect(spy).toHaveBeenCalled();
     });
   });
 
@@ -217,12 +289,37 @@ describe('CalendarComponent', () => {
     });
   });
 
+  describe('Today Formatted', () => {
+    it('should return formatted today date', () => {
+      const formatted = component.todayFormatted;
+      expect(formatted).toBeTruthy();
+      expect(formatted).toMatch(/[A-Z][a-z]{2} \d{1,2}, \d{4}/);
+    });
+
+    it('should include current year in formatted date', () => {
+      const today = new Date();
+      const formatted = component.todayFormatted;
+      expect(formatted).toContain(today.getFullYear().toString());
+    });
+  });
+
   describe('Week Days', () => {
-    it('should return array of weekday names', () => {
+    it('should return array of weekday objects', () => {
       const weekDays = component.weekDays;
       expect(weekDays.length).toBe(7);
-      expect(weekDays[0]).toBe('Sun');
-      expect(weekDays[6]).toBe('Sat');
+      expect(weekDays[0].short).toBe('Sun');
+      expect(weekDays[0].full).toBe('Sunday');
+      expect(weekDays[6].short).toBe('Sat');
+      expect(weekDays[6].full).toBe('Saturday');
+    });
+
+    it('should have both short and full names for all weekdays', () => {
+      component.weekDays.forEach(day => {
+        expect(day.short).toBeTruthy();
+        expect(day.full).toBeTruthy();
+        expect(day.short.length).toBeLessThanOrEqual(3);
+        expect(day.full.length).toBeGreaterThan(3);
+      });
     });
   });
 
@@ -248,9 +345,33 @@ describe('CalendarComponent', () => {
       expect(nextButton).toBeTruthy();
     });
 
-    it('should render weekday headers', () => {
+    it('should render previous year button', () => {
+      const prevYearButton = fixture.nativeElement.querySelector(
+        'button[aria-label="Previous year"]'
+      );
+      expect(prevYearButton).toBeTruthy();
+    });
+
+    it('should render next year button', () => {
+      const nextYearButton = fixture.nativeElement.querySelector(
+        'button[aria-label="Next year"]'
+      );
+      expect(nextYearButton).toBeTruthy();
+    });
+
+    it('should render today button with formatted date', () => {
+      const buttons = fixture.nativeElement.querySelectorAll('button');
+      const todayBtn = Array.from(buttons).find((btn: Element) =>
+        btn.textContent?.includes('Today:')
+      );
+      expect(todayBtn).toBeTruthy();
+    });
+
+    it('should render weekday headers with full titles', () => {
       const weekdayHeaders = fixture.nativeElement.querySelectorAll('thead th');
       expect(weekdayHeaders.length).toBe(7);
+      const firstHeader = weekdayHeaders[0].querySelector('abbr');
+      expect(firstHeader?.getAttribute('title')).toBeTruthy();
     });
 
     it('should render calendar days', () => {
@@ -260,7 +381,7 @@ describe('CalendarComponent', () => {
       expect(dayButtons.length).toBeGreaterThan(0);
     });
 
-    it('should apply today class to current date', () => {
+    it('should apply today indicator dot to current date', () => {
       const today = new Date();
       component.currentMonth = today.getMonth();
       component.currentYear = today.getFullYear();
@@ -270,11 +391,11 @@ describe('CalendarComponent', () => {
       const dayButtons = fixture.nativeElement.querySelectorAll(
         'button[role="gridcell"]'
       );
-      const todayButton = Array.from(dayButtons).find(
-        (btn: any) =>
-          btn.textContent.trim() === today.getDate().toString() &&
-          !btn.classList.contains('opacity-40')
-      );
+      const todayButton = Array.from(dayButtons).find((btn: Element) => {
+        const buttonText = btn.textContent?.trim();
+        const hasIndicator = btn.querySelector('.bg-ds-primary');
+        return buttonText === today.getDate().toString() && hasIndicator;
+      });
       expect(todayButton).toBeTruthy();
     });
 
@@ -289,11 +410,13 @@ describe('CalendarComponent', () => {
       const dayButtons = fixture.nativeElement.querySelectorAll(
         'button[role="gridcell"]'
       );
-      const selectedButton = Array.from(dayButtons).find(
-        (btn: any) =>
-          btn.textContent.trim() === '15' &&
-          !btn.classList.contains('opacity-40')
-      );
+      const selectedButton = Array.from(dayButtons).find((btn: Element) => {
+        const span = btn.querySelector('span');
+        return (
+          span?.textContent?.trim() === '15' &&
+          btn.classList.contains('bg-ds-primary')
+        );
+      });
       expect(selectedButton).toBeTruthy();
     });
 
@@ -301,8 +424,8 @@ describe('CalendarComponent', () => {
       const dayButtons = fixture.nativeElement.querySelectorAll(
         'button[role="gridcell"]'
       );
-      const dimmedButtons = Array.from(dayButtons).filter((btn: any) =>
-        btn.classList.contains('opacity-40')
+      const dimmedButtons = Array.from(dayButtons).filter((btn: Element) =>
+        btn.classList.contains('text-ds-text-tertiary')
       );
       expect(dimmedButtons.length).toBeGreaterThan(0);
     });
@@ -349,31 +472,59 @@ describe('CalendarComponent', () => {
         'button[role="gridcell"]'
       );
       const selectedButton = Array.from(dayButtons).find(
-        (btn: any) =>
-          btn.textContent.trim() === '15' &&
-          !btn.classList.contains('opacity-40')
-      );
+        (btn: Element) =>
+          (btn as HTMLElement).textContent?.trim() === '15' &&
+          btn.classList.contains('bg-ds-primary')
+      ) as HTMLElement;
       expect(selectedButton?.getAttribute('aria-selected')).toBe('true');
     });
   });
 
   describe('User Interactions', () => {
     it('should call previousMonth when previous button is clicked', () => {
-      jest.spyOn(component, 'previousMonth');
+      const spy = vi.spyOn(component, 'previousMonth');
       const prevButton = fixture.nativeElement.querySelector(
         'button[aria-label="Previous month"]'
       );
       prevButton.click();
-      expect(component.previousMonth).toHaveBeenCalled();
+      expect(spy).toHaveBeenCalled();
     });
 
     it('should call nextMonth when next button is clicked', () => {
-      jest.spyOn(component, 'nextMonth');
+      const spy = vi.spyOn(component, 'nextMonth');
       const nextButton = fixture.nativeElement.querySelector(
         'button[aria-label="Next month"]'
       );
       nextButton.click();
-      expect(component.nextMonth).toHaveBeenCalled();
+      expect(spy).toHaveBeenCalled();
+    });
+
+    it('should call previousYear when previous year button is clicked', () => {
+      const spy = vi.spyOn(component, 'previousYear');
+      const prevYearButton = fixture.nativeElement.querySelector(
+        'button[aria-label="Previous year"]'
+      );
+      prevYearButton.click();
+      expect(spy).toHaveBeenCalled();
+    });
+
+    it('should call nextYear when next year button is clicked', () => {
+      const spy = vi.spyOn(component, 'nextYear');
+      const nextYearButton = fixture.nativeElement.querySelector(
+        'button[aria-label="Next year"]'
+      );
+      nextYearButton.click();
+      expect(spy).toHaveBeenCalled();
+    });
+
+    it('should call goToToday when today button is clicked', () => {
+      const spy = vi.spyOn(component, 'goToToday');
+      const buttons = fixture.nativeElement.querySelectorAll('button');
+      const todayBtn = Array.from(buttons).find((btn: Element) =>
+        btn.textContent?.includes('Today:')
+      );
+      (todayBtn as HTMLElement).click();
+      expect(spy).toHaveBeenCalled();
     });
 
     it('should select date when day button is clicked', () => {
@@ -385,16 +536,47 @@ describe('CalendarComponent', () => {
       const dayButtons = fixture.nativeElement.querySelectorAll(
         'button[role="gridcell"]'
       );
-      const targetButton = Array.from(dayButtons).find(
-        (btn: any) =>
-          btn.textContent.trim() === '15' &&
-          !btn.classList.contains('opacity-40')
-      ) as HTMLButtonElement;
+      const targetButton = Array.from(dayButtons).find((btn: Element) => {
+        const span = btn.querySelector('span');
+        return (
+          span?.textContent?.trim() === '15' &&
+          btn.classList.contains('text-ds-text-primary')
+        );
+      });
 
-      targetButton.click();
+      (targetButton as HTMLElement).click();
 
       expect(component.selectedDate).toBeTruthy();
       expect(component.selectedDate?.getDate()).toBe(15);
+    });
+  });
+
+  describe('Inputs', () => {
+    it('should have disableOtherMonthDays input with default value false', () => {
+      expect(component.disableOtherMonthDays).toBe(false);
+    });
+
+    it('should accept disableOtherMonthDays input', () => {
+      component.disableOtherMonthDays = true;
+      fixture.detectChanges();
+      expect(component.disableOtherMonthDays).toBe(true);
+    });
+
+    it('should disable other month day buttons when disableOtherMonthDays is true', () => {
+      component.disableOtherMonthDays = true;
+      component.generateCalendar();
+      fixture.detectChanges();
+
+      const dayButtons = fixture.nativeElement.querySelectorAll(
+        'button[role="gridcell"]'
+      );
+      const otherMonthButtons = Array.from(dayButtons).filter((btn: Element) =>
+        btn.classList.contains('text-ds-text-tertiary')
+      );
+
+      otherMonthButtons.forEach((btn: Element) => {
+        expect((btn as HTMLButtonElement).disabled).toBe(true);
+      });
     });
   });
 });

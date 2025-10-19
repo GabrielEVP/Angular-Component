@@ -1,0 +1,12 @@
+@if (keys) {
+  @for (key of keyArray; track $index) {
+    <kbd [ngClass]="kbdClasses">{{ key }}</kbd>
+    @if ($index < keyArray.length - 1) {
+      <span [ngClass]="separatorClasses">+</span>
+    }
+  }
+} @else {
+  <kbd [ngClass]="kbdClasses">
+    <ng-content></ng-content>
+  </kbd>
+}
