@@ -1,0 +1,64 @@
+<nav role="navigation" [attr.aria-label]="ariaLabel" [ngClass]="navClasses">
+  @for (item of items; track item.value) {
+  <div class="relative">
+    <button
+      type="button"
+      role="menuitem"
+      [attr.aria-expanded]="hasChildren(item) ? activeSubmenu === item.value : null"
+      [disabled]="item.disabled"
+      [ngClass]="getItemClasses(item)"
+      (click)="hasChildren(item) ? toggleSubmenu(item) : selectItem(item)"
+      (mouseenter)="orientation === 'horizontal' && openSubmenu(item)"
+      (mouseleave)="orientation === 'horizontal' && closeSubmenu()"
+    >
+      @if (item.icon) {
+      <span>{{ item.icon }}</span>
+      }
+      <span>{{ item.label }}</span>
+      @if (hasChildren(item)) {
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        class="ml-auto"
+      >
+        <polyline
+          [attr.points]="orientation === 'horizontal' ? '6 9 12 15 18 9' : '9 6 15 12 9 18'"
+        ></polyline>
+      </svg>
+      }
+    </button>
+
+    @if (hasChildren(item) && activeSubmenu === item.value) {
+    <div
+      [class]="
+            orientation === 'horizontal'
+              ? 'absolute top-full left-0 mt-1 min-w-[200px]'
+              : 'ml-4 mt-1'
+          "
+      class="bg-ds-bg-elevated border border-ds-border rounded-lg shadow-lg py-2 z-50"
+    >
+      @for (child of item.children; track child.value) {
+      <button
+        type="button"
+        role="menuitem"
+        [disabled]="child.disabled"
+        [ngClass]="getItemClasses(child)"
+        class="w-full text-left"
+        (click)="selectItem(child)"
+      >
+        @if (child.icon) {
+        <span>{{ child.icon }}</span>
+        }
+        <span>{{ child.label }}</span>
+      </button>
+      }
+    </div>
+    }
+  </div>
+  }
+</nav>

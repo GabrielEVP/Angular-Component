@@ -1,0 +1,23 @@
+<div class="relative inline-block">
+  <div
+    data-trigger
+    [attr.aria-describedby]="isOpen ? 'hover-card' : null"
+    (mouseenter)="open()"
+    (mouseleave)="close()"
+  >
+    <ng-content select="[trigger]"></ng-content>
+  </div>
+
+  @if (isOpen) {
+  <div
+    id="hover-card"
+    data-card
+    role="tooltip"
+    class="absolute z-50 w-64 p-4 bg-ds-bg-elevated border border-ds-border rounded-lg shadow-lg"
+    (mouseenter)="clearCloseTimeout()"
+    (mouseleave)="close()"
+  >
+    <ng-content select="[content]"></ng-content>
+  </div>
+  }
+</div>

@@ -1,0 +1,13 @@
+@if (open) {
+<div class="fixed inset-0 z-40" (click)="close()"></div>
+
+<div
+  role="menu"
+  [attr.aria-label]="ariaLabel"
+  [ngClass]="menuClasses"
+  [ngStyle]="menuStyle"
+  (click)="onMenuClick($event)"
+>
+  <ng-content></ng-content>
+</div>
+}

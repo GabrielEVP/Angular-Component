@@ -1,0 +1,16 @@
+<div class="relative">
+  <div
+    data-viewport
+    [ngClass]="viewportClasses"
+    [ngStyle]="viewportStyle"
+    (scroll)="onScroll($event)"
+  >
+    <div data-content>
+      <ng-content></ng-content>
+    </div>
+  </div>
+
+  @if (isScrolling) {
+  <div [ngClass]="scrollbarClasses"></div>
+  }
+</div>

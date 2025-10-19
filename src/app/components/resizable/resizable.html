@@ -1,0 +1,20 @@
+<div [ngClass]="containerClasses" data-container>
+  @for (panel of panels; track $index; let i = $index) {
+  <div data-panel class="overflow-auto" [ngStyle]="getPanelStyle(panel)">
+    <ng-content [select]="'[panel-' + i + ']'"></ng-content>
+  </div>
+
+  @if (i < panels.length - 1) {
+  <div
+    data-handle
+    role="separator"
+    [attr.aria-orientation]="orientation"
+    [attr.aria-valuenow]="panel.size"
+    [attr.aria-valuemin]="panel.minSize || 0"
+    [attr.aria-valuemax]="panel.maxSize || 100"
+    [ngClass]="getHandleClasses()"
+    class="bg-ds-border select-none"
+    (mousedown)="startResize(i)"
+  ></div>
+  } }
+</div>

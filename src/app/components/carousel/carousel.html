@@ -1,0 +1,65 @@
+<div
+  class="relative overflow-hidden rounded-lg"
+  (mouseenter)="autoplay && stopAutoplay()"
+  (mouseleave)="autoplay && startAutoplay()"
+>
+  <div class="flex transition-transform duration-500 ease-in-out" [style.transform]="translateX">
+    @for (item of items; track $index) {
+      <div class="w-full flex-shrink-0">
+        <ng-content></ng-content>
+      </div>
+    }
+  </div>
+
+  @if (showArrows && items.length > 1) {
+    <button
+      type="button"
+      class="absolute left-2 top-1/2 -translate-y-1/2 p-2 bg-black bg-opacity-50 text-white rounded-full hover:bg-opacity-75 transition-all"
+      (click)="previous()"
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+      >
+        <polyline points="15 18 9 12 15 6"></polyline>
+      </svg>
+    </button>
+
+    <button
+      type="button"
+      class="absolute right-2 top-1/2 -translate-y-1/2 p-2 bg-black bg-opacity-50 text-white rounded-full hover:bg-opacity-75 transition-all"
+      (click)="next()"
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+      >
+        <polyline points="9 18 15 12 9 6"></polyline>
+      </svg>
+    </button>
+  }
+
+  @if (showDots && items.length > 1) {
+    <div class="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2">
+      @for (item of items; track $index; let i = $index) {
+        <button
+          type="button"
+          [class.bg-white]="currentIndex === i"
+          [class.bg-white/50]="currentIndex !== i"
+          class="w-2 h-2 rounded-full transition-colors"
+          (click)="goTo(i)"
+        ></button>
+      }
+    </div>
+  }
+</div>

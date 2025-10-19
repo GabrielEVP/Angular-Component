@@ -1,0 +1,173 @@
+<div class="space-y-4">
+  <div class="flex items-center justify-between gap-4">
+    <input
+      type="text"
+      [(ngModel)]="filterTerm"
+      placeholder="Search..."
+      class="px-3 py-2 border border-ds-border rounded-lg bg-ds-bg-primary text-ds-text-primary focus:outline-none focus:ring-2 focus:ring-ds-focus"
+    />
+    @if (pagination) {
+    <div class="text-sm text-ds-text-secondary">
+      {{ (currentPage - 1) * pageSize + 1 }} - {{ Math.min(currentPage *
+      pageSize, sortedData.length) }} of {{ sortedData.length }}
+    </div>
+    }
+  </div>
+
+  <div class="overflow-x-auto border border-ds-border rounded-lg">
+    <table class="w-full">
+      <thead class="bg-ds-bg-secondary border-b border-ds-border">
+        <tr>
+          @if (selectable) {
+          <th class="px-4 py-3 text-left">
+            <input
+              type="checkbox"
+              [checked]="allSelected"
+              (change)="toggleAll()"
+              class="rounded border-ds-border"
+            />
+          </th>
+          } @for (column of columns; track column.key) {
+          <th
+            [style.width]="column.width"
+            [class.cursor-pointer]="column.sortable"
+            class="px-4 py-3 text-left text-sm font-semibold text-ds-text-primary"
+            (click)="column.sortable && sort(column.key)"
+          >
+            <div class="flex items-center gap-2">
+              <span>{{ column.label }}</span>
+              @if (column.sortable) {
+              <span class="text-ds-text-tertiary">
+                @if (sortKey === column.key && sortDirection === 'asc') {
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <polyline points="18 15 12 9 6 15"></polyline>
+                </svg>
+                } @else if (sortKey === column.key && sortDirection === 'desc')
+                {
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+                } @else {
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <line x1="12" y1="5" x2="12" y2="19"></line>
+                  <polyline points="18 12 12 18 6 12"></polyline>
+                </svg>
+                }
+              </span>
+              }
+            </div>
+          </th>
+          }
+        </tr>
+      </thead>
+      <tbody>
+        @if (loading) {
+        <tr>
+          <td
+            [attr.colspan]="columns.length + (selectable ? 1 : 0)"
+            class="px-4 py-8"
+          >
+            <div class="flex items-center justify-center">
+              <div class="animate-pulse text-ds-text-secondary">Loading...</div>
+            </div>
+          </td>
+        </tr>
+        } @else if (paginatedData.length === 0) {
+        <tr>
+          <td
+            [attr.colspan]="columns.length + (selectable ? 1 : 0)"
+            class="px-4 py-8"
+          >
+            <div class="text-center text-ds-text-secondary">
+              {{ emptyMessage }}
+            </div>
+          </td>
+        </tr>
+        } @else { @for (row of paginatedData; track row; let idx = $index) {
+        <tr
+          [class.bg-ds-bg-secondary]="striped && idx % 2 === 1"
+          [class.hover:bg-ds-hover]="hoverable"
+          [class.cursor-pointer]="hoverable"
+          class="border-b border-ds-border last:border-b-0 transition-colors"
+          (click)="onRowClick(row)"
+        >
+          @if (selectable) {
+          <td class="px-4 py-3" (click)="$event.stopPropagation()">
+            <input
+              type="checkbox"
+              [checked]="isSelected(row)"
+              (change)="toggleRow(row)"
+              class="rounded border-ds-border"
+            />
+          </td>
+          } @for (column of columns; track column.key) {
+          <td class="px-4 py-3 text-sm text-ds-text-primary">
+            {{ getCellValue(row, column.key) }}
+          </td>
+          }
+        </tr>
+        } }
+      </tbody>
+    </table>
+  </div>
+
+  @if (pagination && totalPages > 1) {
+  <div class="flex items-center justify-between">
+    <button
+      type="button"
+      [disabled]="currentPage === 1"
+      class="px-4 py-2 border border-ds-border rounded-lg bg-ds-bg-primary text-ds-text-primary hover:bg-ds-hover disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+      (click)="previousPage()"
+    >
+      Previous
+    </button>
+
+    <div class="flex items-center gap-2">
+      @for (page of [].constructor(totalPages); track $index; let i = $index) {
+      <button
+        type="button"
+        [class.bg-ds-primary]="currentPage === i + 1"
+        [class.text-white]="currentPage === i + 1"
+        class="px-3 py-1 border border-ds-border rounded-lg bg-ds-bg-primary text-ds-text-primary hover:bg-ds-hover transition-colors"
+        (click)="goToPage(i + 1)"
+      >
+        {{ i + 1 }}
+      </button>
+      }
+    </div>
+
+    <button
+      type="button"
+      [disabled]="currentPage === totalPages"
+      class="px-4 py-2 border border-ds-border rounded-lg bg-ds-bg-primary text-ds-text-primary hover:bg-ds-hover disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+      (click)="nextPage()"
+    >
+      Next
+    </button>
+  </div>
+  }
+</div>
