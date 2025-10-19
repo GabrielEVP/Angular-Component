@@ -55,7 +55,7 @@ export class CheckboxComponent implements ControlValueAccessor {
 
   get checkboxClasses(): string {
     const baseClasses =
-      'inline-flex items-center justify-center border-2 rounded transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-ds-focus';
+      'inline-flex items-center justify-center border-2 rounded-md transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-ds-focus focus:ring-offset-ds-bg-primary';
 
     const sizeClasses = {
       sm: 'w-4 h-4',
@@ -64,12 +64,12 @@ export class CheckboxComponent implements ControlValueAccessor {
     };
 
     const stateClasses = this.checked || this.indeterminate
-      ? 'bg-ds-primary border-ds-default text-ds-primary'
-      : 'bg-ds-primary border-ds-default hover:border-ds-hover';
+      ? 'bg-ds-text-primary border-ds-text-primary text-ds-bg-primary'
+      : 'bg-ds-bg-primary border-ds-border hover:border-ds-border-hover';
 
     const disabledClasses = this.disabled
       ? 'opacity-50 cursor-not-allowed'
-      : 'cursor-pointer';
+      : 'cursor-pointer hover:bg-ds-bg-secondary';
 
     return `${baseClasses} ${sizeClasses[this.size]} ${stateClasses} ${disabledClasses}`.trim();
   }

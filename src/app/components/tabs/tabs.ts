@@ -43,11 +43,11 @@ export class TabsComponent {
 
     const variantClasses = {
       default: this.isActive(tab.id)
-        ? 'border-b-2 border-ds-default text-ds-primary'
-        : 'border-b-2 border-transparent text-ds-secondary hover:text-ds-primary hover:border-ds-default',
+        ? 'border-b-2 border-ds-text-primary text-ds-text-primary'
+        : 'border-b-2 border-transparent text-ds-text-secondary hover:text-ds-text-primary hover:border-ds-border',
       pills: this.isActive(tab.id)
-        ? 'bg-ds-primary text-ds-primary rounded-lg'
-        : 'bg-transparent text-ds-secondary hover:bg-ds-secondary hover:text-ds-primary rounded-lg',
+        ? 'bg-ds-text-primary text-ds-bg-primary rounded-lg'
+        : 'bg-transparent text-ds-text-secondary hover:bg-ds-bg-secondary hover:text-ds-text-primary rounded-lg',
     };
 
     const disabledClasses = tab.disabled
@@ -61,7 +61,7 @@ export class TabsComponent {
     const baseClasses = 'flex gap-1';
 
     const variantClasses = {
-      default: 'border-b border-ds-default',
+      default: 'border-b border-ds-border',
       pills: '',
     };
 

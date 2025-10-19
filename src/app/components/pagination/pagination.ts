@@ -70,7 +70,7 @@ export class PaginationComponent {
   }
 
   get buttonClasses(): string {
-    const baseClasses = 'inline-flex items-center justify-center border border-ds-default font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-1 focus:ring-ds-focus';
+    const baseClasses = 'inline-flex items-center justify-center border font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-1 focus:ring-ds-focus focus:ring-offset-ds-bg-primary';
 
     const sizeClasses = {
       sm: 'px-2.5 py-1 text-xs min-w-[28px] h-7 rounded',
@@ -84,14 +84,14 @@ export class PaginationComponent {
   getPageButtonClasses(page: number): string {
     const isActive = page === this.currentPage;
     const stateClasses = isActive
-      ? 'bg-ds-primary text-ds-primary border-ds-default'
-      : 'bg-ds-primary text-ds-primary hover:bg-ds-secondary hover:border-ds-hover';
+      ? 'bg-ds-text-primary text-ds-bg-primary border-ds-text-primary'
+      : 'bg-ds-bg-primary text-ds-text-primary hover:bg-ds-bg-secondary border-ds-border hover:border-ds-border-hover';
 
     return `${this.buttonClasses} ${stateClasses}`.trim();
   }
 
   get navButtonClasses(): string {
-    return `${this.buttonClasses} bg-ds-primary text-ds-primary hover:bg-ds-secondary hover:border-ds-hover disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-ds-primary disabled:hover:border-ds-default`.trim();
+    return `${this.buttonClasses} bg-ds-bg-primary text-ds-text-primary border-ds-border hover:bg-ds-bg-secondary hover:border-ds-border-hover disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-ds-bg-primary disabled:hover:border-ds-border`.trim();
   }
 
   get ellipsisClasses(): string {
@@ -103,7 +103,7 @@ export class PaginationComponent {
       lg: 'px-4 py-2 text-base min-w-[44px] h-11',
     };
 
-    return `${baseClasses} ${sizeClasses[this.size]} text-ds-tertiary`.trim();
+    return `${baseClasses} ${sizeClasses[this.size]} text-ds-text-tertiary`.trim();
   }
 
   get totalTextClasses(): string {
@@ -113,6 +113,6 @@ export class PaginationComponent {
       lg: 'text-base',
     };
 
-    return `text-ds-secondary ${sizeClasses[this.size]}`.trim();
+    return `text-ds-text-secondary ${sizeClasses[this.size]}`.trim();
   }
 }

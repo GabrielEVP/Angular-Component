@@ -25,10 +25,10 @@ export class AlertComponent {
       'relative rounded-lg border p-4 transition-all duration-200';
 
     const variantClasses = {
-      default: 'bg-ds-secondary border-ds-default text-ds-primary',
-      error: 'bg-ds-error/10 border-ds-error/50 text-ds-error',
-      warning: 'bg-ds-warning/10 border-ds-warning/50 text-ds-warning',
-      success: 'bg-ds-primary border-ds-success/30 text-ds-primary',
+      default: 'bg-ds-bg-secondary border-ds-border text-ds-text-primary',
+      error: 'bg-ds-error/10 border-ds-error/30 text-ds-text-primary',
+      warning: 'bg-ds-warning/10 border-ds-warning/30 text-ds-text-primary',
+      success: 'bg-ds-success/10 border-ds-success/30 text-ds-text-primary',
     };
 
     return `${baseClasses} ${variantClasses[this.variant]}`.trim();
@@ -36,7 +36,7 @@ export class AlertComponent {
 
   get iconColor(): string {
     const colors = {
-      default: 'text-ds-secondary',
+      default: 'text-ds-text-secondary',
       error: 'text-ds-error',
       warning: 'text-ds-warning',
       success: 'text-ds-success',

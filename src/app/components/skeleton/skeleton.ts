@@ -15,14 +15,14 @@ export class SkeletonComponent {
   @Input() animated: boolean = true;
 
   get skeletonClasses(): string {
-    const baseClasses = 'bg-ds-tertiary';
+    const baseClasses = 'bg-ds-bg-tertiary';
 
     const animationClasses = this.animated ? 'animate-pulse' : '';
 
     const variantClasses = {
       text: 'rounded',
       circle: 'rounded-full',
-      rectangle: 'rounded-lg',
+      rectangle: 'rounded-md',
     };
 
     const sizeClasses = {

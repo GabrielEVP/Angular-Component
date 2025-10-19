@@ -93,8 +93,8 @@ export class SelectComponent implements ControlValueAccessor {
     };
 
     const stateClasses = this.disabled
-      ? 'bg-ds-secondary cursor-not-allowed opacity-60 border-ds-default'
-      : 'bg-ds-primary border-ds-default hover:border-ds-hover cursor-pointer';
+      ? 'bg-ds-bg-tertiary cursor-not-allowed opacity-60 border-ds-border text-ds-text-tertiary'
+      : 'bg-ds-bg-primary border-ds-border hover:border-ds-border-hover cursor-pointer text-ds-text-primary';
 
     return `${baseClasses} ${sizeClasses[this.size]} ${stateClasses}`.trim();
   }
@@ -112,7 +112,7 @@ export class SelectComponent implements ControlValueAccessor {
   }
 
   get dropdownClasses(): string {
-    return 'absolute z-10 w-full mt-1 bg-ds-primary border border-ds-default rounded-md shadow-lg max-h-60 overflow-auto';
+    return 'absolute z-10 w-full mt-1 bg-ds-bg-primary border border-ds-border rounded-md shadow-lg max-h-60 overflow-auto';
   }
 
   get optionBaseClasses(): string {
@@ -129,12 +129,12 @@ export class SelectComponent implements ControlValueAccessor {
     const baseClasses = this.optionBaseClasses;
 
     if (option.disabled) {
-      return `${baseClasses} text-ds-tertiary cursor-not-allowed opacity-60`;
+      return `${baseClasses} text-ds-text-tertiary cursor-not-allowed opacity-60`;
     }
 
     const selectedClasses = this.isSelected(option)
-      ? 'bg-ds-primary text-ds-primary font-medium'
-      : 'text-ds-primary hover:bg-ds-secondary cursor-pointer';
+      ? 'bg-ds-bg-secondary text-ds-text-primary font-medium'
+      : 'text-ds-text-primary hover:bg-ds-bg-secondary cursor-pointer';
 
     return `${baseClasses} ${selectedClasses}`;
   }

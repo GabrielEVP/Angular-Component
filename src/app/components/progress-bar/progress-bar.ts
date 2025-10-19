@@ -18,7 +18,7 @@ export class ProgressBarComponent {
   }
 
   get containerClasses(): string {
-    const baseClasses = 'w-full bg-ds-tertiary rounded-full overflow-hidden';
+    const baseClasses = 'w-full bg-ds-bg-tertiary rounded-full overflow-hidden';
 
     const sizeClasses = {
       sm: 'h-1.5',
@@ -33,7 +33,7 @@ export class ProgressBarComponent {
     const baseClasses = 'h-full transition-all duration-300 ease-in-out rounded-full';
 
     const variantClasses = {
-      default: 'bg-ds-primary',
+      default: 'bg-ds-text-primary',
       success: 'bg-ds-success',
       error: 'bg-ds-error',
     };
@@ -49,7 +49,7 @@ export class ProgressBarComponent {
     };
 
     const variantClasses = {
-      default: 'text-ds-primary',
+      default: 'text-ds-text-primary',
       success: 'text-ds-success',
       error: 'text-ds-error',
     };
