@@ -42,7 +42,7 @@ export class InputGroupComponent {
   }
 
   get containerClasses(): string {
-    const baseClasses = 'flex items-stretch border rounded-md overflow-hidden transition-all duration-200 focus-within:ring-2 focus-within:ring-offset-1 focus-within:ring-gray-500';
+    const baseClasses = 'flex items-stretch border rounded-md overflow-hidden transition-all duration-150 focus-within:ring-2 focus-within:ring-ds-text-primary';
 
     const sizeClasses = {
       sm: 'text-sm',
@@ -51,34 +51,34 @@ export class InputGroupComponent {
     };
 
     const stateClasses = this.disabled
-      ? 'bg-ds-secondary cursor-not-allowed opacity-60 border-ds-default'
-      : 'bg-ds-primary border-ds-default hover:border-ds-hover';
+      ? 'bg-ds-bg-tertiary cursor-not-allowed opacity-50 border-ds-border'
+      : 'bg-ds-bg-primary border-ds-border hover:border-ds-border-hover';
 
     return `${baseClasses} ${sizeClasses[this.size]} ${stateClasses}`.trim();
   }
 
   get inputClasses(): string {
-    const baseClasses = 'flex-1 border-0 focus:outline-none focus:ring-0';
+    const baseClasses = 'flex-1 border-0 focus:outline-none focus:ring-0 text-ds-text-primary placeholder:text-ds-text-tertiary';
 
     const sizeClasses = {
       sm: 'px-3 py-1.5',
-      md: 'px-4 py-2',
-      lg: 'px-4 py-3',
+      md: 'px-3 py-2',
+      lg: 'px-4 py-2.5',
     };
 
     const disabledClasses = this.disabled
-      ? 'bg-ds-secondary cursor-not-allowed'
-      : 'bg-ds-primary';
+      ? 'bg-ds-bg-tertiary cursor-not-allowed text-ds-text-tertiary'
+      : 'bg-ds-bg-primary';
 
     return `${baseClasses} ${sizeClasses[this.size]} ${disabledClasses}`.trim();
   }
 
   get addonClasses(): string {
-    const baseClasses = 'inline-flex items-center bg-ds-secondary border-r border-l border-ds-default';
+    const baseClasses = 'inline-flex items-center bg-ds-bg-secondary text-ds-text-secondary border-r border-l border-ds-border';
 
     const sizeClasses = {
       sm: 'px-3 text-sm',
-      md: 'px-4 text-sm',
+      md: 'px-3 text-sm',
       lg: 'px-4 text-base',
     };
 
@@ -86,17 +86,17 @@ export class InputGroupComponent {
   }
 
   get buttonClasses(): string {
-    const baseClasses = 'inline-flex items-center justify-center font-medium transition-all duration-200 focus:outline-none';
+    const baseClasses = 'inline-flex items-center justify-center font-medium transition-all duration-150 focus:outline-none border-l border-ds-border';
 
     const sizeClasses = {
       sm: 'px-3 py-1.5 text-sm',
-      md: 'px-4 py-2 text-sm',
-      lg: 'px-4 py-3 text-base',
+      md: 'px-3 py-2 text-sm',
+      lg: 'px-4 py-2.5 text-base',
     };
 
     const stateClasses = this.disabled
-      ? 'bg-ds-tertiary text-ds-tertiary cursor-not-allowed'
-      : 'bg-ds-primary text-ds-primary hover:bg-ds-elevated active:bg-ds-elevated';
+      ? 'bg-ds-bg-tertiary text-ds-text-tertiary cursor-not-allowed opacity-50'
+      : 'bg-ds-bg-secondary text-ds-text-primary hover:bg-ds-bg-tertiary';
 
     return `${baseClasses} ${sizeClasses[this.size]} ${stateClasses}`.trim();
   }

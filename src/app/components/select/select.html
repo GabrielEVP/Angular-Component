@@ -10,20 +10,20 @@
     [attr.aria-disabled]="disabled"
   >
     <div [ngClass]="buttonClasses">
-      <span [ngClass]="{ 'text-ds-tertiary': !selectedOption }">
+      <span [ngClass]="{ 'text-ds-text-tertiary': !selectedOption }">
         {{ displayValue }}
       </span>
       <svg
-        class="w-4 h-4 transition-transform duration-200"
+        class="w-4 h-4 text-ds-text-secondary transition-transform duration-150"
         [ngClass]="{ 'rotate-180': isOpen }"
         fill="none"
         stroke="currentColor"
         viewBox="0 0 24 24"
+        stroke-width="2"
       >
         <path
           stroke-linecap="round"
           stroke-linejoin="round"
-          stroke-width="2"
           d="M19 9l-7 7-7-7"
         />
       </svg>
@@ -44,7 +44,7 @@
         </div>
       }
       @if (options.length === 0) {
-        <div [ngClass]="optionBaseClasses" class="text-ds-tertiary text-center">
+        <div [ngClass]="optionBaseClasses" class="text-ds-text-tertiary text-center">
           No options available
         </div>
       }

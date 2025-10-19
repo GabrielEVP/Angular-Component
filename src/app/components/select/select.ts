@@ -84,7 +84,7 @@ export class SelectComponent implements ControlValueAccessor {
 
   get selectClasses(): string {
     const baseClasses =
-      'relative w-full border rounded-md transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-1 focus:ring-ds-focus';
+      'relative w-full border rounded-md transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-ds-text-primary';
 
     const sizeClasses = {
       sm: 'text-sm',
@@ -93,7 +93,7 @@ export class SelectComponent implements ControlValueAccessor {
     };
 
     const stateClasses = this.disabled
-      ? 'bg-ds-bg-tertiary cursor-not-allowed opacity-60 border-ds-border text-ds-text-tertiary'
+      ? 'bg-ds-bg-tertiary cursor-not-allowed opacity-50 border-ds-border text-ds-text-tertiary'
       : 'bg-ds-bg-primary border-ds-border hover:border-ds-border-hover cursor-pointer text-ds-text-primary';
 
     return `${baseClasses} ${sizeClasses[this.size]} ${stateClasses}`.trim();
@@ -104,32 +104,32 @@ export class SelectComponent implements ControlValueAccessor {
 
     const sizeClasses = {
       sm: 'px-3 py-1.5',
-      md: 'px-4 py-2',
-      lg: 'px-4 py-3',
+      md: 'px-3 py-2',
+      lg: 'px-4 py-2.5',
     };
 
     return `${baseClasses} ${sizeClasses[this.size]}`.trim();
   }
 
   get dropdownClasses(): string {
-    return 'absolute z-10 w-full mt-1 bg-ds-bg-primary border border-ds-border rounded-md shadow-lg max-h-60 overflow-auto';
+    return 'absolute z-10 w-full mt-1 bg-ds-bg-elevated border border-ds-border rounded-md overflow-hidden max-h-60 overflow-y-auto shadow-[0_4px_12px_rgba(0,0,0,0.1)]';
   }
 
   get optionBaseClasses(): string {
     const sizeClasses = {
       sm: 'px-3 py-1.5 text-sm',
-      md: 'px-4 py-2 text-sm',
-      lg: 'px-4 py-3 text-base',
+      md: 'px-3 py-2 text-sm',
+      lg: 'px-4 py-2.5 text-base',
     };
 
-    return `${sizeClasses[this.size]} transition-all duration-200`;
+    return `${sizeClasses[this.size]} transition-all duration-150`;
   }
 
   getOptionClasses(option: SelectOption): string {
     const baseClasses = this.optionBaseClasses;
 
     if (option.disabled) {
-      return `${baseClasses} text-ds-text-tertiary cursor-not-allowed opacity-60`;
+      return `${baseClasses} text-ds-text-tertiary cursor-not-allowed opacity-50`;
     }
 
     const selectedClasses = this.isSelected(option)

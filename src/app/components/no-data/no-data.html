@@ -1,5 +1,5 @@
 <div [ngClass]="containerClasses">
-  <div class="mb-4 text-ds-tertiary" [ngClass]="iconSize">
+  <div class="mb-4 text-ds-text-tertiary" [ngClass]="iconSize">
     @if (icon === 'search') {
     <svg
       class="w-full h-full"
@@ -60,20 +60,20 @@
   </div>
 
   <h3
-    class="font-semibold text-ds-primary mb-2"
+    class="font-semibold text-ds-text-primary mb-2"
     [ngClass]="textSizeClasses.title"
   >
     {{ title }}
   </h3>
 
-  <p class="text-ds-secondary max-w-md" [ngClass]="textSizeClasses.description">
+  <p class="text-ds-text-secondary max-w-md" [ngClass]="textSizeClasses.description">
     {{ description }}
   </p>
 
   @if (actionText) {
   <button
     (click)="onActionClick()"
-    class="mt-6 px-4 py-2 text-sm font-medium text-ds-primary bg-ds-primary rounded-md hover:bg-ds-elevated focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-ds-focus transition-all duration-200"
+    class="mt-6 px-4 py-2 text-sm font-medium text-ds-text-primary bg-ds-bg-secondary border border-ds-border rounded-md hover:bg-ds-bg-tertiary hover:border-ds-border-hover focus:outline-none focus:ring-2 focus:ring-ds-text-primary transition-all duration-150"
   >
     {{ actionText }}
   </button>

@@ -61,20 +61,20 @@ export class InputComponent implements ControlValueAccessor {
 
   get inputClasses(): string {
     const baseClasses =
-      'w-full border rounded-md transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-1 focus:ring-offset-ds-bg-primary bg-ds-bg-primary text-ds-text-primary placeholder:text-ds-text-tertiary';
+      'w-full border rounded-md transition-all duration-150 focus:outline-none focus:ring-2 bg-ds-bg-primary text-ds-text-primary placeholder:text-ds-text-tertiary';
 
     const sizeClasses = {
-      sm: 'px-3 py-2 text-sm min-h-[32px]',
-      md: 'px-4 py-2.5 text-sm min-h-[40px]',
-      lg: 'px-4 py-3 text-base min-h-[48px]',
+      sm: 'px-3 py-1.5 text-sm',
+      md: 'px-3 py-2 text-sm',
+      lg: 'px-4 py-2.5 text-base',
     };
 
     const stateClasses = this.error
-      ? 'border-ds-error focus:ring-ds-error/20 focus:border-ds-error'
-      : 'border-ds-border focus:ring-ds-focus/20 focus:border-ds-focus hover:border-ds-border-hover';
+      ? 'border-ds-error focus:ring-ds-error focus:border-ds-error'
+      : 'border-ds-border focus:ring-ds-text-primary focus:border-ds-text-primary hover:border-ds-border-hover';
 
     const disabledClasses = this.disabled
-      ? 'bg-ds-bg-tertiary cursor-not-allowed opacity-60 text-ds-text-tertiary'
+      ? 'bg-ds-bg-tertiary cursor-not-allowed opacity-50 text-ds-text-tertiary'
       : '';
 
     const readonlyClasses = this.readonly

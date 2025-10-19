@@ -33,24 +33,24 @@ export class MenuComponent {
   }
 
   getItemClasses(item: MenuItem): string {
-    const baseClasses = 'flex items-center gap-3 px-4 py-2.5 text-sm transition-all duration-200';
+    const baseClasses = 'flex items-center gap-3 px-3 py-2 text-sm transition-all duration-150';
 
     if (item.separator) {
-      return 'border-t border-ds-default my-1';
+      return 'border-t border-ds-border my-1';
     }
 
     if (item.disabled) {
-      return `${baseClasses} text-ds-tertiary cursor-not-allowed opacity-60`;
+      return `${baseClasses} text-ds-text-tertiary cursor-not-allowed opacity-50`;
     }
 
     const activeClasses = this.isActive(item)
-      ? 'bg-ds-primary text-ds-primary font-medium'
-      : 'text-ds-primary hover:bg-ds-secondary hover:text-ds-primary';
+      ? 'bg-ds-bg-secondary text-ds-text-primary font-medium'
+      : 'text-ds-text-primary hover:bg-ds-bg-secondary';
 
     return `${baseClasses} ${activeClasses} cursor-pointer`;
   }
 
   get menuClasses(): string {
-    return 'w-full bg-ds-primary border border-ds-default rounded-lg shadow-sm overflow-hidden';
+    return 'w-full bg-ds-bg-primary border border-ds-border rounded-md overflow-hidden';
   }
 }

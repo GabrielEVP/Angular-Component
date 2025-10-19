@@ -19,7 +19,7 @@ export class FormFieldComponent {
   }
 
   get labelClasses(): string {
-    const baseClasses = 'block text-sm font-medium text-ds-primary';
+    const baseClasses = 'block text-sm font-medium text-ds-text-primary';
     const positionClasses = this.labelPosition === 'left' ? 'flex-shrink-0 w-1/4' : 'mb-1.5';
     return `${baseClasses} ${positionClasses}`.trim();
   }
