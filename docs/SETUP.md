@@ -80,6 +80,7 @@ docker compose up --build
 No `.env` needed or set `PROFILE=prod`:
 
 **Runs:**
+
 - Production build of Angular app (port 80)
 - Production build of Storybook (port 8080)
 
@@ -88,6 +89,7 @@ No `.env` needed or set `PROFILE=prod`:
 Set `PROFILE=dev` in `.env`:
 
 **Runs:**
+
 - Development server with hot reload (port 4200)
 - Storybook development server (port 6006)
 
@@ -96,6 +98,7 @@ Set `PROFILE=dev` in `.env`:
 Set `PROFILE=test` in `.env`:
 
 **Runs:**
+
 - Complete test suite with Jest
 - Generates coverage reports
 
@@ -104,6 +107,7 @@ Set `PROFILE=test` in `.env`:
 ### Angular Configuration
 
 **`angular.json`**
+
 - Build configurations
 - Development server settings
 - Testing configurations
@@ -111,6 +115,7 @@ Set `PROFILE=test` in `.env`:
 ### TypeScript Configuration
 
 **`tsconfig.json`** - Base TypeScript configuration
+
 ```json
 {
   "compilerOptions": {
@@ -127,15 +132,13 @@ Set `PROFILE=test` in `.env`:
 ### Testing Configuration
 
 **`jest.config.json`**
+
 ```json
 {
   "preset": "jest-preset-angular",
   "setupFilesAfterEnv": ["<rootDir>/src/setup-jest.ts"],
   "testMatch": ["**/*.spec.ts"],
-  "collectCoverageFrom": [
-    "src/app/**/*.ts",
-    "!src/app/**/*.stories.ts"
-  ]
+  "collectCoverageFrom": ["src/app/**/*.ts", "!src/app/**/*.stories.ts"]
 }
 ```
 
@@ -144,6 +147,7 @@ Set `PROFILE=test` in `.env`:
 **`eslint.config.mjs`** - ESLint configuration with TypeScript support
 
 **`.prettierrc`**
+
 ```json
 {
   "semi": true,
@@ -159,8 +163,9 @@ Set `PROFILE=test` in `.env`:
 **`postcss.config.json`** - PostCSS with Tailwind CSS 4
 
 **`styles.css`** - Global styles with Tailwind imports
+
 ```css
-@import "tailwindcss";
+@import 'tailwindcss';
 ```
 
 ## Docker Configuration
@@ -213,7 +218,7 @@ services:
       context: .
       dockerfile: ${DOCKERFILE:-Dockerfile}
     ports:
-      - "4200:4200"
+      - '4200:4200'
     volumes:
       - .:/app
       - /app/node_modules
@@ -236,18 +241,21 @@ services:
 ### Common Issues
 
 **Node modules issues**
+
 ```bash
 rm -rf node_modules package-lock.json
 npm install
 ```
 
 **Port already in use**
+
 ```bash
 # Change port in angular.json or use
 ng serve --port 4300
 ```
 
 **Docker build fails**
+
 ```bash
 docker compose down
 docker system prune -a
@@ -255,6 +263,7 @@ docker compose up --build
 ```
 
 **Jest tests fail**
+
 ```bash
 npm run test -- --clearCache
 npm test
@@ -265,6 +274,7 @@ npm test
 ### VS Code
 
 Recommended extensions (`.vscode/extensions.json`):
+
 ```json
 {
   "recommendations": [
@@ -277,6 +287,7 @@ Recommended extensions (`.vscode/extensions.json`):
 ```
 
 Settings (`.vscode/settings.json`):
+
 ```json
 {
   "editor.formatOnSave": true,

@@ -1,0 +1,53 @@
+<aside [ngClass]="containerClasses" role="region" aria-label="Notifications">
+  @for (toast of toasts; track trackByToastId($index, toast)) {
+  <article
+    [ngClass]="getToastClasses(toast.type)"
+    role="status"
+    aria-live="polite"
+    aria-atomic="true"
+  >
+    <svg
+      class="w-5 h-5 flex-shrink-0 mt-0.5"
+      fill="none"
+      stroke="currentColor"
+      viewBox="0 0 24 24"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      <path
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="2"
+        [attr.d]="getIcon(toast.type)"
+      ></path>
+    </svg>
+
+    <p class="flex-1 text-sm font-medium leading-relaxed break-words">
+      {{ toast.message }}
+    </p>
+
+    <button
+      (click)="closeToast(toast.id)"
+      class="flex-shrink-0 ml-auto rounded-md p-1 hover:bg-white/20 dark:hover:bg-black/20 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-white/50"
+      type="button"
+      aria-label="Close notification"
+    >
+      <svg
+        class="w-4 h-4"
+        fill="none"
+        stroke="currentColor"
+        viewBox="0 0 24 24"
+        xmlns="http://www.w3.org/2000/svg"
+        aria-hidden="true"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          d="M6 18L18 6M6 6l12 12"
+        ></path>
+      </svg>
+    </button>
+  </article>
+  }
+</aside>

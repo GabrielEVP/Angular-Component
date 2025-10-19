@@ -39,7 +39,8 @@ export class TabsComponent {
   }
 
   getTabClasses(tab: TabItem): string {
-    const baseClasses = 'px-4 py-2 text-sm font-medium transition-all duration-200 focus:outline-none';
+    const baseClasses =
+      'px-4 py-2 text-sm font-medium transition-all duration-200 focus:outline-none';
 
     const variantClasses = {
       default: this.isActive(tab.id)

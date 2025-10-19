@@ -1,0 +1,20 @@
+<fieldset [ngClass]="fieldsetClasses" [disabled]="disabled">
+  <legend class="sr-only">Enter PIN code</legend>
+  @for (value of values; track $index) {
+  <input
+    type="text"
+    [value]="value"
+    [disabled]="disabled"
+    [ngClass]="inputClasses"
+    [attr.inputmode]="type === 'numeric' ? 'numeric' : 'text'"
+    [attr.pattern]="type === 'numeric' ? '[0-9]' : null"
+    [attr.aria-label]="'PIN digit ' + ($index + 1) + ' of ' + length"
+    autocomplete="off"
+    maxlength="1"
+    (input)="onInput($event, $index)"
+    (keydown)="onKeyDown($event, $index)"
+    (paste)="onPaste($event, $index)"
+    (blur)="onTouched()"
+  />
+  }
+</fieldset>

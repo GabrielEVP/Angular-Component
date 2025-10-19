@@ -1,6 +1,16 @@
-import { Component, Input, Output, EventEmitter, forwardRef } from '@angular/core';
+import {
+  Component,
+  Input,
+  Output,
+  EventEmitter,
+  forwardRef,
+} from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule, ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
+import {
+  FormsModule,
+  ControlValueAccessor,
+  NG_VALUE_ACCESSOR,
+} from '@angular/forms';
 
 export interface ComboboxOption {
   label: string;
@@ -72,13 +82,13 @@ export class ComboboxComponent implements ControlValueAccessor {
 
   get filteredOptions(): ComboboxOption[] {
     if (!this.searchTerm) return this.options;
-    return this.options.filter((option) =>
+    return this.options.filter(option =>
       option.label.toLowerCase().includes(this.searchTerm.toLowerCase())
     );
   }
 
   get selectedLabel(): string {
-    const selected = this.options.find((opt) => opt.value === this.selectedValue);
+    const selected = this.options.find(opt => opt.value === this.selectedValue);
     return selected ? selected.label : this.placeholder;
   }
 }

@@ -18,12 +18,14 @@ export class CardComponent {
   @Input() clickable: boolean = false;
 
   get cardClasses(): string {
-    const baseClasses = 'bg-ds-bg-primary text-ds-text-primary transition-all duration-200';
+    const baseClasses =
+      'bg-ds-bg-primary text-ds-text-primary transition-all duration-200';
 
     const variantClasses = {
       default: 'border border-ds-border rounded-lg',
       bordered: 'border-2 border-ds-border rounded-lg',
-      elevated: 'shadow-lg rounded-lg border border-ds-border bg-ds-bg-elevated',
+      elevated:
+        'shadow-lg rounded-lg border border-ds-border bg-ds-bg-elevated',
       minimal: 'border-b border-ds-border',
     };
 

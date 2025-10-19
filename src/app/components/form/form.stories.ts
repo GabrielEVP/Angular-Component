@@ -209,7 +209,8 @@ export const LongLabel: Story = {
 export const MultipleErrors: Story = {
   args: {
     label: 'Password',
-    error: 'Password must be at least 8 characters, include one uppercase letter and one number',
+    error:
+      'Password must be at least 8 characters, include one uppercase letter and one number',
     hint: 'Create a secure password',
     required: true,
     labelPosition: 'top',

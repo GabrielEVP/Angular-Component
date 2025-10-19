@@ -62,13 +62,22 @@ type Story = StoryObj<TabsComponent>;
 
 const basicTabs: TabItem[] = [
   { id: 'tab1', label: 'Home', content: 'Welcome to the home tab!' },
-  { id: 'tab2', label: 'Profile', content: 'This is your profile information.' },
+  {
+    id: 'tab2',
+    label: 'Profile',
+    content: 'This is your profile information.',
+  },
   { id: 'tab3', label: 'Settings', content: 'Manage your settings here.' },
 ];
 
 const tabsWithDisabled: TabItem[] = [
   { id: 'tab1', label: 'Active', content: 'This tab is active.' },
-  { id: 'tab2', label: 'Disabled', content: 'This content is not accessible.', disabled: true },
+  {
+    id: 'tab2',
+    label: 'Disabled',
+    content: 'This content is not accessible.',
+    disabled: true,
+  },
   { id: 'tab3', label: 'Another', content: 'Another active tab.' },
 ];
 

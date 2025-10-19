@@ -10,14 +10,12 @@ import { CommonModule } from '@angular/common';
   imports: [CommonModule, TooltipComponent],
   template: `
     <div class="inline-block relative">
-      <cashly-tooltip
-        [content]="content"
-        [position]="position"
-        #tooltip>
+      <cashly-tooltip [content]="content" [position]="position" #tooltip>
         <button
           (mouseenter)="tooltip.show()"
           (mouseleave)="tooltip.hide()"
-          class="px-4 py-2 bg-black text-white rounded-md hover:bg-gray-800 transition-colors">
+          class="px-4 py-2 bg-black text-white rounded-md hover:bg-gray-800 transition-colors"
+        >
           Hover me
         </button>
       </cashly-tooltip>
@@ -88,7 +86,7 @@ Minimalist design focused on elegance and functionality, using a black and gray 
       description: 'Tooltip position',
     },
   },
-  render: (args) => ({
+  render: args => ({
     props: args,
     template: `
       <div class="inline-block relative">
@@ -183,7 +181,8 @@ export const ShortText: Story = {
 
 export const LongText: Story = {
   args: {
-    content: 'This is a much longer tooltip text that demonstrates how the component handles extended content',
+    content:
+      'This is a much longer tooltip text that demonstrates how the component handles extended content',
     position: 'top',
   },
   parameters: {

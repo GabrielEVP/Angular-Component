@@ -1,0 +1,76 @@
+<nav
+  role="tablist"
+  [attr.aria-label]="'Progress: Step ' + (currentStep + 1) + ' of ' + steps.length"
+  [ngClass]="getContainerClasses()"
+>
+  @for (step of steps; track $index) {
+  <div [ngClass]="getStepWrapperClasses()">
+    <button
+      role="tab"
+      [attr.aria-current]="$index === currentStep ? 'step' : null"
+      [attr.aria-disabled]="!isStepClickable($index)"
+      [attr.aria-label]="step.title + (step.description ? ': ' + step.description : '')"
+      [ngClass]="getStepClasses($index)"
+      (click)="goToStep($index)"
+      type="button"
+    >
+      <div [ngClass]="getStepIndicatorClasses($index)">
+        @if (getStepState($index) === 'completed') {
+        <svg
+          class="w-5 h-5"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2.5"
+            d="M5 13l4 4L19 7"
+          ></path>
+        </svg>
+        } @else if (getStepState($index) === 'error') {
+        <svg
+          class="w-5 h-5"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2.5"
+            d="M6 18L18 6M6 6l12 12"
+          ></path>
+        </svg>
+        } @else if (step.icon) {
+        <span>{{ step.icon }}</span>
+        } @else {
+        <span>{{ $index + 1 }}</span>
+        }
+      </div>
+
+      <div [ngClass]="getStepContentClasses()">
+        <span [ngClass]="getStepTitleClasses($index)"> {{ step.title }} </span>
+        @if (step.description) {
+        <span [ngClass]="getStepDescriptionClasses($index)">
+          {{ step.description }}
+        </span>
+        }
+      </div>
+    </button>
+
+    @if (shouldShowConnector($index)) {
+    <div
+      class="stepper-connector"
+      [ngClass]="getConnectorClasses($index)"
+      aria-hidden="true"
+    ></div>
+    }
+  </div>
+  }
+</nav>

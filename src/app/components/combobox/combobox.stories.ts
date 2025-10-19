@@ -179,7 +179,8 @@ export const LongList: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Combobox with long list of options, useful for demonstrating search.',
+        story:
+          'Combobox with long list of options, useful for demonstrating search.',
       },
     },
   },

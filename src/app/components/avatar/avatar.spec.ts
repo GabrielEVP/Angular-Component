@@ -140,7 +140,8 @@ describe('AvatarComponent', () => {
   it('should display status indicator when status is not none', () => {
     component.status = 'online';
     fixture.detectChanges();
-    const statusIndicator = fixture.nativeElement.querySelector('.bg-green-500');
+    const statusIndicator =
+      fixture.nativeElement.querySelector('.bg-green-500');
     expect(statusIndicator).toBeTruthy();
   });
 

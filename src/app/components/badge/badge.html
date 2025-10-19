@@ -1,6 +1,9 @@
 <span [ngClass]="badgeClasses">
   @if (dot) {
-  <span [ngClass]="dotSize" class="rounded-full bg-current opacity-80 mr-1.5"></span>
+  <span
+    [ngClass]="dotSize"
+    class="rounded-full bg-current opacity-80 mr-1.5"
+  ></span>
   } @if (text) { {{ text }} } @else {
   <ng-content></ng-content>
   }

@@ -1,0 +1,15 @@
+<div
+  [ngClass]="containerClasses"
+  role="separator"
+  [attr.aria-orientation]="orientation"
+>
+  @if (orientation === 'horizontal') { @if (label) {
+  <div class="flex-1" [ngClass]="separatorClasses"></div>
+  <span [ngClass]="labelClasses">{{ label }}</span>
+  <div class="flex-1" [ngClass]="separatorClasses"></div>
+  } @else {
+  <div [ngClass]="separatorClasses"></div>
+  } } @else {
+  <div [ngClass]="separatorClasses"></div>
+  }
+</div>

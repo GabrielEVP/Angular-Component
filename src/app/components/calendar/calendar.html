@@ -1,0 +1,100 @@
+<article
+  class="inline-block rounded-xl bg-ds-bg-elevated border border-ds-border shadow-md p-4 w-full max-w-sm"
+>
+  <header
+    class="flex items-center justify-between mb-4 pb-3 border-b border-ds-border"
+  >
+    <button
+      type="button"
+      (click)="previousMonth()"
+      aria-label="Previous month"
+      class="inline-flex items-center justify-center w-9 h-9 rounded-lg text-ds-text-primary hover:bg-ds-hover transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-ds-focus focus:ring-offset-2 focus:ring-offset-ds-bg-primary"
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke-width="2"
+        stroke="currentColor"
+        class="w-5 h-5"
+        aria-hidden="true"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          d="M15.75 19.5L8.25 12l7.5-7.5"
+        />
+      </svg>
+    </button>
+
+    <h2 class="text-base font-semibold text-ds-text-primary">
+      {{ monthName }} {{ currentYear }}
+    </h2>
+
+    <button
+      type="button"
+      (click)="nextMonth()"
+      aria-label="Next month"
+      class="inline-flex items-center justify-center w-9 h-9 rounded-lg text-ds-text-primary hover:bg-ds-hover transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-ds-focus focus:ring-offset-2 focus:ring-offset-ds-bg-primary"
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke-width="2"
+        stroke="currentColor"
+        class="w-5 h-5"
+        aria-hidden="true"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          d="M8.25 4.5l7.5 7.5-7.5 7.5"
+        />
+      </svg>
+    </button>
+  </header>
+
+  <section class="calendar-grid">
+    <table
+      role="grid"
+      [attr.aria-label]="'Calendar for ' + monthName + ' ' + currentYear"
+      class="w-full border-collapse"
+    >
+      <thead>
+        <tr>
+          @for (weekDay of weekDays; track weekDay) {
+          <th
+            scope="col"
+            class="w-10 h-10 text-center text-xs font-semibold text-ds-text-secondary pb-2"
+          >
+            <abbr [title]="weekDay" class="no-underline">{{ weekDay }}</abbr>
+          </th>
+          }
+        </tr>
+      </thead>
+
+      <tbody>
+        @for (week of [0, 1, 2, 3, 4, 5]; track week) {
+        <tr>
+          @for (dayIndex of [0, 1, 2, 3, 4, 5, 6]; track dayIndex) { @if
+          (calendarDays[week * 7 + dayIndex]; as calendarDay) {
+          <td class="p-0.5">
+            <button
+              type="button"
+              role="gridcell"
+              [attr.aria-selected]="isSelected(calendarDay.date)"
+              [attr.aria-label]="calendarDay.date.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })"
+              [ngClass]="getDayClasses(calendarDay)"
+              (click)="selectDate(calendarDay.date)"
+            >
+              {{ calendarDay.day }}
+            </button>
+          </td>
+          } }
+        </tr>
+        }
+      </tbody>
+    </table>
+  </section>
+</article>

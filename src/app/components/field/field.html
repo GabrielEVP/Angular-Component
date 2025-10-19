@@ -1,0 +1,23 @@
+<div class="w-full" data-testid="field-container">
+  @if (label) {
+  <label [htmlFor]="fieldId" [ngClass]="labelClasses">
+    {{ label }} @if (required) {
+    <span class="text-ds-error ml-0.5" data-testid="required-indicator">*</span>
+    }
+  </label>
+  }
+
+  <div [id]="fieldId">
+    <ng-content></ng-content>
+  </div>
+
+  @if (errorMessage) {
+  <p class="text-sm text-ds-error mt-1.5" data-testid="error-message">
+    {{ errorMessage }}
+  </p>
+  } @else if (helperText) {
+  <p class="text-sm text-ds-text-secondary mt-1.5" data-testid="helper-text">
+    {{ helperText }}
+  </p>
+  }
+</div>

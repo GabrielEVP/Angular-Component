@@ -29,6 +29,7 @@ ng generate component components/my-component --standalone
 ```
 
 This creates:
+
 - `my-component.ts` - Component class
 - `my-component.html` - Template
 - `my-component.spec.ts` - Test file
@@ -36,6 +37,7 @@ This creates:
 ### 2. Component Template
 
 **`my-component.ts`**
+
 ```typescript
 import { Component, Input, Output, EventEmitter } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -58,6 +60,7 @@ export class MyComponent {
 ```
 
 **`my-component.html`**
+
 ```html
 <div
   class="p-4 rounded-lg"
@@ -73,6 +76,7 @@ export class MyComponent {
 ### 3. Add Storybook Story
 
 **`my-component.stories.ts`**
+
 ```typescript
 import type { Meta, StoryObj } from '@storybook/angular';
 import { MyComponent } from './my-component';
@@ -111,7 +115,7 @@ export const WithContent: Story = {
   args: {
     title: 'With Content',
   },
-  render: (args) => ({
+  render: args => ({
     props: args,
     template: `
       <app-my-component [title]="title" [variant]="variant">
@@ -125,6 +129,7 @@ export const WithContent: Story = {
 ### 4. Write Tests
 
 **`my-component.spec.ts`**
+
 ```typescript
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { MyComponent } from './my-component';
@@ -178,7 +183,9 @@ describe('MyComponent', () => {
 ### Using Tailwind Classes
 
 ```html
-<div class="flex items-center justify-between p-4 bg-white rounded-lg shadow-md">
+<div
+  class="flex items-center justify-between p-4 bg-white rounded-lg shadow-md"
+>
   <h3 class="text-lg font-semibold text-gray-900">{{ title }}</h3>
   <button class="px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600">
     Click me
@@ -189,9 +196,7 @@ describe('MyComponent', () => {
 ### Dynamic Classes
 
 ```html
-<div
-  [class]="'p-4 rounded-lg ' + (isActive ? 'bg-blue-500' : 'bg-gray-200')"
->
+<div [class]="'p-4 rounded-lg ' + (isActive ? 'bg-blue-500' : 'bg-gray-200')">
   Content
 </div>
 ```
@@ -253,7 +258,7 @@ export class MyComponent implements OnInit, OnDestroy {
     // Initialization logic
     this.loadData()
       .pipe(takeUntil(this.destroy$))
-      .subscribe(data => this.data = data);
+      .subscribe(data => (this.data = data));
   }
 
   ngOnDestroy(): void {
@@ -298,6 +303,7 @@ export class CardComponent {}
 ### Container/Presentational Pattern
 
 **Presentational Component**
+
 ```typescript
 @Component({
   selector: 'app-user-list',
@@ -306,10 +312,7 @@ export class CardComponent {}
   template: `
     <div class="user-list">
       @for (user of users; track user.id) {
-        <app-user-card
-          [user]="user"
-          (selected)="onUserSelected($event)"
-        />
+        <app-user-card [user]="user" (selected)="onUserSelected($event)" />
       }
     </div>
   `,
@@ -325,6 +328,7 @@ export class UserListComponent {
 ```
 
 **Container Component**
+
 ```typescript
 @Component({
   selector: 'app-users-container',

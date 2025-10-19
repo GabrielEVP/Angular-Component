@@ -1,4 +1,10 @@
-import { Component, Input, Output, EventEmitter, forwardRef } from '@angular/core';
+import {
+  Component,
+  Input,
+  Output,
+  EventEmitter,
+  forwardRef,
+} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 
@@ -59,7 +65,9 @@ export class SliderComponent implements ControlValueAccessor {
     const baseClasses =
       'w-full h-1.5 bg-ds-bg-tertiary rounded-full appearance-none cursor-pointer slider-thumb';
 
-    const disabledClasses = this.disabled ? 'opacity-50 cursor-not-allowed' : '';
+    const disabledClasses = this.disabled
+      ? 'opacity-50 cursor-not-allowed'
+      : '';
 
     return `${baseClasses} ${disabledClasses}`.trim();
   }

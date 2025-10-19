@@ -30,7 +30,8 @@ export class ProgressBarComponent {
   }
 
   get barClasses(): string {
-    const baseClasses = 'h-full transition-all duration-300 ease-in-out rounded-full';
+    const baseClasses =
+      'h-full transition-all duration-300 ease-in-out rounded-full';
 
     const variantClasses = {
       default: 'bg-ds-text-primary',

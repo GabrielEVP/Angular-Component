@@ -111,7 +111,7 @@ describe('CheckboxComponent', () => {
 
   it('should emit checkedChange event when toggled', () => {
     let emittedValue: boolean | undefined;
-    component.checkedChange.subscribe((value) => {
+    component.checkedChange.subscribe(value => {
       emittedValue = value;
     });
 

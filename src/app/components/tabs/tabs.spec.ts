@@ -137,7 +137,12 @@ describe('TabsComponent', () => {
   });
 
   it('should apply correct classes for disabled tab', () => {
-    const tab: TabItem = { id: 'tab3', label: 'Tab 3', content: 'Content 3', disabled: true };
+    const tab: TabItem = {
+      id: 'tab3',
+      label: 'Tab 3',
+      content: 'Content 3',
+      disabled: true,
+    };
     const classes = component.getTabClasses(tab);
 
     expect(classes).toContain('cursor-not-allowed');

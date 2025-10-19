@@ -63,7 +63,7 @@ describe('DropdownComponent', () => {
 
   it('should emit itemClick event when item is clicked', () => {
     let clickedItem: DropdownItem | undefined;
-    component.itemClick.subscribe((item) => {
+    component.itemClick.subscribe(item => {
       clickedItem = item;
     });
 
@@ -85,7 +85,11 @@ describe('DropdownComponent', () => {
       clicked = true;
     });
 
-    const item: DropdownItem = { label: 'Option 1', value: 'opt1', disabled: true };
+    const item: DropdownItem = {
+      label: 'Option 1',
+      value: 'opt1',
+      disabled: true,
+    };
     component.onItemClick(item);
     expect(clicked).toBe(false);
   });
@@ -161,7 +165,11 @@ describe('DropdownComponent', () => {
 
   it('should not close dropdown when disabled item in list is clicked', () => {
     component.isOpen = true;
-    const item: DropdownItem = { label: 'Option 1', value: 'opt1', disabled: true };
+    const item: DropdownItem = {
+      label: 'Option 1',
+      value: 'opt1',
+      disabled: true,
+    };
     component.onItemClick(item);
     expect(component.isOpen).toBe(true);
   });

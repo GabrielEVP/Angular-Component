@@ -94,7 +94,8 @@ export const Destructive: Story = {
   args: {
     isOpen: true,
     title: 'Delete item',
-    description: 'This action cannot be undone. Are you sure you want to delete this item?',
+    description:
+      'This action cannot be undone. Are you sure you want to delete this item?',
     variant: 'destructive',
     cancelText: 'Cancel',
     confirmText: 'Delete',
@@ -132,7 +133,7 @@ export const CustomButtons: Story = {
     title: 'Save changes',
     description: 'Do you want to save changes before leaving?',
     variant: 'default',
-    cancelText: 'Don\'t save',
+    cancelText: "Don't save",
     confirmText: 'Save',
   },
   parameters: {

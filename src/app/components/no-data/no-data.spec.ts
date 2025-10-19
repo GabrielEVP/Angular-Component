@@ -25,7 +25,9 @@ describe('NoDataComponent', () => {
   });
 
   it('should have default description', () => {
-    expect(component.description).toBe('No se encontraron resultados para mostrar');
+    expect(component.description).toBe(
+      'No se encontraron resultados para mostrar'
+    );
   });
 
   it('should have default icon as default', () => {

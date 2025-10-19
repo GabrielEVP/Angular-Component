@@ -1,19 +1,17 @@
 <div [ngClass]="menuClasses">
-  @for (item of items; track item.id) {
-    @if (item.separator) {
-      <div [ngClass]="getItemClasses(item)"></div>
-    } @else {
-      <div
-        [ngClass]="getItemClasses(item)"
-        (click)="onItemClick(item)"
-        [attr.aria-disabled]="item.disabled"
-        [attr.aria-current]="isActive(item) ? 'true' : null"
-      >
-        @if (item.icon) {
-          <span class="text-base">{{ item.icon }}</span>
-        }
-        <span>{{ item.label }}</span>
-      </div>
+  @for (item of items; track item.id) { @if (item.separator) {
+  <div [ngClass]="getItemClasses(item)"></div>
+  } @else {
+  <div
+    [ngClass]="getItemClasses(item)"
+    (click)="onItemClick(item)"
+    [attr.aria-disabled]="item.disabled"
+    [attr.aria-current]="isActive(item) ? 'true' : null"
+  >
+    @if (item.icon) {
+    <span class="text-base">{{ item.icon }}</span>
     }
-  }
+    <span>{{ item.label }}</span>
+  </div>
+  } }
 </div>

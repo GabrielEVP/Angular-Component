@@ -33,7 +33,8 @@ export class MenuComponent {
   }
 
   getItemClasses(item: MenuItem): string {
-    const baseClasses = 'flex items-center gap-3 px-3 py-2 text-sm transition-all duration-150';
+    const baseClasses =
+      'flex items-center gap-3 px-3 py-2 text-sm transition-all duration-150';
 
     if (item.separator) {
       return 'border-t border-ds-border my-1';

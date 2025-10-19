@@ -188,7 +188,8 @@ export const Vertical: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Basic vertical divider. Useful for separating elements in horizontal layouts.',
+        story:
+          'Basic vertical divider. Useful for separating elements in horizontal layouts.',
       },
     },
   },

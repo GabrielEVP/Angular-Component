@@ -78,7 +78,11 @@ describe('ComboboxComponent', () => {
   });
 
   it('should not select disabled option', () => {
-    const option: ComboboxOption = { label: 'Option 1', value: 'opt1', disabled: true };
+    const option: ComboboxOption = {
+      label: 'Option 1',
+      value: 'opt1',
+      disabled: true,
+    };
     component.selectedValue = null;
     component.selectOption(option);
     expect(component.selectedValue).toBe(null);
@@ -86,7 +90,7 @@ describe('ComboboxComponent', () => {
 
   it('should emit valueChange event when option is selected', () => {
     let emittedValue: any;
-    component.valueChange.subscribe((value) => {
+    component.valueChange.subscribe(value => {
       emittedValue = value;
     });
 
@@ -138,9 +142,7 @@ describe('ComboboxComponent', () => {
   });
 
   it('should return placeholder when no value is selected', () => {
-    component.options = [
-      { label: 'Apple', value: 'apple' },
-    ];
+    component.options = [{ label: 'Apple', value: 'apple' }];
     component.selectedValue = null;
     expect(component.selectedLabel).toBe('Seleccionar...');
   });

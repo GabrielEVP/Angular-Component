@@ -5,6 +5,7 @@
 Cashly Components uses Jest with Angular Testing Library for comprehensive test coverage.
 
 ### Test Distribution
+
 - **Unit Tests**: 80% - Individual component logic
 - **Integration Tests**: 15% - Component interactions
 - **E2E Tests**: 5% - User workflows (Storybook + manual)
@@ -14,6 +15,7 @@ Cashly Components uses Jest with Angular Testing Library for comprehensive test 
 ### Configuration Files
 
 **`jest.config.json`**
+
 ```json
 {
   "preset": "jest-preset-angular",
@@ -37,6 +39,7 @@ Cashly Components uses Jest with Angular Testing Library for comprehensive test 
 ```
 
 **`src/setup-jest.ts`**
+
 ```typescript
 import 'jest-preset-angular/setup-jest';
 
@@ -360,7 +363,9 @@ describe('LoginFormComponent', () => {
     });
     fixture.detectChanges();
 
-    const submitButton = fixture.nativeElement.querySelector('button[type="submit"]');
+    const submitButton = fixture.nativeElement.querySelector(
+      'button[type="submit"]'
+    );
     expect(submitButton.disabled).toBe(true);
   });
 });
@@ -502,6 +507,7 @@ Open `coverage/index.html` in browser to view detailed report.
 ### Coverage Thresholds
 
 Minimum coverage requirements:
+
 - **Branches**: 70%
 - **Functions**: 70%
 - **Lines**: 70%
@@ -539,6 +545,7 @@ npm test -- --testNamePattern="should display title" --watch
 ## Continuous Integration
 
 Tests run automatically on:
+
 - Git push
 - Pull requests
 - Docker test environment

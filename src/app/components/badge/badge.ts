@@ -9,7 +9,12 @@ import { CommonModule } from '@angular/common';
 })
 export class BadgeComponent {
   @Input() text: string = '';
-  @Input() variant: 'default' | 'secondary' | 'outline' | 'destructive' | 'success' = 'default';
+  @Input() variant:
+    | 'default'
+    | 'secondary'
+    | 'outline'
+    | 'destructive'
+    | 'success' = 'default';
   @Input() size: 'sm' | 'md' | 'lg' = 'md';
   @Input() rounded: boolean = false;
   @Input() dot: boolean = false;
@@ -26,7 +31,8 @@ export class BadgeComponent {
 
     const variantClasses = {
       default: 'bg-ds-text-primary text-ds-bg-primary',
-      secondary: 'bg-ds-bg-tertiary text-ds-text-primary border border-ds-border',
+      secondary:
+        'bg-ds-bg-tertiary text-ds-text-primary border border-ds-border',
       outline: 'border border-ds-border text-ds-text-primary bg-transparent',
       destructive: 'bg-ds-error text-white',
       success: 'bg-ds-success text-white',

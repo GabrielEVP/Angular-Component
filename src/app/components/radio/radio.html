@@ -9,12 +9,10 @@
     [attr.aria-disabled]="disabled"
   >
     @if (checked) {
-      <div [ngClass]="dotClasses"></div>
+    <div [ngClass]="dotClasses"></div>
     }
   </div>
   @if (label) {
-    <span [ngClass]="labelClasses">
-      {{ label }}
-    </span>
+  <span [ngClass]="labelClasses"> {{ label }} </span>
   }
 </label>

@@ -70,7 +70,8 @@ export class PaginationComponent {
   }
 
   get buttonClasses(): string {
-    const baseClasses = 'inline-flex items-center justify-center border font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-1 focus:ring-ds-focus focus:ring-offset-ds-bg-primary';
+    const baseClasses =
+      'inline-flex items-center justify-center border font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-1 focus:ring-ds-focus focus:ring-offset-ds-bg-primary';
 
     const sizeClasses = {
       sm: 'px-2.5 py-1 text-xs min-w-[28px] h-7 rounded',

@@ -205,7 +205,8 @@ export const WithoutLabel: Story = {
 
 export const LongLabel: Story = {
   args: {
-    label: 'I have read and accept the terms and conditions, privacy policy and the processing of my personal data',
+    label:
+      'I have read and accept the terms and conditions, privacy policy and the processing of my personal data',
     checked: false,
     indeterminate: false,
     disabled: false,

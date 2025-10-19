@@ -1,0 +1,45 @@
+<section class="w-full">
+  <header>
+    <button
+      [id]="triggerId"
+      [ngClass]="triggerClasses"
+      [disabled]="disabled"
+      [attr.aria-expanded]="isOpen"
+      [attr.aria-controls]="contentId"
+      (click)="toggle()"
+      type="button"
+    >
+      <span class="font-medium text-ds-text-primary">{{ title }}</span>
+      <svg
+        [ngClass]="chevronClasses"
+        xmlns="http://www.w3.org/2000/svg"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke="currentColor"
+        aria-hidden="true"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          d="M19 9l-7 7-7-7"
+        />
+      </svg>
+    </button>
+  </header>
+
+  @if (isOpen) {
+  <div
+    [id]="contentId"
+    [ngClass]="contentClasses"
+    [attr.aria-labelledby]="triggerId"
+    role="region"
+  >
+    <article
+      class="px-4 py-3 text-ds-text-secondary bg-ds-bg-primary border-x border-b border-ds-border rounded-b-lg"
+    >
+      <ng-content></ng-content>
+    </article>
+  </div>
+  }
+</section>

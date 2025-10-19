@@ -27,6 +27,7 @@ Output will be in `storybook-static/` directory.
 ### Basic Story
 
 **`button.stories.ts`**
+
 ```typescript
 import type { Meta, StoryObj } from '@storybook/angular';
 import { ButtonComponent } from './button';
@@ -135,7 +136,7 @@ export const WithIcon: Story = {
   args: {
     label: 'Button with Icon',
   },
-  render: (args) => ({
+  render: args => ({
     props: args,
     template: `
       <app-button [label]="label" [variant]="variant">
@@ -152,7 +153,7 @@ export const WithIcon: Story = {
 
 ```typescript
 export const WithContent: Story = {
-  render: (args) => ({
+  render: args => ({
     props: args,
     template: `
       <app-card [title]="title" [variant]="variant">
@@ -178,7 +179,7 @@ export const WithContent: Story = {
 
 ```typescript
 export const FormExample: Story = {
-  render: (args) => ({
+  render: args => ({
     props: args,
     template: `
       <div class="space-y-4">
@@ -215,7 +216,8 @@ const meta: Meta<ButtonComponent> = {
   parameters: {
     docs: {
       description: {
-        component: 'A versatile button component with multiple variants and sizes.',
+        component:
+          'A versatile button component with multiple variants and sizes.',
       },
     },
   },
@@ -253,7 +255,7 @@ export const Primary: Story = {
 
 Create `Button.mdx` alongside your stories:
 
-```mdx
+````mdx
 import { Meta, Canvas, Story, Controls } from '@storybook/blocks';
 import * as ButtonStories from './button.stories';
 
@@ -272,6 +274,7 @@ A versatile button component built with Angular and Tailwind CSS.
   (clicked)="handleClick()"
 />
 ```
+````
 
 ## Variants
 
@@ -296,6 +299,7 @@ A versatile button component built with Angular and Tailwind CSS.
 ### Main Configuration
 
 **`.storybook/main.ts`**
+
 ```typescript
 import type { StorybookConfig } from '@storybook/angular';
 
@@ -319,6 +323,7 @@ export default config;
 ### Preview Configuration
 
 **`.storybook/preview.ts`**
+
 ```typescript
 import type { Preview } from '@storybook/angular';
 import '../src/styles.css'; // Import Tailwind styles
@@ -376,16 +381,16 @@ src/app/components/
 
 ```typescript
 // Components/Button - Basic components
-title: 'Components/Button'
+title: 'Components/Button';
 
 // Forms/Input - Form-related components
-title: 'Forms/Input'
+title: 'Forms/Input';
 
 // Layout/Card - Layout components
-title: 'Layout/Card'
+title: 'Layout/Card';
 
 // Examples/LoginForm - Complex examples
-title: 'Examples/LoginForm'
+title: 'Examples/LoginForm';
 ```
 
 ## Interactive Stories
@@ -569,7 +574,7 @@ const meta: Meta<DialogComponent> = {
   title: 'Components/Dialog',
   component: DialogComponent,
   decorators: [
-    (story) => ({
+    story => ({
       template: `
         <div class="p-8 bg-gray-100 min-h-screen flex items-center justify-center">
           <story />

@@ -1,0 +1,47 @@
+@if (isOpen) {
+<aside class="fixed inset-0 z-40 flex" (click)="handleBackdropClick($event)">
+  <div class="absolute inset-0 bg-ds-bg-primary/50 backdrop-blur-sm"></div>
+
+  <article
+    [ngClass]="[drawerClasses, animationClasses]"
+    role="dialog"
+    aria-modal="true"
+    class="flex flex-col"
+  >
+    @if (title || showCloseButton) {
+    <header
+      class="flex items-center justify-between p-6 border-b border-ds-border"
+    >
+      @if (title) {
+      <h2 class="text-lg font-semibold text-ds-text-primary">{{ title }}</h2>
+      } @if (showCloseButton) {
+      <button
+        (click)="close()"
+        aria-label="Close drawer"
+        class="ml-auto p-2 rounded-md text-ds-text-secondary hover:bg-ds-bg-secondary focus:outline-none focus:ring-2 focus:ring-ds-focus transition-all duration-200"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+      }
+    </header>
+    }
+
+    <section class="flex-1 overflow-y-auto p-6">
+      <ng-content></ng-content>
+    </section>
+  </article>
+</aside>
+}

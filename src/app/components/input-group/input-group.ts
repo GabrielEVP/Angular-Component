@@ -42,7 +42,8 @@ export class InputGroupComponent {
   }
 
   get containerClasses(): string {
-    const baseClasses = 'flex items-stretch border rounded-md overflow-hidden transition-all duration-150 focus-within:ring-2 focus-within:ring-ds-text-primary';
+    const baseClasses =
+      'flex items-stretch border rounded-md overflow-hidden transition-all duration-150 focus-within:ring-2 focus-within:ring-ds-text-primary';
 
     const sizeClasses = {
       sm: 'text-sm',
@@ -58,7 +59,8 @@ export class InputGroupComponent {
   }
 
   get inputClasses(): string {
-    const baseClasses = 'flex-1 border-0 focus:outline-none focus:ring-0 text-ds-text-primary placeholder:text-ds-text-tertiary';
+    const baseClasses =
+      'flex-1 border-0 focus:outline-none focus:ring-0 text-ds-text-primary placeholder:text-ds-text-tertiary';
 
     const sizeClasses = {
       sm: 'px-3 py-1.5',
@@ -74,7 +76,8 @@ export class InputGroupComponent {
   }
 
   get addonClasses(): string {
-    const baseClasses = 'inline-flex items-center bg-ds-bg-secondary text-ds-text-secondary border-r border-l border-ds-border';
+    const baseClasses =
+      'inline-flex items-center bg-ds-bg-secondary text-ds-text-secondary border-r border-l border-ds-border';
 
     const sizeClasses = {
       sm: 'px-3 text-sm',
@@ -86,7 +89,8 @@ export class InputGroupComponent {
   }
 
   get buttonClasses(): string {
-    const baseClasses = 'inline-flex items-center justify-center font-medium transition-all duration-150 focus:outline-none border-l border-ds-border';
+    const baseClasses =
+      'inline-flex items-center justify-center font-medium transition-all duration-150 focus:outline-none border-l border-ds-border';
 
     const sizeClasses = {
       sm: 'px-3 py-1.5 text-sm',

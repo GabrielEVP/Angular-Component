@@ -131,7 +131,8 @@ export const Destructive: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Destructive badge with red background for errors or dangerous actions.',
+        story:
+          'Destructive badge with red background for errors or dangerous actions.',
       },
     },
   },

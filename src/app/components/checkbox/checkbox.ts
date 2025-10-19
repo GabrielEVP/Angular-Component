@@ -1,4 +1,10 @@
-import { Component, Input, Output, EventEmitter, forwardRef } from '@angular/core';
+import {
+  Component,
+  Input,
+  Output,
+  EventEmitter,
+  forwardRef,
+} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 
@@ -63,9 +69,10 @@ export class CheckboxComponent implements ControlValueAccessor {
       lg: 'w-6 h-6',
     };
 
-    const stateClasses = this.checked || this.indeterminate
-      ? 'bg-ds-text-primary border-ds-text-primary text-ds-bg-primary'
-      : 'bg-ds-bg-primary border-ds-border hover:border-ds-border-hover';
+    const stateClasses =
+      this.checked || this.indeterminate
+        ? 'bg-ds-text-primary border-ds-text-primary text-ds-bg-primary'
+        : 'bg-ds-bg-primary border-ds-border hover:border-ds-border-hover';
 
     const disabledClasses = this.disabled
       ? 'opacity-50 cursor-not-allowed'

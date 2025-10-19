@@ -236,7 +236,8 @@ export const WithoutTitle: Story = {
 export const LongMessage: Story = {
   args: {
     title: 'Information',
-    message: 'This is a much longer message that demonstrates how the toast component handles extended content. It should wrap properly and maintain readability.',
+    message:
+      'This is a much longer message that demonstrates how the toast component handles extended content. It should wrap properly and maintain readability.',
     variant: 'default',
     position: 'top-right',
     autoDismiss: false,

@@ -41,7 +41,8 @@ export class AvatarComponent {
   }
 
   get statusClasses(): string {
-    const baseClasses = 'absolute bottom-0 right-0 rounded-full border-2 border-ds-default';
+    const baseClasses =
+      'absolute bottom-0 right-0 rounded-full border-2 border-ds-default';
 
     const sizeClasses = {
       sm: 'w-2 h-2',
@@ -64,14 +65,14 @@ export class AvatarComponent {
     if (this.fallback) {
       return this.fallback
         .split(' ')
-        .map((word) => word[0])
+        .map(word => word[0])
         .join('')
         .toUpperCase()
         .slice(0, 2);
     }
     return this.alt
       .split(' ')
-      .map((word) => word[0])
+      .map(word => word[0])
       .join('')
       .toUpperCase()
       .slice(0, 2);

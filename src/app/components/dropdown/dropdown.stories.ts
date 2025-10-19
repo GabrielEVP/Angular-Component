@@ -166,7 +166,12 @@ export const WithDangerAction: Story = {
       { label: 'View details', value: 'view' },
       { label: 'Edit', value: 'edit' },
       { separator: true },
-      { label: 'Delete permanently', value: 'delete', icon: '⚠️', danger: true },
+      {
+        label: 'Delete permanently',
+        value: 'delete',
+        icon: '⚠️',
+        danger: true,
+      },
     ],
     triggerText: 'Options',
     position: 'right',

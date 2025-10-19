@@ -1,4 +1,10 @@
-import { Component, Input, Output, EventEmitter, forwardRef } from '@angular/core';
+import {
+  Component,
+  Input,
+  Output,
+  EventEmitter,
+  forwardRef,
+} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 
@@ -52,7 +58,8 @@ export class SwitchComponent implements ControlValueAccessor {
   }
 
   get switchClasses(): string {
-    const baseClasses = 'relative inline-flex items-center rounded-full transition-all duration-200';
+    const baseClasses =
+      'relative inline-flex items-center rounded-full transition-all duration-200';
 
     const sizeClasses = {
       sm: 'w-8 h-4',
@@ -60,9 +67,7 @@ export class SwitchComponent implements ControlValueAccessor {
       lg: 'w-14 h-7',
     };
 
-    const stateClasses = this.checked
-      ? 'bg-ds-text-primary'
-      : 'bg-ds-border';
+    const stateClasses = this.checked ? 'bg-ds-text-primary' : 'bg-ds-border';
 
     const disabledClasses = this.disabled
       ? 'opacity-50 cursor-not-allowed'
@@ -72,7 +77,8 @@ export class SwitchComponent implements ControlValueAccessor {
   }
 
   get thumbClasses(): string {
-    const baseClasses = 'inline-block bg-ds-bg-primary rounded-full transition-transform duration-200 shadow-sm';
+    const baseClasses =
+      'inline-block bg-ds-bg-primary rounded-full transition-transform duration-200 shadow-sm';
 
     const sizeClasses = {
       sm: 'w-3 h-3',

@@ -1,6 +1,16 @@
-import { Component, Input, Output, EventEmitter, forwardRef } from '@angular/core';
+import {
+  Component,
+  Input,
+  Output,
+  EventEmitter,
+  forwardRef,
+} from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule, ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
+import {
+  FormsModule,
+  ControlValueAccessor,
+  NG_VALUE_ACCESSOR,
+} from '@angular/forms';
 
 @Component({
   selector: 'cashly-input',
@@ -16,7 +26,8 @@ import { FormsModule, ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/f
   ],
 })
 export class InputComponent implements ControlValueAccessor {
-  @Input() type: 'text' | 'email' | 'password' | 'number' | 'tel' | 'url' = 'text';
+  @Input() type: 'text' | 'email' | 'password' | 'number' | 'tel' | 'url' =
+    'text';
   @Input() placeholder: string = '';
   @Input() disabled: boolean = false;
   @Input() readonly: boolean = false;
@@ -81,7 +92,11 @@ export class InputComponent implements ControlValueAccessor {
       ? 'bg-ds-bg-secondary cursor-default'
       : '';
 
-    const paddingClasses = this.prefixIcon ? 'pl-10' : this.suffixIcon ? 'pr-10' : '';
+    const paddingClasses = this.prefixIcon
+      ? 'pl-10'
+      : this.suffixIcon
+        ? 'pr-10'
+        : '';
 
     return `${baseClasses} ${sizeClasses[this.size]} ${stateClasses} ${disabledClasses} ${readonlyClasses} ${paddingClasses}`.trim();
   }

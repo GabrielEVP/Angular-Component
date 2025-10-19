@@ -60,9 +60,7 @@ describe('BreadcrumbComponent', () => {
   });
 
   it('should handle items with href', () => {
-    const items: BreadcrumbItem[] = [
-      { label: 'Home', href: '/' },
-    ];
+    const items: BreadcrumbItem[] = [{ label: 'Home', href: '/' }];
     component.items = items;
     fixture.detectChanges();
 
@@ -94,9 +92,7 @@ describe('BreadcrumbComponent', () => {
   });
 
   it('should handle single breadcrumb item', () => {
-    const items: BreadcrumbItem[] = [
-      { label: 'Home', href: '/' },
-    ];
+    const items: BreadcrumbItem[] = [{ label: 'Home', href: '/' }];
     component.items = items;
     fixture.detectChanges();
 
@@ -105,10 +101,7 @@ describe('BreadcrumbComponent', () => {
   });
 
   it('should handle items without href', () => {
-    const items: BreadcrumbItem[] = [
-      { label: 'Home' },
-      { label: 'Products' },
-    ];
+    const items: BreadcrumbItem[] = [{ label: 'Home' }, { label: 'Products' }];
     component.items = items;
     fixture.detectChanges();
 

@@ -6,12 +6,7 @@
     (click)="onPrevious()"
     aria-label="Previous page"
   >
-    <svg
-      class="w-4 h-4"
-      fill="none"
-      stroke="currentColor"
-      viewBox="0 0 24 24"
-    >
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
       <path
         stroke-linecap="round"
         stroke-linejoin="round"
@@ -21,20 +16,18 @@
     </svg>
   </button>
 
-  @for (page of pages; track page) {
-    @if (page === -1) {
-      <span [ngClass]="ellipsisClasses">...</span>
-    } @else {
-      <button
-        type="button"
-        [ngClass]="getPageButtonClasses(page)"
-        (click)="onPageChange(page)"
-        [attr.aria-current]="page === currentPage ? 'page' : null"
-      >
-        {{ page }}
-      </button>
-    }
-  }
+  @for (page of pages; track page) { @if (page === -1) {
+  <span [ngClass]="ellipsisClasses">...</span>
+  } @else {
+  <button
+    type="button"
+    [ngClass]="getPageButtonClasses(page)"
+    (click)="onPageChange(page)"
+    [attr.aria-current]="page === currentPage ? 'page' : null"
+  >
+    {{ page }}
+  </button>
+  } }
 
   <button
     type="button"
@@ -43,12 +36,7 @@
     (click)="onNext()"
     aria-label="Next page"
   >
-    <svg
-      class="w-4 h-4"
-      fill="none"
-      stroke="currentColor"
-      viewBox="0 0 24 24"
-    >
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
       <path
         stroke-linecap="round"
         stroke-linejoin="round"
@@ -59,8 +47,8 @@
   </button>
 
   @if (showTotal) {
-    <span [ngClass]="totalTextClasses" class="ml-2">
-      Page {{ currentPage }} of {{ totalPages }}
-    </span>
+  <span [ngClass]="totalTextClasses" class="ml-2">
+    Page {{ currentPage }} of {{ totalPages }}
+  </span>
   }
 </div>

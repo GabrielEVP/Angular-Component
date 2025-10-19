@@ -1,0 +1,29 @@
+<div class="relative inline-block">
+  <div (click)="toggle()" class="cursor-pointer">
+    <ng-content></ng-content>
+  </div>
+
+  @if (isOpen) {
+  <aside
+    role="dialog"
+    aria-live="polite"
+    [attr.aria-label]="content || 'Popover content'"
+    [ngClass]="[popoverClasses, popoverPositionClasses]"
+  >
+    <ng-content select="[popover-content]"></ng-content>
+    @if (content) {
+    <p class="m-0">{{ content }}</p>
+    }
+    <div [ngClass]="arrowClasses"></div>
+  </aside>
+  }
+</div>
+
+@if (isOpen) {
+<div
+  class="fixed inset-0 z-40"
+  (click)="handleOutsideClick()"
+  style="background: transparent"
+  aria-hidden="true"
+></div>
+}
