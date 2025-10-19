@@ -1,0 +1,49 @@
+<div
+  role="list"
+  [ngClass]="containerClasses"
+  [attr.aria-label]="ariaLabel"
+  [attr.aria-describedby]="ariaDescribedBy"
+>
+  @for (tag of tags; track tag; let i = $index) {
+  <div role="listitem" [ngClass]="getTagClasses(tag)">
+    <span>{{ tag }}</span>
+    <button
+      type="button"
+      [disabled]="disabled"
+      [ngClass]="removeButtonClasses"
+      (click)="removeTag(i)"
+      [attr.aria-label]="'Remove ' + tag"
+    >
+      <svg
+        class="w-3 h-3"
+        fill="none"
+        stroke="currentColor"
+        viewBox="0 0 24 24"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          d="M6 18L18 6M6 6l12 12"
+        ></path>
+      </svg>
+    </button>
+  </div>
+  }
+
+  <input
+    type="text"
+    [id]="id"
+    [name]="name"
+    [placeholder]="effectivePlaceholder"
+    [disabled]="disabled || isMaxReached"
+    [required]="required"
+    [attr.aria-invalid]="hasError"
+    [ngClass]="inputClasses"
+    [(ngModel)]="inputValue"
+    (input)="onInput()"
+    (keydown)="onKeyDown($event)"
+    (blur)="onBlur()"
+    (focus)="onFocus()"
+  />
+</div>

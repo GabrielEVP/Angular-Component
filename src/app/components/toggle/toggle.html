@@ -9,10 +9,9 @@
   (click)="onToggle()"
 >
   @if (icon) {
-    <span>{{ icon }}</span>
-  }
-  @if (label) {
-    <span>{{ label }}</span>
+  <span>{{ icon }}</span>
+  } @if (label) {
+  <span>{{ label }}</span>
   }
   <ng-content></ng-content>
 </button>

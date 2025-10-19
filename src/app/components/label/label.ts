@@ -20,8 +20,9 @@ export class LabelComponent {
   @Output() labelClick = new EventEmitter<void>();
 
   get labelClasses(): string {
-    const baseClasses = 'inline-flex items-center gap-1 font-medium text-ds-text-primary transition-colors duration-200';
-    
+    const baseClasses =
+      'inline-flex items-center gap-1 font-medium text-ds-text-primary transition-colors duration-200';
+
     const sizeClasses = {
       sm: 'text-xs',
       md: 'text-sm',

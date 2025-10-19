@@ -1,0 +1,13 @@
+@if (open) { @if (overlay) {
+<div [ngClass]="overlayClasses" (click)="onOverlayClick()"></div>
+}
+
+<aside
+  role="navigation"
+  [attr.aria-label]="ariaLabel"
+  [attr.aria-expanded]="open"
+  [ngClass]="sidebarClasses"
+>
+  <ng-content></ng-content>
+</aside>
+}

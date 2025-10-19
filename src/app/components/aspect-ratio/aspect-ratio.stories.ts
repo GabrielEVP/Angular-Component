@@ -384,7 +384,8 @@ export const ResponsiveGrid: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Responsive grid layout using AspectRatio to maintain consistent image sizes.',
+        story:
+          'Responsive grid layout using AspectRatio to maintain consistent image sizes.',
       },
     },
   },

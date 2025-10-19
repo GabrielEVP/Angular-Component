@@ -1,0 +1,56 @@
+<div role="group" [ngClass]="wrapperClasses">
+  <button
+    type="button"
+    [disabled]="isDecrementDisabled"
+    [ngClass]="buttonClasses"
+    (click)="decrement()"
+    aria-label="Decrement"
+  >
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="2"
+        d="M20 12H4"
+      ></path>
+    </svg>
+  </button>
+
+  <input
+    type="number"
+    [id]="id"
+    [name]="name"
+    [placeholder]="placeholder"
+    [min]="min"
+    [max]="max"
+    [step]="step"
+    [disabled]="disabled"
+    [readonly]="readonly"
+    [required]="required"
+    [attr.aria-label]="ariaLabel"
+    [attr.aria-describedby]="ariaDescribedBy"
+    [attr.aria-invalid]="hasError"
+    [ngClass]="inputClasses"
+    [(ngModel)]="value"
+    (ngModelChange)="onValueChange($event)"
+    (blur)="onBlur()"
+    (focus)="onFocus()"
+  />
+
+  <button
+    type="button"
+    [disabled]="isIncrementDisabled"
+    [ngClass]="buttonClasses"
+    (click)="increment()"
+    aria-label="Increment"
+  >
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="2"
+        d="M12 4v16m8-8H4"
+      ></path>
+    </svg>
+  </button>
+</div>

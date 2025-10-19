@@ -37,8 +37,7 @@ export class KbdComponent implements OnChanges {
     const variantClasses = {
       default:
         'bg-ds-bg-secondary text-ds-text-primary border border-ds-border shadow-sm',
-      outline:
-        'bg-transparent text-ds-text-primary border-2 border-ds-border',
+      outline: 'bg-transparent text-ds-text-primary border-2 border-ds-border',
       solid:
         'bg-ds-primary text-ds-bg-primary border border-ds-primary shadow-sm',
     };

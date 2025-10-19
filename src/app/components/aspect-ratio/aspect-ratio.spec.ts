@@ -138,7 +138,9 @@ describe('AspectRatioComponent', () => {
       component.ratio = 16 / 9;
       fixture.detectChanges();
 
-      const paddingDiv = fixture.nativeElement.querySelector('div > div:first-child');
+      const paddingDiv = fixture.nativeElement.querySelector(
+        'div > div:first-child'
+      );
       const style = paddingDiv.getAttribute('style');
       expect(style).toContain('padding-bottom');
       expect(style).toContain('56.25%');
@@ -147,7 +149,9 @@ describe('AspectRatioComponent', () => {
     it('should update padding when ratio changes', () => {
       component.ratio = 16 / 9;
       fixture.detectChanges();
-      let paddingDiv = fixture.nativeElement.querySelector('div > div:first-child');
+      let paddingDiv = fixture.nativeElement.querySelector(
+        'div > div:first-child'
+      );
       let style = paddingDiv.getAttribute('style');
       expect(style).toContain('56.25%');
 
@@ -181,12 +185,16 @@ describe('AspectRatioComponent', () => {
 
   describe('Content Overflow', () => {
     it('should apply overflow hidden to content container', () => {
-      const contentDiv = fixture.nativeElement.querySelector('div > div:last-child');
+      const contentDiv = fixture.nativeElement.querySelector(
+        'div > div:last-child'
+      );
       expect(contentDiv.className).toContain('overflow-hidden');
     });
 
     it('should apply full width and height to content container', () => {
-      const contentDiv = fixture.nativeElement.querySelector('div > div:last-child');
+      const contentDiv = fixture.nativeElement.querySelector(
+        'div > div:last-child'
+      );
       expect(contentDiv.className).toContain('w-full');
       expect(contentDiv.className).toContain('h-full');
     });

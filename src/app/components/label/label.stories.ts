@@ -248,7 +248,7 @@ export const DarkMode: Story = {
     },
   },
   decorators: [
-    (story) => ({
+    story => ({
       template: `<div class="dark p-8 bg-ds-bg-primary">${story}</div>`,
     }),
   ],

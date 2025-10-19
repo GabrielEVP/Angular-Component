@@ -151,7 +151,9 @@ describe('LabelComponent', () => {
       component.label = 'Phone';
       fixture.detectChanges();
 
-      const optional = fixture.nativeElement.querySelector('.text-ds-text-secondary');
+      const optional = fixture.nativeElement.querySelector(
+        '.text-ds-text-secondary'
+      );
       expect(optional).toBeTruthy();
     });
   });
@@ -175,7 +177,7 @@ describe('LabelComponent', () => {
     it('should emit labelClick event when clicked', () => {
       const spy = vi.spyOn(component.labelClick, 'emit');
       const label = fixture.nativeElement.querySelector('label');
-      
+
       label.click();
 
       expect(spy).toHaveBeenCalled();
@@ -185,7 +187,7 @@ describe('LabelComponent', () => {
       const label = fixture.nativeElement.querySelector('label');
       const event = new MouseEvent('click');
       const preventDefaultSpy = vi.spyOn(event, 'preventDefault');
-      
+
       label.dispatchEvent(event);
 
       expect(preventDefaultSpy).not.toHaveBeenCalled();

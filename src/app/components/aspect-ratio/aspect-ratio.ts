@@ -33,7 +33,8 @@ export class AspectRatioComponent implements OnChanges {
   }
 
   private calculatePadding(): void {
-    const effectiveRatio = this.ratio ?? (this.preset ? this.presetRatios[this.preset] : 1);
+    const effectiveRatio =
+      this.ratio ?? (this.preset ? this.presetRatios[this.preset] : 1);
     this.paddingPercentage = (1 / effectiveRatio) * 100;
   }
 

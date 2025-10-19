@@ -1,0 +1,38 @@
+@if (open) {
+<div [ngClass]="containerClasses" (click)="onBackdropClick($event)">
+  <div [ngClass]="backdropClasses"></div>
+
+  <div
+    role="dialog"
+    aria-modal="true"
+    [attr.aria-labelledby]="ariaLabelledBy"
+    [attr.aria-describedby]="ariaDescribedBy"
+    [ngClass]="dialogClasses"
+  >
+    @if (showClose) {
+    <button
+      type="button"
+      [ngClass]="closeButtonClasses"
+      (click)="close()"
+      aria-label="Close dialog"
+    >
+      <svg
+        class="w-5 h-5"
+        fill="none"
+        stroke="currentColor"
+        viewBox="0 0 24 24"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          d="M6 18L18 6M6 6l12 12"
+        ></path>
+      </svg>
+    </button>
+    }
+
+    <ng-content></ng-content>
+  </div>
+</div>
+}
