@@ -31,8 +31,13 @@
   </div>
 
   @if (actionText) {
-  <button type="button" [ngClass]="buttonClasses" (click)="onActionClick()">
-    {{ actionText }}
-  </button>
+  <div class="mt-6">
+    <cashly-button
+      [text]="actionText"
+      variant="primary"
+      size="md"
+      (click)="onActionClick()"
+    ></cashly-button>
+  </div>
   }
 </section>

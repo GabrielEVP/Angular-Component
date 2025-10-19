@@ -20,12 +20,10 @@
         <tr>
           @if (selectable) {
           <th class="px-4 py-3 text-left">
-            <input
-              type="checkbox"
+            <cashly-checkbox
               [checked]="allSelected"
-              (change)="toggleAll()"
-              class="rounded border-ds-border"
-            />
+              (checkedChange)="toggleAll()"
+            ></cashly-checkbox>
           </th>
           } @for (column of columns; track column.key) {
           <th
@@ -117,12 +115,10 @@
         >
           @if (selectable) {
           <td class="px-4 py-3" (click)="$event.stopPropagation()">
-            <input
-              type="checkbox"
+            <cashly-checkbox
               [checked]="isSelected(row)"
-              (change)="toggleRow(row)"
-              class="rounded border-ds-border"
-            />
+              (checkedChange)="toggleRow(row)"
+            ></cashly-checkbox>
           </td>
           } @for (column of columns; track column.key) {
           <td class="px-4 py-3 text-sm text-ds-text-primary">
@@ -137,14 +133,13 @@
 
   @if (pagination && totalPages > 1) {
   <div class="flex items-center justify-between">
-    <button
-      type="button"
+    <cashly-button
+      text="Previous"
+      variant="secondary"
+      size="sm"
       [disabled]="currentPage === 1"
-      class="px-4 py-2 border border-ds-border rounded-lg bg-ds-bg-primary text-ds-text-primary hover:bg-ds-hover disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
       (click)="previousPage()"
-    >
-      Previous
-    </button>
+    ></cashly-button>
 
     <div class="flex items-center gap-2">
       @for (page of [].constructor(totalPages); track $index; let i = $index) {
@@ -160,14 +155,13 @@
       }
     </div>
 
-    <button
-      type="button"
+    <cashly-button
+      text="Next"
+      variant="secondary"
+      size="sm"
       [disabled]="currentPage === totalPages"
-      class="px-4 py-2 border border-ds-border rounded-lg bg-ds-bg-primary text-ds-text-primary hover:bg-ds-hover disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
       (click)="nextPage()"
-    >
-      Next
-    </button>
+    ></cashly-button>
   </div>
   }
 </div>

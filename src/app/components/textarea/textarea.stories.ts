@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/angular';
 import { TextareaComponent } from './textarea';
+import { ButtonComponent } from '../button/button';
 
 const meta: Meta<TextareaComponent> = {
   title: 'Cashly/Textarea',
@@ -310,6 +311,9 @@ export const WithMaxLength: Story = {
 
 export const FormExample: Story = {
   render: () => ({
+    moduleMetadata: {
+      imports: [ButtonComponent],
+    },
     template: `
       <div class="w-[600px] p-6 bg-ds-bg-elevated rounded-lg border border-ds-border">
         <h3 class="text-lg font-semibold text-ds-text-primary mb-4">Submit Feedback</h3>
@@ -336,9 +340,7 @@ export const FormExample: Story = {
             ></cashly-textarea>
           </div>
 
-          <button class="px-4 py-2 bg-ds-primary text-ds-bg-primary rounded-md font-medium hover:opacity-90 transition-opacity">
-            Submit Feedback
-          </button>
+          <cashly-button text="Submit Feedback" variant="primary" size="md"></cashly-button>
         </div>
       </div>
     `,

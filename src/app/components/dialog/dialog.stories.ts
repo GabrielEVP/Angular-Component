@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/angular';
 import { DialogComponent } from './dialog';
+import { ButtonComponent } from '../button/button';
 
 const meta: Meta<DialogComponent> = {
   title: 'Cashly/Dialog',
@@ -110,6 +111,9 @@ export const WithContent: Story = {
   },
   render: args => ({
     props: args,
+    moduleMetadata: {
+      imports: [ButtonComponent],
+    },
     template: `
       <cashly-dialog [open]="open">
         <div class="p-6">
@@ -121,12 +125,8 @@ export const WithContent: Story = {
             You can customize the content as needed.
           </p>
           <div class="flex gap-3 justify-end">
-            <button class="px-4 py-2 rounded-md border border-ds-border text-ds-text-primary hover:bg-ds-hover transition-colors">
-              Cancel
-            </button>
-            <button class="px-4 py-2 rounded-md bg-ds-primary text-ds-bg-primary hover:opacity-90 transition-opacity">
-              Confirm
-            </button>
+            <cashly-button text="Cancel" variant="secondary" size="sm"></cashly-button>
+            <cashly-button text="Confirm" variant="primary" size="sm"></cashly-button>
           </div>
         </div>
       </cashly-dialog>
@@ -327,6 +327,9 @@ export const NoCloseButton: Story = {
   },
   render: args => ({
     props: args,
+    moduleMetadata: {
+      imports: [ButtonComponent],
+    },
     template: `
       <cashly-dialog [open]="open" [showClose]="showClose">
         <div class="p-6">
@@ -334,9 +337,7 @@ export const NoCloseButton: Story = {
           <p class="text-ds-text-secondary mb-4">
             This dialog has no close button. User must use Escape or backdrop click.
           </p>
-          <button class="px-4 py-2 rounded-md bg-ds-primary text-ds-bg-primary hover:opacity-90">
-            Custom Close Action
-          </button>
+          <cashly-button text="Custom Close Action" variant="primary" size="sm"></cashly-button>
         </div>
       </cashly-dialog>
     `,

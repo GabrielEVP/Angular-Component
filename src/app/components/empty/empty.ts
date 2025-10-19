@@ -8,11 +8,12 @@ import {
   AfterContentInit,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { ButtonComponent } from '../button/button';
 
 @Component({
   selector: 'cashly-empty',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, ButtonComponent],
   templateUrl: './empty.html',
 })
 export class EmptyComponent implements AfterContentInit {
@@ -85,9 +86,5 @@ export class EmptyComponent implements AfterContentInit {
 
   get descriptionClasses(): string {
     return `text-ds-text-tertiary max-w-md ${this.descriptionSize}`.trim();
-  }
-
-  get buttonClasses(): string {
-    return 'mt-6 px-4 py-2 bg-ds-text-primary text-ds-bg-primary rounded-lg font-medium hover:opacity-90 transition-opacity duration-200';
   }
 }

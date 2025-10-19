@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/angular';
 import { TagsInputComponent } from './tags-input';
+import { ButtonComponent } from '../button/button';
 
 const meta: Meta<TagsInputComponent> = {
   title: 'Cashly/TagsInput',
@@ -366,6 +367,9 @@ export const AllVariants: Story = {
 
 export const FormExample: Story = {
   render: () => ({
+    moduleMetadata: {
+      imports: [ButtonComponent],
+    },
     template: `
       <div class="w-[400px] p-6 bg-ds-bg-elevated rounded-lg border border-ds-border">
         <h3 class="text-lg font-semibold text-ds-text-primary mb-4">Article Form</h3>
@@ -404,9 +408,7 @@ export const FormExample: Story = {
             ></cashly-tags-input>
           </div>
 
-          <button class="w-full px-4 py-2 bg-ds-primary text-ds-bg-primary rounded-md font-medium hover:opacity-90 transition-opacity">
-            Save Article
-          </button>
+          <cashly-button text="Save Article" variant="primary" size="md" [fullWidth]="true"></cashly-button>
         </div>
       </div>
     `,

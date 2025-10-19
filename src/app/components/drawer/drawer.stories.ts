@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/angular';
 import { DrawerComponent } from './drawer';
+import { ButtonComponent } from '../button/button';
 
 const meta: Meta<DrawerComponent> = {
   title: 'Cashly/Drawer',
@@ -224,6 +225,9 @@ export const WithCustomContent: Story = {
   },
   render: args => ({
     props: args,
+    moduleMetadata: {
+      imports: [ButtonComponent],
+    },
     template: `
       <cashly-drawer
         [isOpen]="isOpen"
@@ -254,9 +258,7 @@ export const WithCustomContent: Story = {
           </div>
 
           <div class="border-t border-ds-border pt-4">
-            <button class="w-full px-4 py-2 text-sm font-medium text-ds-error bg-ds-bg-secondary rounded-md hover:bg-red-50 transition-colors">
-              Sign Out
-            </button>
+            <cashly-button text="Sign Out" variant="secondary" size="md" fullWidth="true"></cashly-button>
           </div>
         </div>
       </cashly-drawer>
@@ -355,6 +357,9 @@ export const WithForm: Story = {
   },
   render: args => ({
     props: args,
+    moduleMetadata: {
+      imports: [ButtonComponent],
+    },
     template: `
       <cashly-drawer
         [isOpen]="isOpen"
@@ -392,12 +397,8 @@ export const WithForm: Story = {
           </div>
 
           <div class="flex gap-3 pt-4">
-            <button type="button" class="flex-1 px-4 py-2 text-sm font-medium text-ds-text-primary bg-ds-bg-secondary rounded-md hover:bg-ds-bg-tertiary transition-colors">
-              Cancel
-            </button>
-            <button type="submit" class="flex-1 px-4 py-2 text-sm font-medium text-ds-bg-primary bg-ds-text-primary rounded-md hover:opacity-90 transition-opacity">
-              Create Task
-            </button>
+            <cashly-button text="Cancel" variant="secondary" size="md" [fullWidth]="true"></cashly-button>
+            <cashly-button text="Create Task" variant="primary" size="md" [fullWidth]="true"></cashly-button>
           </div>
         </form>
       </cashly-drawer>

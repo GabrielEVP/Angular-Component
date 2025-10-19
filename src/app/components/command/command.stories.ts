@@ -1,5 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/angular';
+import { moduleMetadata } from '@storybook/angular';
 import { CommandComponent } from './command';
+import { ButtonComponent } from '../button/button';
 
 const meta: Meta<CommandComponent> = {
   title: 'Cashly/Command',
@@ -36,6 +38,11 @@ export const Default: Story = {
   args: {
     open: false,
   },
+  decorators: [
+    moduleMetadata({
+      imports: [ButtonComponent],
+    }),
+  ],
   render: args => ({
     props: {
       ...args,
@@ -49,12 +56,12 @@ export const Default: Story = {
     },
     template: `
       <div class="relative min-h-screen bg-ds-bg-secondary p-8">
-        <button
-          class="px-4 py-2 bg-ds-primary text-white rounded-lg hover:bg-ds-hover"
+        <cashly-button
+          text="Open Command (⌘K)"
+          variant="primary"
+          size="md"
           (click)="open = !open"
-        >
-          Open Command (⌘K)
-        </button>
+        ></cashly-button>
 
         <cashly-command
           [(open)]="open"
@@ -70,6 +77,11 @@ export const WithGroups: Story = {
   args: {
     open: false,
   },
+  decorators: [
+    moduleMetadata({
+      imports: [ButtonComponent],
+    }),
+  ],
   render: args => ({
     props: {
       ...args,
@@ -102,12 +114,12 @@ export const WithGroups: Story = {
     },
     template: `
       <div class="relative min-h-screen bg-ds-bg-secondary p-8">
-        <button
-          class="px-4 py-2 bg-ds-primary text-white rounded-lg hover:bg-ds-hover"
+        <cashly-button
+          text="Open Command Palette"
+          variant="primary"
+          size="md"
           (click)="open = !open"
-        >
-          Open Command Palette
-        </button>
+        ></cashly-button>
 
         <cashly-command
           [(open)]="open"
@@ -123,6 +135,11 @@ export const WithDisabledItems: Story = {
   args: {
     open: false,
   },
+  decorators: [
+    moduleMetadata({
+      imports: [ButtonComponent],
+    }),
+  ],
   render: args => ({
     props: {
       ...args,
@@ -135,12 +152,12 @@ export const WithDisabledItems: Story = {
     },
     template: `
       <div class="relative min-h-screen bg-ds-bg-secondary p-8">
-        <button
-          class="px-4 py-2 bg-ds-primary text-white rounded-lg hover:bg-ds-hover"
+        <cashly-button
+          text="Open Command"
+          variant="primary"
+          size="md"
           (click)="open = !open"
-        >
-          Open Command
-        </button>
+        ></cashly-button>
 
         <cashly-command
           [(open)]="open"
@@ -156,6 +173,11 @@ export const CustomPlaceholder: Story = {
   args: {
     ...Default.args,
   },
+  decorators: [
+    moduleMetadata({
+      imports: [ButtonComponent],
+    }),
+  ],
   render: args => ({
     props: {
       ...args,
@@ -168,12 +190,12 @@ export const CustomPlaceholder: Story = {
     },
     template: `
       <div class="relative min-h-screen bg-ds-bg-secondary p-8">
-        <button
-          class="px-4 py-2 bg-ds-primary text-white rounded-lg hover:bg-ds-hover"
+        <cashly-button
+          text="Quick Navigation"
+          variant="primary"
+          size="md"
           (click)="open = !open"
-        >
-          Quick Navigation
-        </button>
+        ></cashly-button>
 
         <cashly-command
           [(open)]="open"
@@ -190,6 +212,11 @@ export const DontCloseOnSelect: Story = {
   args: {
     ...Default.args,
   },
+  decorators: [
+    moduleMetadata({
+      imports: [ButtonComponent],
+    }),
+  ],
   render: args => ({
     props: {
       ...args,
@@ -202,12 +229,12 @@ export const DontCloseOnSelect: Story = {
     },
     template: `
       <div class="relative min-h-screen bg-ds-bg-secondary p-8">
-        <button
-          class="px-4 py-2 bg-ds-primary text-white rounded-lg hover:bg-ds-hover"
+        <cashly-button
+          text="Text Formatting"
+          variant="primary"
+          size="md"
           (click)="open = !open"
-        >
-          Text Formatting
-        </button>
+        ></cashly-button>
 
         <cashly-command
           [(open)]="open"
@@ -222,6 +249,11 @@ export const DontCloseOnSelect: Story = {
 
 export const DarkMode: Story = {
   args: Default.args,
+  decorators: [
+    moduleMetadata({
+      imports: [ButtonComponent],
+    }),
+  ],
   render: args => ({
     props: {
       ...args,
@@ -235,12 +267,12 @@ export const DarkMode: Story = {
     template: `
       <div class="dark">
         <div class="relative min-h-screen bg-ds-bg-secondary p-8">
-          <button
-            class="px-4 py-2 bg-ds-primary text-white rounded-lg hover:bg-ds-hover"
+          <cashly-button
+            text="Open Command"
+            variant="primary"
+            size="md"
             (click)="open = !open"
-          >
-            Open Command
-          </button>
+          ></cashly-button>
 
           <cashly-command
             [(open)]="open"

@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/angular';
 import { SheetComponent } from './sheet';
+import { ButtonComponent } from '../button/button';
 
 const meta: Meta<SheetComponent> = {
   title: 'Cashly/Sheet',
@@ -46,14 +47,17 @@ export const Default: Story = {
   },
   render: args => ({
     props: args,
+    moduleMetadata: {
+      imports: [ButtonComponent],
+    },
     template: `
       <div class="relative min-h-screen bg-ds-bg-secondary p-8">
-        <button
-          class="px-4 py-2 bg-ds-primary text-white rounded-lg hover:bg-ds-hover"
-          (click)="open = !open"
-        >
-          Open Sheet
-        </button>
+        <cashly-button
+          text="Open Sheet"
+          variant="primary"
+          size="md"
+          (click)="open = true"
+        ></cashly-button>
 
         <cashly-sheet
           [(open)]="open"
@@ -74,9 +78,7 @@ export const Default: Story = {
               <label class="block text-sm font-medium text-ds-text-primary mb-1">Email</label>
               <input type="email" class="w-full px-3 py-2 border border-ds-border rounded-lg" />
             </div>
-            <button class="w-full px-4 py-2 bg-ds-primary text-white rounded-lg hover:bg-ds-hover">
-              Save
-            </button>
+            <cashly-button text="Save" variant="primary" size="md" [fullWidth]="true"></cashly-button>
           </div>
         </cashly-sheet>
       </div>
@@ -136,15 +138,18 @@ export const DarkMode: Story = {
   args: Default.args,
   render: args => ({
     props: args,
+    moduleMetadata: {
+      imports: [ButtonComponent],
+    },
     template: `
       <div class="dark">
         <div class="relative min-h-screen bg-ds-bg-secondary p-8">
-          <button
-            class="px-4 py-2 bg-ds-primary text-white rounded-lg hover:bg-ds-hover"
+          <cashly-button
+            text="Open Sheet"
+            variant="primary"
+            size="md"
             (click)="open = !open"
-          >
-            Open Sheet
-          </button>
+          ></cashly-button>
 
           <cashly-sheet [(open)]="open" side="right">
             <h2 class="text-2xl font-bold text-ds-text-primary mb-4">Dark Mode Sheet</h2>

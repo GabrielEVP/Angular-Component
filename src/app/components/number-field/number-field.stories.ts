@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/angular';
 import { NumberFieldComponent } from './number-field';
+import { ButtonComponent } from '../button/button';
 
 const meta: Meta<NumberFieldComponent> = {
   title: 'Cashly/NumberField',
@@ -334,6 +335,9 @@ export const AllSizes: Story = {
 
 export const FormExample: Story = {
   render: () => ({
+    moduleMetadata: {
+      imports: [ButtonComponent],
+    },
     template: `
       <div class="w-[400px] p-6 bg-ds-bg-elevated rounded-lg border border-ds-border">
         <h3 class="text-lg font-semibold text-ds-text-primary mb-4">Order Form</h3>
@@ -374,9 +378,7 @@ export const FormExample: Story = {
             ></cashly-number-field>
           </div>
 
-          <button class="w-full px-4 py-2 bg-ds-primary text-ds-bg-primary rounded-md font-medium hover:opacity-90 transition-opacity">
-            Submit Order
-          </button>
+          <cashly-button text="Submit Order" variant="primary" size="md" [fullWidth]="true"></cashly-button>
         </div>
       </div>
     `,
