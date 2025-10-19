@@ -40,7 +40,7 @@ describe('NavigationMenuComponent', () => {
     });
 
     it('should emit itemSelected', () => {
-      const spy = vi.spyOn(component.itemSelected, 'emit');
+      const spy = jest.spyOn(component.itemSelected, 'emit');
       const item = { label: 'Home', value: 'home' };
       component.selectItem(item);
       expect(spy).toHaveBeenCalledWith(item);

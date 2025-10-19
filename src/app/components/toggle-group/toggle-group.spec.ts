@@ -79,7 +79,7 @@ describe('ToggleGroupComponent', () => {
     });
 
     it('should emit valueChange', () => {
-      const spy = vi.spyOn(component.valueChange, 'emit');
+      const spy = jest.spyOn(component.valueChange, 'emit');
       component.toggle('left');
       expect(spy).toHaveBeenCalledWith('left');
     });

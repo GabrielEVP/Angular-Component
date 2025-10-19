@@ -74,7 +74,7 @@ describe('ItemComponent', () => {
 
   describe('Events', () => {
     it('should emit click event when not disabled', () => {
-      const spy = vi.spyOn(component.itemClick, 'emit');
+      const spy = jest.spyOn(component.itemClick, 'emit');
       const compiled = fixture.nativeElement;
       const container = compiled.querySelector('[data-item]');
       container.click();
@@ -84,7 +84,7 @@ describe('ItemComponent', () => {
     it('should not emit click event when disabled', () => {
       component.disabled = true;
       fixture.detectChanges();
-      const spy = vi.spyOn(component.itemClick, 'emit');
+      const spy = jest.spyOn(component.itemClick, 'emit');
       const compiled = fixture.nativeElement;
       const container = compiled.querySelector('[data-item]');
       container.click();

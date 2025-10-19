@@ -80,7 +80,7 @@ describe('CommandComponent', () => {
     });
 
     it('should emit itemSelected', () => {
-      const spy = vi.spyOn(component.itemSelected, 'emit');
+      const spy = jest.spyOn(component.itemSelected, 'emit');
       const item = { label: 'Copy', value: 'copy' };
       component.selectItem(item);
       expect(spy).toHaveBeenCalledWith(item);
@@ -129,7 +129,7 @@ describe('CommandComponent', () => {
 
     it('should select with Enter', () => {
       component.activeIndex = 0;
-      const spy = vi.spyOn(component, 'selectItem');
+      const spy = jest.spyOn(component, 'selectItem');
       const event = new KeyboardEvent('keydown', { key: 'Enter' });
       component.onKeyDown(event);
       expect(spy).toHaveBeenCalledWith(component.filteredItems[0]);
@@ -224,13 +224,13 @@ describe('CommandComponent', () => {
     });
 
     it('should emit openChange', () => {
-      const spy = vi.spyOn(component.openChange, 'emit');
+      const spy = jest.spyOn(component.openChange, 'emit');
       component.close();
       expect(spy).toHaveBeenCalledWith(false);
     });
 
     it('should emit closed event', () => {
-      const spy = vi.spyOn(component.closed, 'emit');
+      const spy = jest.spyOn(component.closed, 'emit');
       component.close();
       expect(spy).toHaveBeenCalled();
     });

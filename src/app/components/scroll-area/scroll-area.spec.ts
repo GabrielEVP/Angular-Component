@@ -43,12 +43,12 @@ describe('ScrollAreaComponent', () => {
     });
 
     it('should hide scrollbar after delay', () => {
-      vi.useFakeTimers();
+      jest.useFakeTimers();
       component.isScrolling = true;
       component.onScroll();
-      vi.advanceTimersByTime(1000);
+      jest.advanceTimersByTime(1000);
       expect(component.isScrolling).toBe(false);
-      vi.useRealTimers();
+      jest.useRealTimers();
     });
   });
 
@@ -80,7 +80,7 @@ describe('ScrollAreaComponent', () => {
 
   describe('Events', () => {
     it('should emit scroll event', () => {
-      const spy = vi.spyOn(component.scroll, 'emit');
+      const spy = jest.spyOn(component.scroll, 'emit');
       const compiled = fixture.nativeElement;
       const viewport = compiled.querySelector('[data-viewport]');
       viewport.dispatchEvent(new Event('scroll'));

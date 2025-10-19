@@ -360,7 +360,7 @@ describe('CalendarComponent', () => {
 
     it('should render today button with formatted date', () => {
       const buttons = fixture.nativeElement.querySelectorAll('button');
-      const todayBtn = Array.from(buttons).find((btn: Element) =>
+      const todayBtn = Array.from<Element>(buttons).find((btn: Element) =>
         btn.textContent?.includes('Today:')
       );
       expect(todayBtn).toBeTruthy();
@@ -390,11 +390,13 @@ describe('CalendarComponent', () => {
       const dayButtons = fixture.nativeElement.querySelectorAll(
         'button[role="gridcell"]'
       );
-      const todayButton = Array.from(dayButtons).find((btn: Element) => {
-        const buttonText = btn.textContent?.trim();
-        const hasIndicator = btn.querySelector('.bg-ds-primary');
-        return buttonText === today.getDate().toString() && hasIndicator;
-      });
+      const todayButton = Array.from<Element>(dayButtons).find(
+        (btn: Element) => {
+          const buttonText = btn.textContent?.trim();
+          const hasIndicator = btn.querySelector('.bg-ds-primary');
+          return buttonText === today.getDate().toString() && hasIndicator;
+        }
+      );
       expect(todayButton).toBeTruthy();
     });
 
@@ -409,13 +411,15 @@ describe('CalendarComponent', () => {
       const dayButtons = fixture.nativeElement.querySelectorAll(
         'button[role="gridcell"]'
       );
-      const selectedButton = Array.from(dayButtons).find((btn: Element) => {
-        const span = btn.querySelector('span');
-        return (
-          span?.textContent?.trim() === '15' &&
-          btn.classList.contains('bg-ds-primary')
-        );
-      });
+      const selectedButton = Array.from<Element>(dayButtons).find(
+        (btn: Element) => {
+          const span = btn.querySelector('span');
+          return (
+            span?.textContent?.trim() === '15' &&
+            btn.classList.contains('bg-ds-primary')
+          );
+        }
+      );
       expect(selectedButton).toBeTruthy();
     });
 
@@ -423,8 +427,8 @@ describe('CalendarComponent', () => {
       const dayButtons = fixture.nativeElement.querySelectorAll(
         'button[role="gridcell"]'
       );
-      const dimmedButtons = Array.from(dayButtons).filter((btn: Element) =>
-        btn.classList.contains('text-ds-text-tertiary')
+      const dimmedButtons = Array.from<Element>(dayButtons).filter(
+        (btn: Element) => btn.classList.contains('text-ds-text-tertiary')
       );
       expect(dimmedButtons.length).toBeGreaterThan(0);
     });
@@ -470,7 +474,7 @@ describe('CalendarComponent', () => {
       const dayButtons = fixture.nativeElement.querySelectorAll(
         'button[role="gridcell"]'
       );
-      const selectedButton = Array.from(dayButtons).find(
+      const selectedButton = Array.from<Element>(dayButtons).find(
         (btn: Element) =>
           (btn as HTMLElement).textContent?.trim() === '15' &&
           btn.classList.contains('bg-ds-primary')
@@ -519,7 +523,7 @@ describe('CalendarComponent', () => {
     it('should call goToToday when today button is clicked', () => {
       const spy = jest.spyOn(component, 'goToToday');
       const buttons = fixture.nativeElement.querySelectorAll('button');
-      const todayBtn = Array.from(buttons).find((btn: Element) =>
+      const todayBtn = Array.from<Element>(buttons).find((btn: Element) =>
         btn.textContent?.includes('Today:')
       );
       (todayBtn as HTMLElement).click();
@@ -535,13 +539,15 @@ describe('CalendarComponent', () => {
       const dayButtons = fixture.nativeElement.querySelectorAll(
         'button[role="gridcell"]'
       );
-      const targetButton = Array.from(dayButtons).find((btn: Element) => {
-        const span = btn.querySelector('span');
-        return (
-          span?.textContent?.trim() === '15' &&
-          btn.classList.contains('text-ds-text-primary')
-        );
-      });
+      const targetButton = Array.from<Element>(dayButtons).find(
+        (btn: Element) => {
+          const span = btn.querySelector('span');
+          return (
+            span?.textContent?.trim() === '15' &&
+            btn.classList.contains('text-ds-text-primary')
+          );
+        }
+      );
 
       (targetButton as HTMLElement).click();
 
@@ -569,8 +575,8 @@ describe('CalendarComponent', () => {
       const dayButtons = fixture.nativeElement.querySelectorAll(
         'button[role="gridcell"]'
       );
-      const otherMonthButtons = Array.from(dayButtons).filter((btn: Element) =>
-        btn.classList.contains('text-ds-text-tertiary')
+      const otherMonthButtons = Array.from<Element>(dayButtons).filter(
+        (btn: Element) => btn.classList.contains('text-ds-text-tertiary')
       );
 
       otherMonthButtons.forEach((btn: Element) => {

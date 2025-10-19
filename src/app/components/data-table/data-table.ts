@@ -43,6 +43,7 @@ export class DataTableComponent<T extends Record<string, unknown>> {
   sortDirection: 'asc' | 'desc' | null = null;
   selectedRows = new Set<T>();
   filterTerm = '';
+  Math = Math;
 
   get filteredData(): T[] {
     if (!this.filterTerm) {

@@ -34,7 +34,7 @@
   <input
     type="text"
     [id]="id"
-    [name]="name"
+    [name]="name ?? ''"
     [placeholder]="effectivePlaceholder"
     [disabled]="disabled || isMaxReached"
     [required]="required"

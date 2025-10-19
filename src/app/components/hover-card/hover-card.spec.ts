@@ -59,24 +59,24 @@ describe('HoverCardComponent', () => {
     });
 
     it('should delay opening', () => {
-      vi.useFakeTimers();
+      jest.useFakeTimers();
       component.openDelay = 500;
       component.open();
       expect(component.isOpen).toBe(false);
-      vi.advanceTimersByTime(500);
+      jest.advanceTimersByTime(500);
       expect(component.isOpen).toBe(true);
-      vi.useRealTimers();
+      jest.useRealTimers();
     });
 
     it('should delay closing', () => {
-      vi.useFakeTimers();
+      jest.useFakeTimers();
       component.isOpen = true;
       component.closeDelay = 300;
       component.close();
       expect(component.isOpen).toBe(true);
-      vi.advanceTimersByTime(300);
+      jest.advanceTimersByTime(300);
       expect(component.isOpen).toBe(false);
-      vi.useRealTimers();
+      jest.useRealTimers();
     });
   });
 

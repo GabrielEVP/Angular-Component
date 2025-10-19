@@ -124,7 +124,7 @@ describe('TagsInputComponent', () => {
     });
 
     it('should emit tagsChange on removal', () => {
-      const spy = vi.spyOn(component.tagsChange, 'emit');
+      const spy = jest.spyOn(component.tagsChange, 'emit');
       component.removeTag(0);
 
       expect(spy).toHaveBeenCalledWith(['React', 'Vue']);
@@ -271,7 +271,7 @@ describe('TagsInputComponent', () => {
 
   describe('Events', () => {
     it('should emit blur event', () => {
-      const spy = vi.spyOn(component.blurEvent, 'emit');
+      const spy = jest.spyOn(component.blurEvent, 'emit');
       const input = fixture.nativeElement.querySelector('input');
 
       input.dispatchEvent(new Event('blur'));
@@ -279,7 +279,7 @@ describe('TagsInputComponent', () => {
     });
 
     it('should emit focus event', () => {
-      const spy = vi.spyOn(component.focusEvent, 'emit');
+      const spy = jest.spyOn(component.focusEvent, 'emit');
       const input = fixture.nativeElement.querySelector('input');
 
       input.dispatchEvent(new Event('focus'));
@@ -287,7 +287,7 @@ describe('TagsInputComponent', () => {
     });
 
     it('should emit tagAdded event', () => {
-      const spy = vi.spyOn(component.tagAdded, 'emit');
+      const spy = jest.spyOn(component.tagAdded, 'emit');
       component.inputValue = 'NewTag';
       component.addTag();
 
@@ -295,7 +295,7 @@ describe('TagsInputComponent', () => {
     });
 
     it('should emit tagRemoved event', () => {
-      const spy = vi.spyOn(component.tagRemoved, 'emit');
+      const spy = jest.spyOn(component.tagRemoved, 'emit');
       component.tags = ['Tag1'];
       component.removeTag(0);
 

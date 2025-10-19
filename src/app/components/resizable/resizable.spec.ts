@@ -71,7 +71,7 @@ describe('ResizableComponent', () => {
 
   describe('Events', () => {
     it('should emit resize event', () => {
-      const spy = vi.spyOn(component.resize, 'emit');
+      const spy = jest.spyOn(component.resize, 'emit');
       component.panels = [{ size: 50 }, { size: 50 }];
       component.startResize(0);
       expect(spy).toHaveBeenCalled();
