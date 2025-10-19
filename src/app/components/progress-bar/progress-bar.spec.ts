@@ -68,37 +68,37 @@ describe('ProgressBarComponent', () => {
   it('should apply correct variant classes for default', () => {
     component.variant = 'default';
     fixture.detectChanges();
-    expect(component.barClasses).toContain('bg-black');
+    expect(component.barClasses).toContain('bg-ds-text-primary');
   });
 
   it('should apply correct variant classes for success', () => {
     component.variant = 'success';
     fixture.detectChanges();
-    expect(component.barClasses).toContain('bg-green-600');
+    expect(component.barClasses).toContain('bg-ds-success');
   });
 
   it('should apply correct variant classes for error', () => {
     component.variant = 'error';
     fixture.detectChanges();
-    expect(component.barClasses).toContain('bg-red-600');
+    expect(component.barClasses).toContain('bg-ds-error');
   });
 
   it('should apply correct label classes for default variant', () => {
     component.variant = 'default';
     fixture.detectChanges();
-    expect(component.labelClasses).toContain('text-black');
+    expect(component.labelClasses).toContain('text-ds-text-primary');
   });
 
   it('should apply correct label classes for success variant', () => {
     component.variant = 'success';
     fixture.detectChanges();
-    expect(component.labelClasses).toContain('text-green-600');
+    expect(component.labelClasses).toContain('text-ds-success');
   });
 
   it('should apply correct label classes for error variant', () => {
     component.variant = 'error';
     fixture.detectChanges();
-    expect(component.labelClasses).toContain('text-red-600');
+    expect(component.labelClasses).toContain('text-ds-error');
   });
 
   it('should return correct bar style with width', () => {

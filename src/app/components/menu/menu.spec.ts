@@ -97,8 +97,8 @@ describe('MenuComponent', () => {
 
     const classes = component.getItemClasses(item);
 
-    expect(classes).toContain('bg-black');
-    expect(classes).toContain('text-white');
+    expect(classes).toContain('bg-ds-text-primary');
+    expect(classes).toContain('text-ds-bg-primary');
   });
 
   it('should apply correct classes for inactive item', () => {
@@ -107,7 +107,7 @@ describe('MenuComponent', () => {
 
     const classes = component.getItemClasses(item);
 
-    expect(classes).toContain('text-gray-700');
+    expect(classes).toContain('text-ds-text-primary');
     expect(classes).toContain('hover:bg-gray-100');
   });
 
@@ -116,7 +116,7 @@ describe('MenuComponent', () => {
 
     const classes = component.getItemClasses(item);
 
-    expect(classes).toContain('text-gray-400');
+    expect(classes).toContain('text-ds-text-tertiary');
     expect(classes).toContain('cursor-not-allowed');
   });
 
@@ -126,6 +126,6 @@ describe('MenuComponent', () => {
     const classes = component.getItemClasses(item);
 
     expect(classes).toContain('border-t');
-    expect(classes).toContain('border-gray-200');
+    expect(classes).toContain('border-ds-border');
   });
 });

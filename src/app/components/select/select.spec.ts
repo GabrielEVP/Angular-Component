@@ -134,7 +134,7 @@ describe('SelectComponent', () => {
   it('should apply disabled classes when disabled', () => {
     component.disabled = true;
     fixture.detectChanges();
-    expect(component.selectClasses).toContain('bg-gray-100');
+    expect(component.selectClasses).toContain('bg-ds-bg-secondary');
     expect(component.selectClasses).toContain('cursor-not-allowed');
   });
 
@@ -143,8 +143,8 @@ describe('SelectComponent', () => {
 
     const classes = component.getOptionClasses(testOptions[0]);
 
-    expect(classes).toContain('bg-black');
-    expect(classes).toContain('text-white');
+    expect(classes).toContain('bg-ds-text-primary');
+    expect(classes).toContain('text-ds-bg-primary');
   });
 
   it('should apply correct classes for unselected option', () => {
@@ -152,14 +152,14 @@ describe('SelectComponent', () => {
 
     const classes = component.getOptionClasses(testOptions[0]);
 
-    expect(classes).toContain('text-gray-700');
+    expect(classes).toContain('text-ds-text-primary');
     expect(classes).toContain('hover:bg-gray-100');
   });
 
   it('should apply correct classes for disabled option', () => {
     const classes = component.getOptionClasses(testOptions[2]);
 
-    expect(classes).toContain('text-gray-400');
+    expect(classes).toContain('text-ds-text-tertiary');
     expect(classes).toContain('cursor-not-allowed');
   });
 

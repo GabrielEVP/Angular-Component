@@ -126,7 +126,7 @@ describe('ToastComponent', () => {
   it('should apply correct variant classes for default', () => {
     component.variant = 'default';
     fixture.detectChanges();
-    expect(component.toastClasses).toContain('border-gray-200');
+    expect(component.toastClasses).toContain('border-ds-border');
   });
 
   it('should apply correct variant classes for success', () => {

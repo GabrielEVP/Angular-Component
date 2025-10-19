@@ -88,17 +88,17 @@ describe('AvatarComponent', () => {
 
   it('should apply correct status classes for online', () => {
     component.status = 'online';
-    expect(component.statusClasses).toContain('bg-green-500');
+    expect(component.statusClasses).toContain('bg-ds-success');
   });
 
   it('should apply correct status classes for offline', () => {
     component.status = 'offline';
-    expect(component.statusClasses).toContain('bg-gray-400');
+    expect(component.statusClasses).toContain('bg-ds-text-tertiary');
   });
 
   it('should apply correct status classes for away', () => {
     component.status = 'away';
-    expect(component.statusClasses).toContain('bg-yellow-500');
+    expect(component.statusClasses).toContain('bg-ds-warning');
   });
 
   it('should generate initials from fallback text', () => {

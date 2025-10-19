@@ -86,14 +86,14 @@ describe('InputComponent', () => {
   it('should apply disabled classes when disabled is true', () => {
     component.disabled = true;
     fixture.detectChanges();
-    expect(component.inputClasses).toContain('bg-gray-100');
+    expect(component.inputClasses).toContain('bg-ds-bg-secondary');
     expect(component.inputClasses).toContain('cursor-not-allowed');
   });
 
   it('should apply readonly classes when readonly is true', () => {
     component.readonly = true;
     fixture.detectChanges();
-    expect(component.inputClasses).toContain('bg-gray-50');
+    expect(component.inputClasses).toContain('bg-ds-bg-secondary');
     expect(component.inputClasses).toContain('cursor-default');
   });
 

@@ -60,21 +60,21 @@ describe('CheckboxComponent', () => {
 
   it('should apply checked state classes when checked', () => {
     component.checked = true;
-    expect(component.checkboxClasses).toContain('bg-black');
-    expect(component.checkboxClasses).toContain('border-black');
-    expect(component.checkboxClasses).toContain('text-white');
+    expect(component.checkboxClasses).toContain('bg-ds-text-primary');
+    expect(component.checkboxClasses).toContain('border-ds-text-primary');
+    expect(component.checkboxClasses).toContain('text-ds-bg-primary');
   });
 
   it('should apply unchecked state classes when not checked', () => {
     component.checked = false;
-    expect(component.checkboxClasses).toContain('bg-white');
-    expect(component.checkboxClasses).toContain('border-gray-300');
+    expect(component.checkboxClasses).toContain('bg-ds-bg-primary');
+    expect(component.checkboxClasses).toContain('border-ds-border');
   });
 
   it('should apply checked state classes when indeterminate', () => {
     component.indeterminate = true;
-    expect(component.checkboxClasses).toContain('bg-black');
-    expect(component.checkboxClasses).toContain('border-black');
+    expect(component.checkboxClasses).toContain('bg-ds-text-primary');
+    expect(component.checkboxClasses).toContain('border-ds-text-primary');
   });
 
   it('should apply disabled classes when disabled', () => {

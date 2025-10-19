@@ -36,6 +36,7 @@ describe('AspectRatioComponent', () => {
   describe('Aspect Ratio Calculation', () => {
     it('should calculate correct padding for 16:9 ratio', () => {
       component.ratio = 16 / 9;
+      component.ngOnChanges();
       fixture.detectChanges();
 
       expect(component.paddingPercentage).toBeCloseTo(56.25);
@@ -43,6 +44,7 @@ describe('AspectRatioComponent', () => {
 
     it('should calculate correct padding for 4:3 ratio', () => {
       component.ratio = 4 / 3;
+      component.ngOnChanges();
       fixture.detectChanges();
 
       expect(component.paddingPercentage).toBeCloseTo(75);
@@ -50,6 +52,7 @@ describe('AspectRatioComponent', () => {
 
     it('should calculate correct padding for 1:1 ratio', () => {
       component.ratio = 1;
+      component.ngOnChanges();
       fixture.detectChanges();
 
       expect(component.paddingPercentage).toBe(100);
@@ -57,6 +60,7 @@ describe('AspectRatioComponent', () => {
 
     it('should calculate correct padding for 21:9 ratio', () => {
       component.ratio = 21 / 9;
+      component.ngOnChanges();
       fixture.detectChanges();
 
       expect(component.paddingPercentage).toBeCloseTo(42.857, 2);
@@ -64,6 +68,7 @@ describe('AspectRatioComponent', () => {
 
     it('should calculate correct padding for 3:4 portrait ratio', () => {
       component.ratio = 3 / 4;
+      component.ngOnChanges();
       fixture.detectChanges();
 
       expect(component.paddingPercentage).toBeCloseTo(133.333, 2);

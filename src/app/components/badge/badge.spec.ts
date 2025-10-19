@@ -62,13 +62,13 @@ describe('BadgeComponent', () => {
   it('should apply correct classes for destructive variant', () => {
     component.variant = 'destructive';
     expect(component.badgeClasses).toContain('bg-ds-error');
-    expect(component.badgeClasses).toContain('text-white');
+    expect(component.badgeClasses).toContain('text-ds-bg-primary');
   });
 
   it('should apply correct classes for success variant', () => {
     component.variant = 'success';
     expect(component.badgeClasses).toContain('bg-ds-success');
-    expect(component.badgeClasses).toContain('text-white');
+    expect(component.badgeClasses).toContain('text-ds-bg-primary');
   });
 
   it('should apply correct classes for small size', () => {

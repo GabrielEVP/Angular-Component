@@ -150,8 +150,8 @@ describe('PaginationComponent', () => {
 
     const classes = component.getPageButtonClasses(3);
 
-    expect(classes).toContain('bg-black');
-    expect(classes).toContain('text-white');
+    expect(classes).toContain('bg-ds-text-primary');
+    expect(classes).toContain('text-ds-bg-primary');
   });
 
   it('should apply inactive classes to other pages', () => {
@@ -160,7 +160,7 @@ describe('PaginationComponent', () => {
 
     const classes = component.getPageButtonClasses(2);
 
-    expect(classes).toContain('bg-white');
-    expect(classes).toContain('text-gray-700');
+    expect(classes).toContain('bg-ds-bg-primary');
+    expect(classes).toContain('text-ds-text-primary');
   });
 });

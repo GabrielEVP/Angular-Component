@@ -35,13 +35,13 @@ describe('LoaderComponent', () => {
   it('should apply correct color classes for black', () => {
     component.color = 'black';
     fixture.detectChanges();
-    expect(component.loaderClasses).toContain('text-black');
+    expect(component.loaderClasses).toContain('text-ds-text-primary');
   });
 
   it('should apply correct color classes for gray', () => {
     component.color = 'gray';
     fixture.detectChanges();
-    expect(component.loaderClasses).toContain('text-gray-500');
+    expect(component.loaderClasses).toContain('text-ds-text-secondary');
   });
 
   it('should return correct spinner size for sm', () => {

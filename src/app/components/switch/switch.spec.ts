@@ -60,13 +60,13 @@ describe('SwitchComponent', () => {
   it('should apply checked background when checked', () => {
     component.checked = true;
     fixture.detectChanges();
-    expect(component.switchClasses).toContain('bg-black');
+    expect(component.switchClasses).toContain('bg-ds-text-primary');
   });
 
   it('should apply unchecked background when not checked', () => {
     component.checked = false;
     fixture.detectChanges();
-    expect(component.switchClasses).toContain('bg-gray-200');
+    expect(component.switchClasses).toContain('bg-ds-border');
   });
 
   it('should apply disabled classes when disabled', () => {

@@ -64,13 +64,13 @@ describe('RadioComponent', () => {
   it('should apply checked classes when checked', () => {
     component.checked = true;
     fixture.detectChanges();
-    expect(component.radioClasses).toContain('border-black');
+    expect(component.radioClasses).toContain('border-ds-text-primary');
   });
 
   it('should apply unchecked classes when not checked', () => {
     component.checked = false;
     fixture.detectChanges();
-    expect(component.radioClasses).toContain('border-gray-300');
+    expect(component.radioClasses).toContain('border-ds-border');
   });
 
   it('should apply disabled classes when disabled', () => {

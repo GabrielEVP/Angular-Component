@@ -92,14 +92,14 @@ describe('AlertDialogComponent', () => {
 
   it('should apply default variant classes', () => {
     component.variant = 'default';
-    expect(component.confirmButtonClasses).toContain('bg-black');
-    expect(component.confirmButtonClasses).toContain('text-white');
+    expect(component.confirmButtonClasses).toContain('bg-ds-text-primary');
+    expect(component.confirmButtonClasses).toContain('text-ds-bg-primary');
   });
 
   it('should apply destructive variant classes', () => {
     component.variant = 'destructive';
-    expect(component.confirmButtonClasses).toContain('bg-red-600');
-    expect(component.confirmButtonClasses).toContain('text-white');
+    expect(component.confirmButtonClasses).toContain('bg-ds-error');
+    expect(component.confirmButtonClasses).toContain('text-ds-bg-primary');
   });
 
   it('should render cancel button with custom text', () => {

@@ -99,8 +99,8 @@ describe('TabsComponent', () => {
     const tab: TabItem = { id: 'tab1', label: 'Tab 1', content: 'Content 1' };
     const classes = component.getTabClasses(tab);
 
-    expect(classes).toContain('border-black');
-    expect(classes).toContain('text-black');
+    expect(classes).toContain('border-ds-text-primary');
+    expect(classes).toContain('text-ds-text-primary');
   });
 
   it('should apply correct classes for inactive tab in default variant', () => {
@@ -121,8 +121,8 @@ describe('TabsComponent', () => {
     const tab: TabItem = { id: 'tab1', label: 'Tab 1', content: 'Content 1' };
     const classes = component.getTabClasses(tab);
 
-    expect(classes).toContain('bg-black');
-    expect(classes).toContain('text-white');
+    expect(classes).toContain('bg-ds-text-primary');
+    expect(classes).toContain('text-ds-bg-primary');
   });
 
   it('should apply correct classes for inactive tab in pills variant', () => {

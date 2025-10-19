@@ -36,9 +36,9 @@ describe('CardComponent', () => {
     component.variant = 'default';
     fixture.detectChanges();
     const card = fixture.nativeElement.querySelector('div');
-    expect(card?.className).toContain('bg-white');
+    expect(card?.className).toContain('bg-ds-bg-primary');
     expect(card?.className).toContain('border');
-    expect(card?.className).toContain('border-gray-200');
+    expect(card?.className).toContain('border-ds-border');
     expect(card?.className).toContain('rounded-lg');
   });
 
@@ -46,16 +46,16 @@ describe('CardComponent', () => {
     component.variant = 'bordered';
     fixture.detectChanges();
     const card = fixture.nativeElement.querySelector('div');
-    expect(card?.className).toContain('bg-white');
+    expect(card?.className).toContain('bg-ds-bg-primary');
     expect(card?.className).toContain('border-2');
-    expect(card?.className).toContain('border-black');
+    expect(card?.className).toContain('border-ds-text-primary');
   });
 
   it('should apply correct classes for elevated variant', () => {
     component.variant = 'elevated';
     fixture.detectChanges();
     const card = fixture.nativeElement.querySelector('div');
-    expect(card?.className).toContain('bg-white');
+    expect(card?.className).toContain('bg-ds-bg-primary');
     expect(card?.className).toContain('shadow-lg');
   });
 
@@ -63,9 +63,9 @@ describe('CardComponent', () => {
     component.variant = 'minimal';
     fixture.detectChanges();
     const card = fixture.nativeElement.querySelector('div');
-    expect(card?.className).toContain('bg-white');
+    expect(card?.className).toContain('bg-ds-bg-primary');
     expect(card?.className).toContain('border-b');
-    expect(card?.className).toContain('border-gray-200');
+    expect(card?.className).toContain('border-ds-border');
   });
 
   it('should show title when provided', () => {

@@ -1,4 +1,4 @@
-import { Component, Input, OnChanges } from '@angular/core';
+import { Component, Input, OnInit, OnChanges } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
 export type AspectRatioPreset =
@@ -14,7 +14,7 @@ export type AspectRatioPreset =
   imports: [CommonModule],
   templateUrl: './aspect-ratio.html',
 })
-export class AspectRatioComponent implements OnChanges {
+export class AspectRatioComponent implements OnInit, OnChanges {
   @Input() ratio?: number;
   @Input() preset?: AspectRatioPreset;
 
@@ -27,6 +27,10 @@ export class AspectRatioComponent implements OnChanges {
     ultrawide: 21 / 9,
     classic: 4 / 3,
   };
+
+  ngOnInit(): void {
+    this.calculatePadding();
+  }
 
   ngOnChanges(): void {
     this.calculatePadding();
