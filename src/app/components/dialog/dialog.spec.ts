@@ -83,10 +83,17 @@ describe('DialogComponent', () => {
       component.closeOnBackdropClick = true;
       fixture.detectChanges();
 
-      const backdrop = fixture.nativeElement.querySelector(
-        '.fixed.inset-0.bg-black'
-      );
-      backdrop.click();
+      const container = fixture.nativeElement.querySelector('div.fixed');
+      const clickEvent = new MouseEvent('click', { bubbles: true });
+      Object.defineProperty(clickEvent, 'target', {
+        value: container,
+        enumerable: true,
+      });
+      Object.defineProperty(clickEvent, 'currentTarget', {
+        value: container,
+        enumerable: true,
+      });
+      container.dispatchEvent(clickEvent);
       fixture.detectChanges();
 
       expect(component.open).toBe(false);
@@ -317,10 +324,17 @@ describe('DialogComponent', () => {
       component.open = true;
       fixture.detectChanges();
 
-      const backdrop = fixture.nativeElement.querySelector(
-        '.fixed.inset-0.bg-black'
-      );
-      backdrop.click();
+      const container = fixture.nativeElement.querySelector('div.fixed');
+      const clickEvent = new MouseEvent('click', { bubbles: true });
+      Object.defineProperty(clickEvent, 'target', {
+        value: container,
+        enumerable: true,
+      });
+      Object.defineProperty(clickEvent, 'currentTarget', {
+        value: container,
+        enumerable: true,
+      });
+      container.dispatchEvent(clickEvent);
 
       expect(spy).toHaveBeenCalled();
     });

@@ -39,9 +39,10 @@ describe('NumberFieldComponent', () => {
   });
 
   describe('Value Binding', () => {
-    it('should bind value with ngModel', () => {
+    it('should bind value with ngModel', async () => {
       component.value = 42;
       fixture.detectChanges();
+      await fixture.whenStable();
 
       const input = fixture.nativeElement.querySelector('input');
       expect(input.value).toBe('42');
@@ -180,9 +181,10 @@ describe('NumberFieldComponent', () => {
   });
 
   describe('Disabled State', () => {
-    it('should apply disabled attribute', () => {
+    it('should apply disabled attribute', async () => {
       component.disabled = true;
       fixture.detectChanges();
+      await fixture.whenStable();
 
       const input = fixture.nativeElement.querySelector('input');
       expect(input.disabled).toBe(true);
@@ -261,12 +263,12 @@ describe('NumberFieldComponent', () => {
 
     it('should apply aria-label to increment button', () => {
       const buttons = fixture.nativeElement.querySelectorAll('button');
-      expect(buttons[0].getAttribute('aria-label')).toBe('Increment');
+      expect(buttons[1].getAttribute('aria-label')).toBe('Increment');
     });
 
     it('should apply aria-label to decrement button', () => {
       const buttons = fixture.nativeElement.querySelectorAll('button');
-      expect(buttons[1].getAttribute('aria-label')).toBe('Decrement');
+      expect(buttons[0].getAttribute('aria-label')).toBe('Decrement');
     });
 
     it('should apply aria-invalid when hasError', () => {
@@ -297,25 +299,28 @@ describe('NumberFieldComponent', () => {
   });
 
   describe('Value Formatting', () => {
-    it('should handle decimal values', () => {
+    it('should handle decimal values', async () => {
       component.value = 3.14;
       fixture.detectChanges();
+      await fixture.whenStable();
 
       const input = fixture.nativeElement.querySelector('input');
       expect(input.value).toBe('3.14');
     });
 
-    it('should handle negative values', () => {
+    it('should handle negative values', async () => {
       component.value = -10;
       fixture.detectChanges();
+      await fixture.whenStable();
 
       const input = fixture.nativeElement.querySelector('input');
       expect(input.value).toBe('-10');
     });
 
-    it('should handle zero', () => {
+    it('should handle zero', async () => {
       component.value = 0;
       fixture.detectChanges();
+      await fixture.whenStable();
 
       const input = fixture.nativeElement.querySelector('input');
       expect(input.value).toBe('0');

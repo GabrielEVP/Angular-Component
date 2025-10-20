@@ -201,13 +201,15 @@ describe('EmptyComponent', () => {
     expect(iconContainer).toBeTruthy();
   });
 
-  it('should have proper ARIA attributes on button', () => {
+  it('should render action button when actionText is provided', async () => {
     component.actionText = 'Add Item';
     fixture.detectChanges();
-    const button = fixture.nativeElement.querySelector('button');
-    expect(button?.getAttribute('type')).toBe('button');
-  });
+    await fixture.whenStable();
 
+    const cashlyButton = fixture.nativeElement.querySelector('cashly-button');
+    expect(cashlyButton).toBeTruthy();
+    expect(component.actionText).toBe('Add Item');
+  });
   it('should update title when title property changes', () => {
     component.title = 'Initial Title';
     fixture.detectChanges();

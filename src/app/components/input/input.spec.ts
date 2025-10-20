@@ -86,7 +86,7 @@ describe('InputComponent', () => {
   it('should apply disabled classes when disabled is true', () => {
     component.disabled = true;
     fixture.detectChanges();
-    expect(component.inputClasses).toContain('bg-ds-bg-secondary');
+    expect(component.inputClasses).toContain('bg-ds-bg-tertiary');
     expect(component.inputClasses).toContain('cursor-not-allowed');
   });
 
@@ -130,7 +130,7 @@ describe('InputComponent', () => {
   });
 
   it('should register onChange callback', () => {
-    const fn = jasmine.createSpy('onChange');
+    const fn = jest.fn();
     component.registerOnChange(fn);
 
     const inputElement = fixture.nativeElement.querySelector('input');
@@ -141,7 +141,7 @@ describe('InputComponent', () => {
   });
 
   it('should call onTouched on blur', () => {
-    const fn = jasmine.createSpy('onTouched');
+    const fn = jest.fn();
     component.registerOnTouched(fn);
 
     component.onBlur();

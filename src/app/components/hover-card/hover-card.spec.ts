@@ -43,19 +43,25 @@ describe('HoverCardComponent', () => {
 
   describe('Open/Close', () => {
     it('should open on mouseenter', () => {
+      jest.useFakeTimers();
       const trigger = fixture.nativeElement.querySelector('[data-trigger]');
       trigger.dispatchEvent(new MouseEvent('mouseenter'));
+      jest.advanceTimersByTime(component.openDelay);
       fixture.detectChanges();
       expect(component.isOpen).toBe(true);
+      jest.useRealTimers();
     });
 
     it('should close on mouseleave', () => {
+      jest.useFakeTimers();
       component.isOpen = true;
       fixture.detectChanges();
       const trigger = fixture.nativeElement.querySelector('[data-trigger]');
       trigger.dispatchEvent(new MouseEvent('mouseleave'));
+      jest.advanceTimersByTime(component.closeDelay);
       fixture.detectChanges();
       expect(component.isOpen).toBe(false);
+      jest.useRealTimers();
     });
 
     it('should delay opening', () => {

@@ -134,7 +134,7 @@ describe('SelectComponent', () => {
   it('should apply disabled classes when disabled', () => {
     component.disabled = true;
     fixture.detectChanges();
-    expect(component.selectClasses).toContain('bg-ds-bg-secondary');
+    expect(component.selectClasses).toContain('bg-ds-bg-tertiary');
     expect(component.selectClasses).toContain('cursor-not-allowed');
   });
 
@@ -143,8 +143,8 @@ describe('SelectComponent', () => {
 
     const classes = component.getOptionClasses(testOptions[0]);
 
-    expect(classes).toContain('bg-ds-text-primary');
-    expect(classes).toContain('text-ds-bg-primary');
+    expect(classes).toContain('bg-ds-bg-secondary');
+    expect(classes).toContain('text-ds-text-primary');
   });
 
   it('should apply correct classes for unselected option', () => {
@@ -153,7 +153,7 @@ describe('SelectComponent', () => {
     const classes = component.getOptionClasses(testOptions[0]);
 
     expect(classes).toContain('text-ds-text-primary');
-    expect(classes).toContain('hover:bg-gray-100');
+    expect(classes).toContain('hover:bg-ds-bg-secondary');
   });
 
   it('should apply correct classes for disabled option', () => {
@@ -169,7 +169,7 @@ describe('SelectComponent', () => {
   });
 
   it('should register onChange callback', () => {
-    const fn = jasmine.createSpy('onChange');
+    const fn = jest.fn();
     component.registerOnChange(fn);
     component.options = testOptions;
 
@@ -179,7 +179,7 @@ describe('SelectComponent', () => {
   });
 
   it('should call onTouched when dropdown closes', () => {
-    const fn = jasmine.createSpy('onTouched');
+    const fn = jest.fn();
     component.registerOnTouched(fn);
     component.isOpen = true;
 

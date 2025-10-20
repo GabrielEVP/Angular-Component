@@ -67,7 +67,7 @@ describe('InputGroupComponent', () => {
   it('should apply disabled classes when disabled', () => {
     component.disabled = true;
     fixture.detectChanges();
-    expect(component.containerClasses).toContain('bg-ds-bg-secondary');
+    expect(component.containerClasses).toContain('bg-ds-bg-tertiary');
     expect(component.containerClasses).toContain('cursor-not-allowed');
   });
 
@@ -137,8 +137,8 @@ describe('InputGroupComponent', () => {
   it('should apply correct button classes when not disabled', () => {
     component.disabled = false;
     fixture.detectChanges();
-    expect(component.buttonClasses).toContain('bg-ds-text-primary');
-    expect(component.buttonClasses).toContain('text-ds-bg-primary');
+    expect(component.buttonClasses).toContain('bg-ds-bg-secondary');
+    expect(component.buttonClasses).toContain('text-ds-text-primary');
   });
 
   it('should apply correct button classes when disabled', () => {

@@ -60,7 +60,10 @@ describe('BreadcrumbComponent', () => {
   });
 
   it('should handle items with href', () => {
-    const items: BreadcrumbItem[] = [{ label: 'Home', href: '/' }];
+    const items: BreadcrumbItem[] = [
+      { label: 'Home', href: '/' },
+      { label: 'Products', href: '/products' },
+    ];
     component.items = items;
     fixture.detectChanges();
 

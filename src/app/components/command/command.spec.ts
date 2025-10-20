@@ -196,16 +196,28 @@ describe('CommandComponent', () => {
     });
 
     it('should focus input when opened', () => {
+      jest.useFakeTimers();
       component.open = true;
+      component.ngOnChanges({
+        open: {
+          currentValue: true,
+          previousValue: false,
+          firstChange: false,
+          isFirstChange: () => false,
+        },
+      });
       fixture.detectChanges();
+      jest.advanceTimersByTime(100);
 
       const input = fixture.nativeElement.querySelector('input');
       expect(document.activeElement).toBe(input);
+      jest.useRealTimers();
     });
   });
 
   describe('Empty State', () => {
     it('should show empty message when no results', () => {
+      component.open = true;
       component.items = [{ label: 'Copy', value: 'copy' }];
       component.searchTerm = 'xyz';
       component.emptyMessage = 'No results found';

@@ -138,7 +138,9 @@ describe('AspectRatioComponent', () => {
     });
 
     it('should render inner div with absolute positioning', () => {
-      const innerDiv = fixture.nativeElement.querySelector('div > div');
+      fixture.detectChanges();
+      const outerDiv = fixture.nativeElement.querySelector('div');
+      const innerDiv = outerDiv.children[1];
       expect(innerDiv.className).toContain('absolute');
       expect(innerDiv.className).toContain('inset-0');
     });
@@ -150,9 +152,8 @@ describe('AspectRatioComponent', () => {
       component.ngOnChanges();
       fixture.detectChanges();
 
-      const paddingDiv = fixture.nativeElement.querySelector(
-        'div > div:first-child'
-      );
+      const outerDiv = fixture.nativeElement.querySelector('div');
+      const paddingDiv = outerDiv.children[0];
       const style = paddingDiv.getAttribute('style');
       expect(style).toContain('padding-bottom');
       expect(style).toContain('56.25%');
@@ -162,16 +163,15 @@ describe('AspectRatioComponent', () => {
       component.ratio = 16 / 9;
       component.ngOnChanges();
       fixture.detectChanges();
-      let paddingDiv = fixture.nativeElement.querySelector(
-        'div > div:first-child'
-      );
+      const outerDiv = fixture.nativeElement.querySelector('div');
+      let paddingDiv = outerDiv.children[0];
       let style = paddingDiv.getAttribute('style');
       expect(style).toContain('56.25%');
 
       component.ratio = 1;
       component.ngOnChanges();
       fixture.detectChanges();
-      paddingDiv = fixture.nativeElement.querySelector('div > div:first-child');
+      paddingDiv = outerDiv.children[0];
       style = paddingDiv.getAttribute('style');
       expect(style).toContain('100%');
     });
@@ -208,9 +208,8 @@ describe('AspectRatioComponent', () => {
     });
 
     it('should apply full width and height to content container', () => {
-      const contentDiv = fixture.nativeElement.querySelector(
-        'div > div:last-child'
-      );
+      const outerDiv = fixture.nativeElement.querySelector('div');
+      const contentDiv = outerDiv.children[1];
       expect(contentDiv.className).toContain('w-full');
       expect(contentDiv.className).toContain('h-full');
     });

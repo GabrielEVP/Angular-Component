@@ -111,7 +111,7 @@ describe('TabsComponent', () => {
     const classes = component.getTabClasses(tab);
 
     expect(classes).toContain('text-ds-text-secondary');
-    expect(classes).toContain('hover:text-gray-700');
+    expect(classes).toContain('hover:text-ds-text-primary');
   });
 
   it('should apply correct classes for active tab in pills variant', () => {
@@ -133,7 +133,7 @@ describe('TabsComponent', () => {
     const classes = component.getTabClasses(tab);
 
     expect(classes).toContain('bg-transparent');
-    expect(classes).toContain('hover:bg-gray-100');
+    expect(classes).toContain('hover:bg-ds-bg-secondary');
   });
 
   it('should apply correct classes for disabled tab', () => {

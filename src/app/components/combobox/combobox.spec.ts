@@ -25,7 +25,7 @@ describe('ComboboxComponent', () => {
   });
 
   it('should have default placeholder', () => {
-    expect(component.placeholder).toBe('Seleccionar...');
+    expect(component.placeholder).toBe('Select...');
   });
 
   it('should not be disabled by default', () => {
@@ -144,7 +144,7 @@ describe('ComboboxComponent', () => {
   it('should return placeholder when no value is selected', () => {
     component.options = [{ label: 'Apple', value: 'apple' }];
     component.selectedValue = null;
-    expect(component.selectedLabel).toBe('Seleccionar...');
+    expect(component.selectedLabel).toBe('Select...');
   });
 
   it('should implement ControlValueAccessor writeValue', () => {
@@ -153,7 +153,7 @@ describe('ComboboxComponent', () => {
   });
 
   it('should implement ControlValueAccessor registerOnChange', () => {
-    const fn = jasmine.createSpy('onChange');
+    const fn = jest.fn();
     component.registerOnChange(fn);
     const option: ComboboxOption = { label: 'Option 1', value: 'opt1' };
     component.selectOption(option);
@@ -161,7 +161,7 @@ describe('ComboboxComponent', () => {
   });
 
   it('should implement ControlValueAccessor registerOnTouched', () => {
-    const fn = jasmine.createSpy('onTouched');
+    const fn = jest.fn();
     component.registerOnTouched(fn);
     component.isOpen = true;
     component.toggleDropdown();

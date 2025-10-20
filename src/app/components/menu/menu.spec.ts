@@ -97,8 +97,8 @@ describe('MenuComponent', () => {
 
     const classes = component.getItemClasses(item);
 
-    expect(classes).toContain('bg-ds-text-primary');
-    expect(classes).toContain('text-ds-bg-primary');
+    expect(classes).toContain('bg-ds-bg-secondary');
+    expect(classes).toContain('text-ds-text-primary');
   });
 
   it('should apply correct classes for inactive item', () => {
@@ -108,7 +108,7 @@ describe('MenuComponent', () => {
     const classes = component.getItemClasses(item);
 
     expect(classes).toContain('text-ds-text-primary');
-    expect(classes).toContain('hover:bg-gray-100');
+    expect(classes).toContain('hover:bg-ds-bg-secondary');
   });
 
   it('should apply correct classes for disabled item', () => {

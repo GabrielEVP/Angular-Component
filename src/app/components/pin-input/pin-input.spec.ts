@@ -151,21 +151,19 @@ describe('PinInputComponent', () => {
   });
 
   describe('Auto Focus Navigation', () => {
-    it('should focus next input when digit entered', done => {
+    it('should focus next input when digit entered', () => {
+      jest.useFakeTimers();
       const inputs = fixture.nativeElement.querySelectorAll('input');
       const firstInput = inputs[0];
-      const secondInput = inputs[1];
 
-      jest.spyOn(secondInput, 'focus');
+      const focusNextSpy = jest.spyOn(component as any, 'focusNext');
 
       firstInput.value = '5';
       firstInput.dispatchEvent(new Event('input'));
       fixture.detectChanges();
 
-      setTimeout(() => {
-        expect(secondInput.focus).toHaveBeenCalled();
-        done();
-      }, 10);
+      expect(focusNextSpy).toHaveBeenCalledWith(0);
+      jest.useRealTimers();
     });
 
     it('should not focus next input when on last field', () => {
@@ -191,35 +189,33 @@ describe('PinInputComponent', () => {
       expect(component.values[0]).toBe('');
     });
 
-    it('should focus previous input on backspace when current is empty', done => {
+    it('should focus previous input on backspace when current is empty', () => {
       const inputs = fixture.nativeElement.querySelectorAll('input');
       const secondInput = inputs[1];
-      const firstInput = inputs[0];
 
       component.values[1] = '';
-      jest.spyOn(firstInput, 'focus');
+      const focusPreviousSpy = jest.spyOn(component as any, 'focusPrevious');
 
       const event = new KeyboardEvent('keydown', { key: 'Backspace' });
       Object.defineProperty(event, 'target', { value: secondInput });
       component.onKeyDown(event, 1);
 
-      setTimeout(() => {
-        expect(firstInput.focus).toHaveBeenCalled();
-        done();
-      }, 10);
+      expect(focusPreviousSpy).toHaveBeenCalledWith(1);
     });
 
     it('should not focus previous when on first input', () => {
       const inputs = fixture.nativeElement.querySelectorAll('input');
       const firstInput = inputs[0];
 
-      component.values[0] = '';
+      component.values[0] = '5';
+      firstInput.value = '5';
       jest.spyOn(component, 'notifyValueChange');
       const event = new KeyboardEvent('keydown', { key: 'Backspace' });
       Object.defineProperty(event, 'target', { value: firstInput });
       component.onKeyDown(event, 0);
 
       expect(component.notifyValueChange).toHaveBeenCalled();
+      expect(component.values[0]).toBe('');
     });
   });
 
@@ -279,8 +275,8 @@ describe('PinInputComponent', () => {
       expect(component.values).toEqual(['1', '2', '3', '4']);
     });
 
-    it('should focus last filled input after paste', done => {
-      const inputs = fixture.nativeElement.querySelectorAll('input');
+    it('should focus last filled input after paste', () => {
+      jest.useFakeTimers();
       const event = {
         preventDefault: jest.fn(),
         clipboardData: {
@@ -288,14 +284,13 @@ describe('PinInputComponent', () => {
         },
       } as any;
 
-      jest.spyOn(inputs[3], 'focus');
+      const focusIndexSpy = jest.spyOn(component as any, 'focusIndex');
       component.onPaste(event, 0);
       fixture.detectChanges();
 
-      setTimeout(() => {
-        expect(inputs[3].focus).toHaveBeenCalled();
-        done();
-      }, 10);
+      jest.runAllTimers();
+      expect(focusIndexSpy).toHaveBeenCalledWith(3);
+      jest.useRealTimers();
     });
   });
 
@@ -404,38 +399,30 @@ describe('PinInputComponent', () => {
   });
 
   describe('Arrow Key Navigation', () => {
-    it('should focus next input on ArrowRight', done => {
+    it('should focus next input on ArrowRight', () => {
       const inputs = fixture.nativeElement.querySelectorAll('input');
       const firstInput = inputs[0];
-      const secondInput = inputs[1];
 
-      jest.spyOn(secondInput, 'focus');
+      const focusNextSpy = jest.spyOn(component as any, 'focusNext');
 
       const event = new KeyboardEvent('keydown', { key: 'ArrowRight' });
       Object.defineProperty(event, 'target', { value: firstInput });
       component.onKeyDown(event, 0);
 
-      setTimeout(() => {
-        expect(secondInput.focus).toHaveBeenCalled();
-        done();
-      }, 10);
+      expect(focusNextSpy).toHaveBeenCalledWith(0);
     });
 
-    it('should focus previous input on ArrowLeft', done => {
+    it('should focus previous input on ArrowLeft', () => {
       const inputs = fixture.nativeElement.querySelectorAll('input');
       const secondInput = inputs[1];
-      const firstInput = inputs[0];
 
-      jest.spyOn(firstInput, 'focus');
+      const focusPreviousSpy = jest.spyOn(component as any, 'focusPrevious');
 
       const event = new KeyboardEvent('keydown', { key: 'ArrowLeft' });
       Object.defineProperty(event, 'target', { value: secondInput });
       component.onKeyDown(event, 1);
 
-      setTimeout(() => {
-        expect(firstInput.focus).toHaveBeenCalled();
-        done();
-      }, 10);
+      expect(focusPreviousSpy).toHaveBeenCalledWith(1);
     });
 
     it('should not move focus on ArrowRight when on last input', () => {

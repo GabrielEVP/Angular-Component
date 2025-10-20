@@ -12,7 +12,6 @@ describe('KbdComponent', () => {
 
     fixture = TestBed.createComponent(KbdComponent);
     component = fixture.componentInstance;
-    fixture.detectChanges();
   });
 
   it('should create', () => {
@@ -21,19 +20,22 @@ describe('KbdComponent', () => {
 
   describe('Rendering', () => {
     it('should render kbd element', () => {
+      fixture.detectChanges();
       const kbd = fixture.nativeElement.querySelector('kbd');
       expect(kbd).toBeTruthy();
     });
 
     it('should display key text from input', () => {
       component.keys = 'Ctrl';
+      component.ngOnChanges();
       fixture.detectChanges();
 
       const kbd = fixture.nativeElement.querySelector('kbd');
-      expect(kbd.textContent).toContain('Ctrl');
+      expect(kbd?.textContent).toContain('Ctrl');
     });
 
     it('should project content when no keys input is provided', () => {
+      fixture.detectChanges();
       const compiled = fixture.nativeElement;
       const kbd = compiled.querySelector('kbd');
       kbd.textContent = 'Custom Key';
@@ -44,6 +46,7 @@ describe('KbdComponent', () => {
   describe('Multiple Keys', () => {
     it('should render multiple keys separated by separator', () => {
       component.keys = 'Ctrl+Shift+K';
+      component.ngOnChanges();
       fixture.detectChanges();
 
       const kbdElements = fixture.nativeElement.querySelectorAll('kbd');
@@ -53,6 +56,7 @@ describe('KbdComponent', () => {
     it('should split keys by default separator', () => {
       component.keys = 'Cmd+K';
       component.separator = '+';
+      component.ngOnChanges();
       fixture.detectChanges();
 
       const text = fixture.nativeElement.textContent;
@@ -63,6 +67,7 @@ describe('KbdComponent', () => {
     it('should use custom separator', () => {
       component.keys = 'Ctrl|Shift|K';
       component.separator = '|';
+      component.ngOnChanges();
       fixture.detectChanges();
 
       const text = fixture.nativeElement.textContent;
@@ -82,6 +87,7 @@ describe('KbdComponent', () => {
     });
 
     it('should apply medium size classes by default', () => {
+      fixture.detectChanges();
       const kbd = fixture.nativeElement.querySelector('kbd');
       expect(kbd.className).toContain('text-sm');
     });
@@ -123,12 +129,14 @@ describe('KbdComponent', () => {
 
   describe('Accessibility', () => {
     it('should use semantic kbd element', () => {
+      fixture.detectChanges();
       const kbd = fixture.nativeElement.querySelector('kbd');
       expect(kbd.tagName.toLowerCase()).toBe('kbd');
     });
 
     it('should have proper text content', () => {
       component.keys = 'Enter';
+      component.ngOnChanges();
       fixture.detectChanges();
 
       const kbd = fixture.nativeElement.querySelector('kbd');
@@ -139,6 +147,7 @@ describe('KbdComponent', () => {
   describe('Key Parsing', () => {
     it('should parse single key', () => {
       component.keys = 'Esc';
+      component.ngOnChanges();
       fixture.detectChanges();
 
       expect(component.keyArray).toEqual(['Esc']);
@@ -146,6 +155,7 @@ describe('KbdComponent', () => {
 
     it('should parse multiple keys with default separator', () => {
       component.keys = 'Ctrl+Alt+Del';
+      component.ngOnChanges();
       fixture.detectChanges();
 
       expect(component.keyArray).toEqual(['Ctrl', 'Alt', 'Del']);
@@ -153,13 +163,15 @@ describe('KbdComponent', () => {
 
     it('should handle empty keys input', () => {
       component.keys = '';
+      component.ngOnChanges();
       fixture.detectChanges();
 
-      expect(component.keyArray).toEqual(['']);
+      expect(component.keyArray).toEqual([]);
     });
 
     it('should trim whitespace from keys', () => {
       component.keys = ' Ctrl + K ';
+      component.ngOnChanges();
       fixture.detectChanges();
 
       const keys = component.keyArray;

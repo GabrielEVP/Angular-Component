@@ -125,14 +125,14 @@ describe('CheckboxComponent', () => {
   });
 
   it('should implement ControlValueAccessor registerOnChange', () => {
-    const fn = jasmine.createSpy('onChange');
+    const fn = jest.fn();
     component.registerOnChange(fn);
     component.toggle();
     expect(fn).toHaveBeenCalledWith(true);
   });
 
   it('should implement ControlValueAccessor registerOnTouched', () => {
-    const fn = jasmine.createSpy('onTouched');
+    const fn = jest.fn();
     component.registerOnTouched(fn);
     component.toggle();
     expect(fn).toHaveBeenCalled();

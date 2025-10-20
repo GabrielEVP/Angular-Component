@@ -91,7 +91,7 @@ describe('LabelComponent', () => {
       fixture.detectChanges();
 
       const label = fixture.nativeElement.querySelector('label');
-      expect(label.className).toContain('text-sm');
+      expect(label.className).toContain('text-xs');
     });
 
     it('should apply medium size classes by default', () => {

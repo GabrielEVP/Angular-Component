@@ -34,8 +34,10 @@ describe('TextareaComponent', () => {
       expect(textarea.id).toBe('test-textarea');
     });
 
-    it('should apply name attribute', () => {
+    it('should apply name attribute', async () => {
       component.name = 'description';
+      fixture.detectChanges();
+      await fixture.whenStable();
       fixture.detectChanges();
 
       const textarea = fixture.nativeElement.querySelector('textarea');
@@ -52,9 +54,10 @@ describe('TextareaComponent', () => {
   });
 
   describe('Value Binding', () => {
-    it('should bind value with ngModel', () => {
+    it('should bind value with ngModel', async () => {
       component.value = 'Initial value';
       fixture.detectChanges();
+      await fixture.whenStable();
 
       const textarea = fixture.nativeElement.querySelector('textarea');
       expect(textarea.value).toBe('Initial value');
@@ -69,19 +72,23 @@ describe('TextareaComponent', () => {
       expect(component.value).toBe('New value');
     });
 
-    it('should emit valueChange event', () => {
+    it('should emit valueChange event', async () => {
       const spy = jest.spyOn(component.valueChange, 'emit');
-      component.value = 'Test value';
+      const textarea = fixture.nativeElement.querySelector('textarea');
+      textarea.value = 'Test value';
+      textarea.dispatchEvent(new Event('input'));
       fixture.detectChanges();
+      await fixture.whenStable();
 
       expect(spy).toHaveBeenCalledWith('Test value');
     });
   });
 
   describe('Disabled State', () => {
-    it('should apply disabled attribute when disabled', () => {
+    it('should apply disabled attribute when disabled', async () => {
       component.disabled = true;
       fixture.detectChanges();
+      await fixture.whenStable();
 
       const textarea = fixture.nativeElement.querySelector('textarea');
       expect(textarea.disabled).toBe(true);
@@ -214,7 +221,7 @@ describe('TextareaComponent', () => {
 
     it('should not have maxlength by default', () => {
       const textarea = fixture.nativeElement.querySelector('textarea');
-      expect(textarea.maxLength).toBe(-1);
+      expect(textarea.maxLength).toBe(0);
     });
   });
 

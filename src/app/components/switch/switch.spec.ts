@@ -130,7 +130,7 @@ describe('SwitchComponent', () => {
   });
 
   it('should register onChange callback', () => {
-    const fn = jasmine.createSpy('onChange');
+    const fn = jest.fn();
     component.registerOnChange(fn);
 
     component.toggle();
@@ -139,7 +139,7 @@ describe('SwitchComponent', () => {
   });
 
   it('should call onTouched when toggled', () => {
-    const fn = jasmine.createSpy('onTouched');
+    const fn = jest.fn();
     component.registerOnTouched(fn);
 
     component.toggle();

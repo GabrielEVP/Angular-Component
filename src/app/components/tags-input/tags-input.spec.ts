@@ -175,9 +175,10 @@ describe('TagsInputComponent', () => {
   });
 
   describe('Disabled State', () => {
-    it('should apply disabled attribute', () => {
+    it('should apply disabled attribute', async () => {
       component.disabled = true;
       fixture.detectChanges();
+      await fixture.whenStable();
 
       const input = fixture.nativeElement.querySelector('input');
       expect(input.disabled).toBe(true);
