@@ -358,41 +358,6 @@
       </g>
       }
     </svg>
-
-    @if (showTooltip && tooltipState.visible) {
-    <aside
-      data-testid="chart-tooltip"
-      class="fixed bg-ds-bg-elevated text-ds-text-primary px-5 py-3 rounded-xl shadow-2xl border border-ds-border text-sm pointer-events-none backdrop-blur-xl"
-      [style.left.px]="tooltipState.x"
-      [style.top.px]="tooltipState.y"
-      style="
-        animation: tooltipFadeIn 0.2s ease-out;
-        z-index: 9999;
-        min-width: 140px;
-        max-width: 220px;
-      "
-    >
-      <div class="flex flex-col gap-2" data-testid="tooltip-content">
-        @if (tooltipState.datasetLabel) {
-        <div
-          class="text-ds-text-primary font-semibold text-sm border-b border-ds-border/50 pb-1.5"
-          data-testid="dataset-label"
-        >
-          {{ tooltipState.datasetLabel }}
-        </div>
-        }
-        <div class="flex flex-col gap-1" data-testid="tooltip-value">
-          <span
-            class="text-ds-text-secondary text-xs font-medium uppercase tracking-wide"
-            >{{ tooltipState.label }}</span
-          >
-          <strong class="text-lg font-bold text-ds-text-primary"
-            >{{ tooltipState.value }}</strong
-          >
-        </div>
-      </div>
-    </aside>
-    }
   </section>
 
   @if (showLegend) {
@@ -420,3 +385,47 @@
   </aside>
   } }
 </figure>
+
+@if (showTooltip && tooltipState.visible) {
+<aside
+  data-testid="chart-tooltip"
+  class="fixed px-5 py-4 rounded-xl text-sm pointer-events-none"
+  [style.left.px]="tooltipState.x"
+  [style.top.px]="tooltipState.y"
+  style="
+    background: #1f2937;
+    color: #ffffff;
+    border: 2px solid #374151;
+    animation: tooltipFadeIn 0.2s ease-out;
+    z-index: 999999;
+    min-width: 160px;
+    max-width: 240px;
+    position: fixed;
+    box-shadow:
+      0 20px 25px -5px rgba(0, 0, 0, 0.5),
+      0 10px 10px -5px rgba(0, 0, 0, 0.3);
+  "
+>
+  <div class="flex flex-col gap-2.5" data-testid="tooltip-content">
+    @if (tooltipState.datasetLabel) {
+    <div
+      class="font-bold text-base pb-2"
+      data-testid="dataset-label"
+      style="color: #ffffff; border-bottom: 2px solid rgba(255, 255, 255, 0.2)"
+    >
+      {{ tooltipState.datasetLabel }}
+    </div>
+    }
+    <div class="flex flex-col gap-1.5" data-testid="tooltip-value">
+      <span
+        class="text-xs font-semibold uppercase tracking-wider"
+        style="color: #9ca3af"
+        >{{ tooltipState.label }}</span
+      >
+      <strong class="text-2xl font-bold tracking-tight" style="color: #ffffff"
+        >{{ tooltipState.value }}</strong
+      >
+    </div>
+  </div>
+</aside>
+}

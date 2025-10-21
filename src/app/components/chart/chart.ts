@@ -57,6 +57,8 @@ export class ChartComponent {
     datasetLabel: undefined,
   };
 
+  private currentHoverDataset: string | undefined = undefined;
+
   readonly viewBoxWidth = 800;
   readonly viewBoxHeight = 400;
   readonly padding = { top: 20, right: 20, bottom: 40, left: 50 };
@@ -323,27 +325,25 @@ export class ChartComponent {
       return;
     }
 
-    const tooltipWidth = 200;
-    const tooltipHeight = 120;
-    const offset = 15;
+    console.log('Showing tooltip:', { label, value, datasetLabel });
 
-    let x = event.clientX;
-    let y = event.clientY;
+    const tooltipWidth = 180;
+    const tooltipHeight = 100;
+    const offset = 2;
 
-    if (x + tooltipWidth + offset > window.innerWidth) {
-      x = x - tooltipWidth - offset;
-    } else {
-      x = x + offset;
+    let x = event.clientX + offset;
+    let y = event.clientY - tooltipHeight - offset;
+
+    if (x + tooltipWidth > window.innerWidth) {
+      x = event.clientX - tooltipWidth - offset;
     }
 
-    if (y + tooltipHeight + offset > window.innerHeight) {
-      y = y - tooltipHeight - offset;
-    } else {
-      y = y + offset;
+    if (y < 0) {
+      y = event.clientY + offset;
     }
 
-    x = Math.max(10, x);
-    y = Math.max(10, y);
+    x = Math.max(5, Math.min(x, window.innerWidth - tooltipWidth - 5));
+    y = Math.max(5, Math.min(y, window.innerHeight - tooltipHeight - 5));
 
     this.tooltipState = {
       visible: true,
@@ -353,6 +353,8 @@ export class ChartComponent {
       value,
       datasetLabel,
     };
+
+    console.log('Tooltip state updated:', this.tooltipState);
   }
 
   showPointTooltipHandler(
@@ -369,39 +371,82 @@ export class ChartComponent {
       return;
     }
 
-    const tooltipWidth = 200;
-    const tooltipHeight = 120;
-    const offset = 15;
-
-    let x = event.clientX;
-    let y = event.clientY;
-
-    if (x + tooltipWidth + offset > window.innerWidth) {
-      x = x - tooltipWidth - offset;
-    } else {
-      x = x + offset;
+    const dataset = this.datasets.find(ds => ds.label === datasetLabel);
+    if (!dataset || !dataset.data.length) {
+      return;
     }
 
-    if (y + tooltipHeight + offset > window.innerHeight) {
-      y = y - tooltipHeight - offset;
-    } else {
-      y = y + offset;
+    this.currentHoverDataset = datasetLabel;
+
+    const svg = (event.target as SVGElement).ownerSVGElement;
+    if (!svg) {
+      return;
     }
 
-    x = Math.max(10, x);
-    y = Math.max(10, y);
+    const pt = svg.createSVGPoint();
+    pt.x = event.clientX;
+    pt.y = event.clientY;
+    const svgP = pt.matrixTransform(svg.getScreenCTM()?.inverse());
 
-    this.tooltipState = {
-      visible: true,
-      x,
-      y,
-      label: 'Series',
-      value: 0,
-      datasetLabel,
-    };
+    const xStep = this.chartWidth / (this.labels.length - 1 || 1);
+    let closestIndex = 0;
+    let minDistance = Infinity;
+
+    dataset.data.forEach((value, index) => {
+      const pointX = this.padding.left + index * xStep;
+      const pointY = this.padding.top + this.scaleY(value);
+      const distance = Math.sqrt(
+        Math.pow(svgP.x - pointX, 2) + Math.pow(svgP.y - pointY, 2)
+      );
+
+      if (distance < minDistance) {
+        minDistance = distance;
+        closestIndex = index;
+      }
+    });
+
+    const closestValue = dataset.data[closestIndex];
+    const closestLabel = this.labels[closestIndex] || `Point ${closestIndex + 1}`;
+
+    this.updateTooltipPosition(event);
+    
+    if (this.tooltipState.label !== closestLabel || this.tooltipState.value !== closestValue) {
+      this.tooltipState = {
+        visible: true,
+        x: this.tooltipState.x,
+        y: this.tooltipState.y,
+        label: closestLabel,
+        value: closestValue,
+        datasetLabel,
+      };
+    }
+  }
+
+  private updateTooltipPosition(event: MouseEvent): void {
+    const tooltipWidth = 180;
+    const tooltipHeight = 100;
+    const offset = 2;
+
+    let x = event.clientX + offset;
+    let y = event.clientY - tooltipHeight - offset;
+
+    if (x + tooltipWidth > window.innerWidth) {
+      x = event.clientX - tooltipWidth - offset;
+    }
+
+    if (y < 0) {
+      y = event.clientY + offset;
+    }
+
+    x = Math.max(5, Math.min(x, window.innerWidth - tooltipWidth - 5));
+    y = Math.max(5, Math.min(y, window.innerHeight - tooltipHeight - 5));
+
+    this.tooltipState.x = x;
+    this.tooltipState.y = y;
   }
 
   hideTooltipHandler(): void {
+    this.currentHoverDataset = undefined;
     this.tooltipState = {
       ...this.tooltipState,
       visible: false,

@@ -45,7 +45,7 @@
 @keyframes tooltipFadeIn {
   from {
     opacity: 0;
-    transform: translateY(8px) scale(0.92);
+    transform: translateY(10px) scale(0.9);
   }
   to {
     opacity: 1;
@@ -183,6 +183,11 @@ circle[data-type='doughnut-center'] {
 [data-testid='chart-tooltip'] {
   z-index: 100;
   white-space: nowrap;
+  box-shadow:
+    0 20px 25px -5px rgba(0, 0, 0, 0.15),
+    0 10px 10px -5px rgba(0, 0, 0, 0.08),
+    0 0 0 1px rgba(0, 0, 0, 0.05);
+  backdrop-filter: blur(12px);
 }
 
 figure {
