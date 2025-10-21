@@ -7,11 +7,12 @@ import {
   OnDestroy,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { IconButtonComponent } from '../icon-button/icon-button';
 
 @Component({
   selector: 'cashly-toast',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, IconButtonComponent],
   templateUrl: './toast.html',
 })
 export class ToastComponent implements OnInit, OnDestroy {

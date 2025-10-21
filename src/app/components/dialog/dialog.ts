@@ -8,6 +8,7 @@ import {
   HostListener,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { IconButtonComponent } from '../icon-button/icon-button';
 
 export type DialogSize = 'sm' | 'md' | 'lg' | 'xl' | 'full';
 export type DialogPosition = 'center' | 'top' | 'bottom';
@@ -15,7 +16,7 @@ export type DialogPosition = 'center' | 'top' | 'bottom';
 @Component({
   selector: 'cashly-dialog',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, IconButtonComponent],
   templateUrl: './dialog.html',
 })
 export class DialogComponent implements OnChanges {

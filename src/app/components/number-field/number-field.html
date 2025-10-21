@@ -1,23 +1,20 @@
 <div role="group" [ngClass]="wrapperClasses">
-  <div class="flex-shrink-0">
-    <button
-      type="button"
-      [disabled]="isDecrementDisabled"
-      [ngClass]="iconButtonClasses"
-      (click)="decrement()"
-      aria-label="Decrement"
-      class="h-full px-3 bg-ds-bg-secondary hover:bg-ds-hover text-ds-text-primary transition-colors disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-ds-bg-secondary rounded-l-md border border-r-0 border-ds-border"
-    >
-      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          stroke-width="2"
-          d="M20 12H4"
-        ></path>
-      </svg>
-    </button>
-  </div>
+  <button
+    type="button"
+    [disabled]="isDecrementDisabled"
+    [ngClass]="decrementButtonClasses"
+    (click)="decrement()"
+    aria-label="Decrement"
+  >
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="2"
+        d="M20 12H4"
+      ></path>
+    </svg>
+  </button>
 
   <input
     type="number"
@@ -40,23 +37,20 @@
     (focus)="onFocus()"
   />
 
-  <div class="flex-shrink-0">
-    <button
-      type="button"
-      [disabled]="isIncrementDisabled"
-      [ngClass]="iconButtonClasses"
-      (click)="increment()"
-      aria-label="Increment"
-      class="h-full px-3 bg-ds-bg-secondary hover:bg-ds-hover text-ds-text-primary transition-colors disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-ds-bg-secondary rounded-r-md border border-l-0 border-ds-border"
-    >
-      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          stroke-width="2"
-          d="M12 4v16m8-8H4"
-        ></path>
-      </svg>
-    </button>
-  </div>
+  <button
+    type="button"
+    [disabled]="isIncrementDisabled"
+    [ngClass]="incrementButtonClasses"
+    (click)="increment()"
+    aria-label="Increment"
+  >
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="2"
+        d="M12 4v16m8-8H4"
+      ></path>
+    </svg>
+  </button>
 </div>

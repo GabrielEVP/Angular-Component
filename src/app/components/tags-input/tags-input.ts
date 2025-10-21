@@ -11,6 +11,7 @@ import {
   NG_VALUE_ACCESSOR,
   ControlValueAccessor,
 } from '@angular/forms';
+import { IconButtonComponent } from '../icon-button/icon-button';
 
 export type TagsInputSize = 'sm' | 'md' | 'lg';
 export type TagsInputVariant = 'default' | 'primary' | 'outline';
@@ -18,7 +19,7 @@ export type TagsInputVariant = 'default' | 'primary' | 'outline';
 @Component({
   selector: 'cashly-tags-input',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, IconButtonComponent],
   templateUrl: './tags-input.html',
   providers: [
     {

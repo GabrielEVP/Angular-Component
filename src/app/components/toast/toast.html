@@ -24,26 +24,13 @@
       }
     </div>
 
-    <button
-      type="button"
-      (click)="close()"
-      class="flex-shrink-0 text-ds-tertiary hover:text-ds-secondary transition-colors focus:outline-none"
-      aria-label="Close"
-    >
-      <svg
-        class="w-4 h-4"
-        fill="none"
-        stroke="currentColor"
-        viewBox="0 0 24 24"
-      >
-        <path
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          stroke-width="2"
-          d="M6 18L18 6M6 6l12 12"
-        />
-      </svg>
-    </button>
+    <cashly-icon-button
+      icon="close"
+      size="sm"
+      variant="ghost"
+      ariaLabel="Close notification"
+      (clicked)="close()"
+    ></cashly-icon-button>
   </div>
 </div>
 }

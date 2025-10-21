@@ -10,6 +10,7 @@ import {
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { KbdComponent } from '../kbd/kbd';
 
 export interface CommandItem {
   label: string;
@@ -26,7 +27,7 @@ export interface CommandGroup {
 @Component({
   selector: 'cashly-command',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, KbdComponent],
   templateUrl: './command.html',
 })
 export class CommandComponent implements OnChanges {

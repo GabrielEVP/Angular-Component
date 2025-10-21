@@ -10,26 +10,15 @@
     [ngClass]="dialogClasses"
   >
     @if (showClose) {
-    <button
-      type="button"
-      [ngClass]="closeButtonClasses"
-      (click)="close()"
-      aria-label="Close dialog"
-    >
-      <svg
-        class="w-5 h-5"
-        fill="none"
-        stroke="currentColor"
-        viewBox="0 0 24 24"
-      >
-        <path
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          stroke-width="2"
-          d="M6 18L18 6M6 6l12 12"
-        ></path>
-      </svg>
-    </button>
+    <div class="absolute top-4 right-4">
+      <cashly-icon-button
+        icon="close"
+        size="md"
+        variant="ghost"
+        ariaLabel="Close dialog"
+        (clicked)="close()"
+      ></cashly-icon-button>
+    </div>
     }
 
     <ng-content></ng-content>

@@ -1,20 +1,12 @@
 <div class="flex items-center gap-2">
-  <button
-    type="button"
-    [ngClass]="navButtonClasses"
+  <cashly-icon-button
+    icon="chevron-left"
+    [size]="size === 'sm' ? 'sm' : size === 'lg' ? 'lg' : 'md'"
+    variant="outline"
     [disabled]="currentPage === 1"
-    (click)="onPrevious()"
-    aria-label="Previous page"
-  >
-    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        stroke-width="2"
-        d="M15 19l-7-7 7-7"
-      />
-    </svg>
-  </button>
+    ariaLabel="Previous page"
+    (clicked)="onPrevious()"
+  ></cashly-icon-button>
 
   @for (page of pages; track page) { @if (page === -1) {
   <span [ngClass]="ellipsisClasses">...</span>
@@ -29,22 +21,14 @@
   </button>
   } }
 
-  <button
-    type="button"
-    [ngClass]="navButtonClasses"
+  <cashly-icon-button
+    icon="chevron-right"
+    [size]="size === 'sm' ? 'sm' : size === 'lg' ? 'lg' : 'md'"
+    variant="outline"
     [disabled]="currentPage === totalPages"
-    (click)="onNext()"
-    aria-label="Next page"
-  >
-    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        stroke-width="2"
-        d="M9 5l7 7-7 7"
-      />
-    </svg>
-  </button>
+    ariaLabel="Next page"
+    (clicked)="onNext()"
+  ></cashly-icon-button>
 
   @if (showTotal) {
   <span [ngClass]="totalTextClasses" class="ml-2">

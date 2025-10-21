@@ -122,7 +122,7 @@ export class NumberFieldComponent implements ControlValueAccessor {
 
   get wrapperClasses(): string {
     const baseClasses =
-      'inline-flex items-stretch bg-ds-bg-primary transition-all duration-200';
+      'inline-flex items-stretch border rounded-md overflow-hidden bg-ds-bg-primary transition-all duration-200';
 
     const sizeClasses = {
       sm: 'text-xs h-8',
@@ -130,27 +130,45 @@ export class NumberFieldComponent implements ControlValueAccessor {
       lg: 'text-base h-12',
     };
 
-    const stateClasses = this.hasError
-      ? 'focus-within:ring-2 focus-within:ring-ds-error'
-      : 'focus-within:ring-2 focus-within:ring-ds-primary';
+    const borderClasses = this.hasError
+      ? 'border-ds-error focus-within:ring-2 focus-within:ring-ds-error'
+      : 'border-ds-border focus-within:ring-2 focus-within:ring-ds-text-primary hover:border-ds-border-hover';
 
     const disabledClasses = this.disabled
-      ? 'opacity-50 cursor-not-allowed'
+      ? 'opacity-50 cursor-not-allowed bg-ds-bg-tertiary'
       : '';
 
-    return `${baseClasses} ${sizeClasses[this.size]} ${stateClasses} ${disabledClasses}`.trim();
+    return `${baseClasses} ${sizeClasses[this.size]} ${borderClasses} ${disabledClasses}`.trim();
   }
 
   get inputClasses(): string {
     const baseClasses =
-      'flex-1 min-w-0 border-y border-ds-border bg-transparent text-ds-text-primary px-3 outline-none focus:outline-none appearance-none [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none text-center';
+      'flex-1 min-w-0 border-0 bg-transparent text-ds-text-primary px-3 outline-none focus:outline-none appearance-none [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none text-center placeholder:text-ds-text-tertiary';
 
-    const disabledClasses = this.disabled ? 'cursor-not-allowed' : '';
+    const disabledClasses = this.disabled
+      ? 'cursor-not-allowed text-ds-text-tertiary'
+      : '';
 
     return `${baseClasses} ${disabledClasses}`.trim();
   }
 
-  get iconButtonClasses(): string {
-    return 'flex items-center justify-center';
+  get decrementButtonClasses(): string {
+    const baseClasses =
+      'flex items-center justify-center px-3 h-full bg-ds-bg-secondary hover:bg-ds-hover text-ds-text-primary transition-colors border-r border-ds-border';
+
+    const disabledClasses =
+      'disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-ds-bg-secondary';
+
+    return `${baseClasses} ${disabledClasses}`.trim();
+  }
+
+  get incrementButtonClasses(): string {
+    const baseClasses =
+      'flex items-center justify-center px-3 h-full bg-ds-bg-secondary hover:bg-ds-hover text-ds-text-primary transition-colors border-l border-ds-border';
+
+    const disabledClasses =
+      'disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-ds-bg-secondary';
+
+    return `${baseClasses} ${disabledClasses}`.trim();
   }
 }

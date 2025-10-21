@@ -1,10 +1,11 @@
 import { Component, Input, Output, EventEmitter } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { IconButtonComponent } from '../icon-button/icon-button';
 
 @Component({
   selector: 'cashly-pagination',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, IconButtonComponent],
   templateUrl: './pagination.html',
 })
 export class PaginationComponent {

@@ -1,10 +1,11 @@
 import { Component, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { IconButtonComponent } from '../icon-button/icon-button';
 
 @Component({
   selector: 'cashly-alert',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, IconButtonComponent],
   templateUrl: './alert.html',
 })
 export class AlertComponent {
