@@ -100,16 +100,16 @@ export class ChartComponent {
 
   get defaultColors(): string[] {
     return [
-      '#374151',
-      '#6B7280',
-      '#9CA3AF',
-      '#4B5563',
-      '#1F2937',
-      '#D1D5DB',
-      '#E5E7EB',
-      '#111827',
-      'var(--ds-success)',
-      'var(--ds-error)',
+      '#2563eb', // Blue
+      '#dc2626', // Red
+      '#16a34a', // Green
+      '#ea580c', // Orange
+      '#9333ea', // Purple
+      '#0891b2', // Cyan
+      '#ca8a04', // Yellow
+      '#e11d48', // Pink
+      '#0d9488', // Teal
+      '#7c3aed', // Violet
     ];
   }
 

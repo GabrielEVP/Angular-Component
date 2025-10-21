@@ -1,33 +1,68 @@
 <figure
   [attr.role]="'img'"
   [attr.aria-label]="effectiveAriaLabel"
-  class="relative w-full bg-ds-bg-primary rounded-xl border border-ds-border shadow-sm"
-  [style.max-height]="containerHeight"
+  class="relative w-full bg-ds-bg-primary rounded-2xl border border-ds-border shadow-xl hover:shadow-2xl transition-all duration-300 overflow-hidden backdrop-blur-sm"
 >
+  <!-- Efecto decorativo de fondo -->
+  <div
+    class="absolute inset-0 bg-gradient-to-br from-ds-bg-secondary/5 via-transparent to-ds-bg-secondary/10 pointer-events-none"
+  ></div>
+  <div
+    class="absolute top-0 right-0 w-96 h-96 bg-ds-bg-secondary/5 rounded-full blur-3xl pointer-events-none -translate-y-1/2 translate-x-1/2"
+  ></div>
+
   @if (title) {
   <figcaption
-    class="text-lg font-semibold text-ds-text-primary px-6 pt-5 pb-3 border-b border-ds-border bg-ds-bg-secondary/30"
+    class="relative text-xl font-bold text-ds-text-primary px-6 pt-6 pb-4 border-b border-ds-border/50 bg-gradient-to-r from-ds-bg-secondary/20 to-transparent backdrop-blur-sm flex items-center gap-3"
   >
+    <span
+      class="w-1.5 h-6 bg-gradient-to-b from-ds-text-primary to-ds-text-secondary rounded-full"
+    ></span>
     {{ title }}
   </figcaption>
   } @if (loading) {
   <section
     data-testid="chart-loading"
-    class="flex items-center justify-center p-8"
+    class="flex items-center justify-center p-12 relative bg-ds-bg-primary"
   >
+    <div class="absolute inset-0 flex items-center justify-center z-10">
+      <div
+        class="w-16 h-16 border-4 border-ds-border rounded-full border-t-ds-text-primary animate-spin"
+      ></div>
+    </div>
     <article
-      class="animate-pulse w-full h-full bg-ds-bg-secondary rounded"
+      class="animate-pulse w-full h-full bg-gradient-to-br from-ds-bg-secondary/30 to-ds-bg-secondary/10 rounded-xl"
     ></article>
   </section>
   } @if (!loading && !hasData) {
   <section
     data-testid="chart-empty"
-    class="flex items-center justify-center p-8 text-ds-text-secondary"
+    class="flex flex-col items-center justify-center p-12 text-ds-text-secondary relative bg-ds-bg-primary"
   >
-    <p>No data available</p>
+    <div
+      class="w-20 h-20 mb-4 rounded-2xl bg-ds-bg-secondary/30 flex items-center justify-center"
+    >
+      <svg
+        class="w-10 h-10 text-ds-text-secondary/50"
+        fill="none"
+        stroke="currentColor"
+        viewBox="0 0 24 24"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"
+        ></path>
+      </svg>
+    </div>
+    <p class="text-lg font-semibold text-ds-text-primary">No data available</p>
+    <p class="text-sm text-ds-text-secondary/70 mt-1">
+      Add data to display chart
+    </p>
   </section>
   } @if (!loading && hasData) {
-  <section class="relative p-4 overflow-hidden">
+  <section class="relative p-6 overflow-hidden bg-ds-bg-primary">
     <svg
       [attr.viewBox]="'0 0 ' + viewBoxWidth + ' ' + viewBoxHeight"
       [attr.width]="'100%'"
@@ -35,18 +70,29 @@
       class="w-full h-full"
     >
       <defs>
+        <!-- Enhanced shadow filter -->
         <filter id="shadow" x="-50%" y="-50%" width="200%" height="200%">
-          <feGaussianBlur in="SourceAlpha" stdDeviation="3" />
-          <feOffset dx="0" dy="2" result="offsetblur" />
+          <feGaussianBlur in="SourceAlpha" stdDeviation="4" />
+          <feOffset dx="0" dy="3" result="offsetblur" />
           <feComponentTransfer>
-            <feFuncA type="linear" slope="0.2" />
+            <feFuncA type="linear" slope="0.3" />
           </feComponentTransfer>
           <feMerge>
             <feMergeNode />
             <feMergeNode in="SourceGraphic" />
           </feMerge>
         </filter>
+
+        <!-- Glow effect filter -->
+        <filter id="glow">
+          <feGaussianBlur stdDeviation="2" result="coloredBlur" />
+          <feMerge>
+            <feMergeNode in="coloredBlur" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
         @for (dataset of datasets; track $index) {
+        <!-- Enhanced gradient with multiple stops -->
         <linearGradient
           [attr.id]="'gradient-' + $index"
           x1="0%"
@@ -57,19 +103,24 @@
           <stop
             offset="0%"
             [attr.stop-color]="getColor($index, dataset.color)"
-            stop-opacity="0.8"
+            stop-opacity="0.9"
+          />
+          <stop
+            offset="50%"
+            [attr.stop-color]="getColor($index, dataset.color)"
+            stop-opacity="0.5"
           />
           <stop
             offset="100%"
             [attr.stop-color]="getColor($index, dataset.color)"
-            stop-opacity="0.1"
+            stop-opacity="0.05"
           />
         </linearGradient>
         }
       </defs>
 
       @if (showGrid && type !== 'pie' && type !== 'doughnut') {
-      <g>
+      <g class="grid-lines">
         @for (line of getGridLines(); track line.x1 + '-' + line.y1) {
         <line
           [attr.x1]="line.x1"
@@ -77,10 +128,11 @@
           [attr.x2]="line.x2"
           [attr.y2]="line.y2"
           [attr.stroke]="'var(--ds-border)'"
-          [attr.stroke-width]="0.5"
-          [attr.stroke-dasharray]="'2 4'"
-          [attr.opacity]="0.3"
+          [attr.stroke-width]="1"
+          [attr.stroke-dasharray]="'4 8'"
+          [attr.opacity]="0.5"
           data-type="grid"
+          class="grid-line"
         />
         }
       </g>
@@ -92,7 +144,7 @@
           <path
             [attr.d]="getLinePathData(dataset)"
             [attr.stroke]="getColor(datasetIndex, dataset.color || dataset.borderColor)"
-            [attr.stroke-width]="3"
+            [attr.stroke-width]="4"
             [attr.stroke-linecap]="'round'"
             [attr.stroke-linejoin]="'round'"
             [attr.fill]="'none'"
@@ -116,13 +168,13 @@
             *ngFor="let value of dataset.data; let valueIndex = index"
             [attr.cx]="getPointX(valueIndex)"
             [attr.cy]="getPointY(value)"
-            [attr.r]="5"
+            [attr.r]="6"
             [attr.fill]="getColor(datasetIndex, dataset.color || dataset.borderColor)"
-            [attr.stroke]="'white'"
-            [attr.stroke-width]="2.5"
+            [attr.stroke]="'var(--ds-bg-primary)'"
+            [attr.stroke-width]="3"
             data-type="line-point"
             class="transition-all duration-200 cursor-pointer line-point"
-            style="filter: drop-shadow(0px 2px 4px rgba(0, 0, 0, 0.1))"
+            style="filter: drop-shadow(0px 3px 6px rgba(0, 0, 0, 0.2))"
             (mouseenter)="showPointTooltipHandler($event, labels[valueIndex] || '', value, dataset.label)"
             (mouseleave)="hideTooltipHandler()"
           />
@@ -135,7 +187,7 @@
           [attr.d]="getAreaPathData(dataset)"
           [attr.fill]="'url(#gradient-' + i + ')'"
           [attr.stroke]="getColor(i, dataset.borderColor || dataset.color)"
-          [attr.stroke-width]="2.5"
+          [attr.stroke-width]="3"
           [attr.stroke-linecap]="'round'"
           [attr.stroke-linejoin]="'round'"
           data-type="area"
@@ -156,13 +208,13 @@
             *ngFor="let value of dataset.data; let valueIndex = index"
             [attr.cx]="getPointX(valueIndex)"
             [attr.cy]="getPointY(value)"
-            [attr.r]="4"
+            [attr.r]="5"
             [attr.fill]="getColor(datasetIndex, dataset.color || dataset.borderColor)"
-            [attr.stroke]="'white'"
-            [attr.stroke-width]="2"
+            [attr.stroke]="'var(--ds-bg-primary)'"
+            [attr.stroke-width]="2.5"
             data-type="area-point"
             class="transition-all duration-200 cursor-pointer"
-            style="filter: drop-shadow(0px 2px 4px rgba(0, 0, 0, 0.1))"
+            style="filter: drop-shadow(0px 3px 6px rgba(0, 0, 0, 0.2))"
             (mouseenter)="showTooltipHandler($event, labels[valueIndex] || '', value, dataset.label)"
             (mouseleave)="hideTooltipHandler()"
           />
@@ -189,12 +241,12 @@
               <stop
                 offset="0%"
                 [attr.stop-color]="getColor(datasetIndex, dataset.backgroundColor || dataset.color)"
-                stop-opacity="1"
+                stop-opacity="0.95"
               />
               <stop
                 offset="100%"
                 [attr.stop-color]="getColor(datasetIndex, dataset.backgroundColor || dataset.color)"
-                stop-opacity="0.7"
+                stop-opacity="0.8"
               />
             </linearGradient>
             <filter [attr.id]="'bar-hover-' + datasetIndex">
@@ -292,31 +344,31 @@
     @if (showTooltip && tooltipState.visible) {
     <aside
       data-testid="chart-tooltip"
-      class="fixed bg-ds-bg-elevated text-ds-text-primary px-6 py-4 rounded-xl shadow-2xl border-2 border-ds-border text-sm pointer-events-none backdrop-blur-md"
+      class="fixed bg-ds-bg-elevated text-ds-text-primary px-5 py-3 rounded-xl shadow-2xl border border-ds-border text-sm pointer-events-none backdrop-blur-xl"
       [style.left.px]="tooltipState.x"
       [style.top.px]="tooltipState.y"
       style="
         animation: tooltipFadeIn 0.2s ease-out;
         z-index: 9999;
-        min-width: 160px;
-        max-width: 240px;
+        min-width: 140px;
+        max-width: 220px;
       "
     >
-      <div class="flex flex-col gap-3" data-testid="tooltip-content">
+      <div class="flex flex-col gap-2" data-testid="tooltip-content">
         @if (tooltipState.datasetLabel) {
         <div
-          class="text-ds-text-primary font-bold text-base border-b border-ds-border pb-2"
+          class="text-ds-text-primary font-semibold text-sm border-b border-ds-border/50 pb-1.5"
           data-testid="dataset-label"
         >
           {{ tooltipState.datasetLabel }}
         </div>
         }
-        <div class="flex flex-col gap-1.5" data-testid="tooltip-value">
+        <div class="flex flex-col gap-1" data-testid="tooltip-value">
           <span
-            class="text-ds-text-secondary text-xs font-semibold uppercase tracking-wider"
+            class="text-ds-text-secondary text-xs font-medium uppercase tracking-wide"
             >{{ tooltipState.label }}</span
           >
-          <strong class="text-xl font-bold text-ds-text-primary"
+          <strong class="text-lg font-bold text-ds-text-primary"
             >{{ tooltipState.value }}</strong
           >
         </div>
@@ -328,20 +380,20 @@
   @if (showLegend) {
   <aside
     data-testid="chart-legend"
-    class="px-6 pb-5 pt-4 bg-ds-bg-primary border-t border-ds-border rounded-b-xl"
+    class="relative px-6 pb-5 pt-4 bg-ds-bg-primary border-t border-ds-border/30 rounded-b-2xl"
   >
-    <ul class="flex flex-wrap gap-4 text-sm">
+    <ul class="flex flex-wrap gap-5 text-sm">
       @for (item of getLegendItems(); track item.label) {
       <li
         data-testid="legend-item"
-        class="flex items-center gap-2.5 group cursor-pointer"
+        class="flex items-center gap-2.5 group cursor-pointer transition-all duration-200 hover:scale-105"
       >
         <span
-          class="w-3.5 h-3.5 rounded transition-transform duration-200 group-hover:scale-110 shadow-sm"
+          class="w-4 h-4 rounded-md transition-all duration-200 group-hover:scale-125 group-hover:shadow-lg shadow-md"
           [style.background-color]="item.color"
         ></span>
         <span
-          class="text-ds-text-secondary group-hover:text-ds-text-primary transition-colors duration-200 font-medium"
+          class="text-ds-text-secondary group-hover:text-ds-text-primary transition-colors duration-200 font-semibold text-sm"
           >{{ item.label }}</span
         >
       </li>
