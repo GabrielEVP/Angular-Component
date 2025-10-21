@@ -122,7 +122,7 @@ export class NumberFieldComponent implements ControlValueAccessor {
 
   get wrapperClasses(): string {
     const baseClasses =
-      'inline-flex items-center border rounded-md bg-ds-bg-primary overflow-hidden transition-all duration-200';
+      'inline-flex items-stretch bg-ds-bg-primary transition-all duration-200';
 
     const sizeClasses = {
       sm: 'text-xs h-8',
@@ -131,8 +131,8 @@ export class NumberFieldComponent implements ControlValueAccessor {
     };
 
     const stateClasses = this.hasError
-      ? 'border-ds-error focus-within:ring-2 focus-within:ring-ds-error'
-      : 'border-ds-border focus-within:ring-2 focus-within:ring-ds-primary';
+      ? 'focus-within:ring-2 focus-within:ring-ds-error'
+      : 'focus-within:ring-2 focus-within:ring-ds-primary';
 
     const disabledClasses = this.disabled
       ? 'opacity-50 cursor-not-allowed'
@@ -143,14 +143,14 @@ export class NumberFieldComponent implements ControlValueAccessor {
 
   get inputClasses(): string {
     const baseClasses =
-      'flex-1 min-w-0 border-0 bg-transparent text-ds-text-primary px-3 outline-none focus:outline-none appearance-none [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none';
+      'flex-1 min-w-0 border-y border-ds-border bg-transparent text-ds-text-primary px-3 outline-none focus:outline-none appearance-none [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none text-center';
 
     const disabledClasses = this.disabled ? 'cursor-not-allowed' : '';
 
     return `${baseClasses} ${disabledClasses}`.trim();
   }
 
-  get buttonClasses(): string {
-    return 'flex items-center justify-center w-8 h-full bg-ds-bg-secondary hover:bg-ds-hover text-ds-text-primary transition-colors disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-ds-bg-secondary';
+  get iconButtonClasses(): string {
+    return 'flex items-center justify-center';
   }
 }
