@@ -1,0 +1,352 @@
+<figure
+  [attr.role]="'img'"
+  [attr.aria-label]="effectiveAriaLabel"
+  class="relative w-full bg-ds-bg-primary rounded-xl border border-ds-border shadow-sm"
+  [style.max-height]="containerHeight"
+>
+  @if (title) {
+  <figcaption
+    class="text-lg font-semibold text-ds-text-primary px-6 pt-5 pb-3 border-b border-ds-border bg-ds-bg-secondary/30"
+  >
+    {{ title }}
+  </figcaption>
+  } @if (loading) {
+  <section
+    data-testid="chart-loading"
+    class="flex items-center justify-center p-8"
+  >
+    <article
+      class="animate-pulse w-full h-full bg-ds-bg-secondary rounded"
+    ></article>
+  </section>
+  } @if (!loading && !hasData) {
+  <section
+    data-testid="chart-empty"
+    class="flex items-center justify-center p-8 text-ds-text-secondary"
+  >
+    <p>No data available</p>
+  </section>
+  } @if (!loading && hasData) {
+  <section class="relative p-4 overflow-hidden">
+    <svg
+      [attr.viewBox]="'0 0 ' + viewBoxWidth + ' ' + viewBoxHeight"
+      [attr.width]="'100%'"
+      [attr.height]="'100%'"
+      class="w-full h-full"
+    >
+      <defs>
+        <filter id="shadow" x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur in="SourceAlpha" stdDeviation="3" />
+          <feOffset dx="0" dy="2" result="offsetblur" />
+          <feComponentTransfer>
+            <feFuncA type="linear" slope="0.2" />
+          </feComponentTransfer>
+          <feMerge>
+            <feMergeNode />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
+        @for (dataset of datasets; track $index) {
+        <linearGradient
+          [attr.id]="'gradient-' + $index"
+          x1="0%"
+          y1="0%"
+          x2="0%"
+          y2="100%"
+        >
+          <stop
+            offset="0%"
+            [attr.stop-color]="getColor($index, dataset.color)"
+            stop-opacity="0.8"
+          />
+          <stop
+            offset="100%"
+            [attr.stop-color]="getColor($index, dataset.color)"
+            stop-opacity="0.1"
+          />
+        </linearGradient>
+        }
+      </defs>
+
+      @if (showGrid && type !== 'pie' && type !== 'doughnut') {
+      <g>
+        @for (line of getGridLines(); track line.x1 + '-' + line.y1) {
+        <line
+          [attr.x1]="line.x1"
+          [attr.y1]="line.y1"
+          [attr.x2]="line.x2"
+          [attr.y2]="line.y2"
+          [attr.stroke]="'var(--ds-border)'"
+          [attr.stroke-width]="0.5"
+          [attr.stroke-dasharray]="'2 4'"
+          [attr.opacity]="0.3"
+          data-type="grid"
+        />
+        }
+      </g>
+      } @if (type === 'line') {
+      <g>
+        <ng-container
+          *ngFor="let dataset of datasets; let datasetIndex = index"
+        >
+          <path
+            [attr.d]="getLinePathData(dataset)"
+            [attr.stroke]="getColor(datasetIndex, dataset.color || dataset.borderColor)"
+            [attr.stroke-width]="3"
+            [attr.stroke-linecap]="'round'"
+            [attr.stroke-linejoin]="'round'"
+            [attr.fill]="'none'"
+            [attr.filter]="'url(#shadow)'"
+            data-type="line"
+            class="transition-all duration-200 cursor-pointer line-path"
+            style="animation: drawLine 1s ease-out forwards"
+            (mouseenter)="showLineTooltipHandler($event, dataset.label)"
+            (mouseleave)="hideTooltipHandler()"
+          />
+        </ng-container>
+        <circle
+          *ngFor="let dataset of datasets; let datasetIndex = index"
+          [attr.ng-repeat]="'value in dataset.data'"
+          [style.display]="'none'"
+        />
+        <ng-container
+          *ngFor="let dataset of datasets; let datasetIndex = index"
+        >
+          <circle
+            *ngFor="let value of dataset.data; let valueIndex = index"
+            [attr.cx]="getPointX(valueIndex)"
+            [attr.cy]="getPointY(value)"
+            [attr.r]="5"
+            [attr.fill]="getColor(datasetIndex, dataset.color || dataset.borderColor)"
+            [attr.stroke]="'white'"
+            [attr.stroke-width]="2.5"
+            data-type="line-point"
+            class="transition-all duration-200 cursor-pointer line-point"
+            style="filter: drop-shadow(0px 2px 4px rgba(0, 0, 0, 0.1))"
+            (mouseenter)="showPointTooltipHandler($event, labels[valueIndex] || '', value, dataset.label)"
+            (mouseleave)="hideTooltipHandler()"
+          />
+        </ng-container>
+      </g>
+      } @if (type === 'area') {
+      <g>
+        <path
+          *ngFor="let dataset of datasets; let i = index"
+          [attr.d]="getAreaPathData(dataset)"
+          [attr.fill]="'url(#gradient-' + i + ')'"
+          [attr.stroke]="getColor(i, dataset.borderColor || dataset.color)"
+          [attr.stroke-width]="2.5"
+          [attr.stroke-linecap]="'round'"
+          [attr.stroke-linejoin]="'round'"
+          data-type="area"
+          class="transition-all duration-300 cursor-pointer"
+          style="animation: drawArea 1s ease-out forwards"
+          (mouseenter)="showLineTooltipHandler($event, dataset.label)"
+          (mouseleave)="hideTooltipHandler()"
+        />
+        <circle
+          *ngFor="let dataset of datasets; let datasetIndex = index"
+          [attr.ng-repeat]="'value in dataset.data'"
+          [style.display]="'none'"
+        />
+        <ng-container
+          *ngFor="let dataset of datasets; let datasetIndex = index"
+        >
+          <circle
+            *ngFor="let value of dataset.data; let valueIndex = index"
+            [attr.cx]="getPointX(valueIndex)"
+            [attr.cy]="getPointY(value)"
+            [attr.r]="4"
+            [attr.fill]="getColor(datasetIndex, dataset.color || dataset.borderColor)"
+            [attr.stroke]="'white'"
+            [attr.stroke-width]="2"
+            data-type="area-point"
+            class="transition-all duration-200 cursor-pointer"
+            style="filter: drop-shadow(0px 2px 4px rgba(0, 0, 0, 0.1))"
+            (mouseenter)="showTooltipHandler($event, labels[valueIndex] || '', value, dataset.label)"
+            (mouseleave)="hideTooltipHandler()"
+          />
+        </ng-container>
+      </g>
+      } @if (type === 'bar') {
+      <g>
+        <rect
+          *ngFor="let dataset of datasets; let datasetIndex = index"
+          [attr.ng-repeat]="'value in dataset.data'"
+          [style.display]="'none'"
+        />
+        <ng-container
+          *ngFor="let dataset of datasets; let datasetIndex = index"
+        >
+          <defs>
+            <linearGradient
+              [attr.id]="'bar-gradient-' + datasetIndex"
+              x1="0%"
+              y1="0%"
+              x2="0%"
+              y2="100%"
+            >
+              <stop
+                offset="0%"
+                [attr.stop-color]="getColor(datasetIndex, dataset.backgroundColor || dataset.color)"
+                stop-opacity="1"
+              />
+              <stop
+                offset="100%"
+                [attr.stop-color]="getColor(datasetIndex, dataset.backgroundColor || dataset.color)"
+                stop-opacity="0.7"
+              />
+            </linearGradient>
+            <filter [attr.id]="'bar-hover-' + datasetIndex">
+              <feDropShadow
+                dx="0"
+                dy="4"
+                stdDeviation="6"
+                flood-opacity="0.25"
+              />
+            </filter>
+          </defs>
+          <rect
+            *ngFor="let value of dataset.data; let valueIndex = index"
+            [attr.x]="getBarX(valueIndex, datasetIndex)"
+            [attr.y]="getBarY(value)"
+            [attr.width]="getBarWidth()"
+            [attr.height]="getBarHeight(value)"
+            [attr.fill]="'url(#bar-gradient-' + datasetIndex + ')'"
+            [attr.rx]="4"
+            [attr.ry]="4"
+            data-type="bar"
+            class="transition-all duration-200 cursor-pointer bar-element"
+            style="
+              animation: growBar 0.8s ease-out forwards;
+              transform-origin: bottom;
+            "
+            (mouseenter)="showTooltipHandler($event, labels[valueIndex] || '', value, dataset.label)"
+            (mouseleave)="hideTooltipHandler()"
+          />
+        </ng-container>
+      </g>
+      } @if (type === 'pie') {
+      <g>
+        <filter id="pie-shadow">
+          <feDropShadow dx="0" dy="2" stdDeviation="4" flood-opacity="0.15" />
+        </filter>
+        <filter id="pie-hover-shadow">
+          <feDropShadow dx="0" dy="4" stdDeviation="8" flood-opacity="0.3" />
+        </filter>
+        <path
+          *ngFor="let dataPoint of data; let i = index"
+          [attr.d]="getPieSlicePath(dataPoint, i)"
+          [attr.fill]="getColor(i, dataPoint.color)"
+          [attr.filter]="'url(#pie-shadow)'"
+          data-type="pie-slice"
+          class="transition-all duration-300 cursor-pointer pie-slice"
+          style="
+            animation: fadeIn 0.6s ease-out forwards;
+            transform-origin: center;
+          "
+          [style.animation-delay]="i * 0.1 + 's'"
+          (mouseenter)="showTooltipHandler($event, dataPoint.label, dataPoint.value)"
+          (mouseleave)="hideTooltipHandler()"
+        />
+      </g>
+      } @if (type === 'doughnut') {
+      <g>
+        <filter id="doughnut-shadow">
+          <feDropShadow dx="0" dy="2" stdDeviation="4" flood-opacity="0.15" />
+        </filter>
+        <filter id="doughnut-hover-shadow">
+          <feDropShadow dx="0" dy="4" stdDeviation="8" flood-opacity="0.3" />
+        </filter>
+        <filter id="doughnut-center-shadow">
+          <feDropShadow dx="0" dy="0" stdDeviation="2" flood-opacity="0.1" />
+        </filter>
+        <g class="doughnut-slices">
+          @for (dataPoint of data; track dataPoint.label + '-' + $index) {
+          <path
+            [attr.d]="getDoughnutSlicePath(dataPoint, $index)"
+            [attr.fill]="getColor($index, dataPoint.color)"
+            [attr.filter]="'url(#doughnut-shadow)'"
+            data-type="doughnut-slice"
+            class="transition-all duration-300 cursor-pointer doughnut-slice"
+            style="animation: fadeIn 0.6s ease-out forwards"
+            [style.animation-delay]="$index * 0.1 + 's'"
+            (mouseenter)="showTooltipHandler($event, dataPoint.label, dataPoint.value)"
+            (mouseleave)="hideTooltipHandler()"
+          />
+          }
+        </g>
+        <circle
+          [attr.cx]="viewBoxWidth / 2"
+          [attr.cy]="viewBoxHeight / 2"
+          [attr.r]="getDoughnutInnerRadius() - 1"
+          [attr.fill]="'var(--ds-bg-primary)'"
+          [attr.filter]="'url(#doughnut-center-shadow)'"
+          data-type="doughnut-center"
+          style="pointer-events: none"
+        />
+      </g>
+      }
+    </svg>
+
+    @if (showTooltip && tooltipState.visible) {
+    <aside
+      data-testid="chart-tooltip"
+      class="fixed bg-ds-bg-elevated text-ds-text-primary px-6 py-4 rounded-xl shadow-2xl border-2 border-ds-border text-sm pointer-events-none backdrop-blur-md"
+      [style.left.px]="tooltipState.x"
+      [style.top.px]="tooltipState.y"
+      style="
+        animation: tooltipFadeIn 0.2s ease-out;
+        z-index: 9999;
+        min-width: 160px;
+        max-width: 240px;
+      "
+    >
+      <div class="flex flex-col gap-3" data-testid="tooltip-content">
+        @if (tooltipState.datasetLabel) {
+        <div
+          class="text-ds-text-primary font-bold text-base border-b border-ds-border pb-2"
+          data-testid="dataset-label"
+        >
+          {{ tooltipState.datasetLabel }}
+        </div>
+        }
+        <div class="flex flex-col gap-1.5" data-testid="tooltip-value">
+          <span
+            class="text-ds-text-secondary text-xs font-semibold uppercase tracking-wider"
+            >{{ tooltipState.label }}</span
+          >
+          <strong class="text-xl font-bold text-ds-text-primary"
+            >{{ tooltipState.value }}</strong
+          >
+        </div>
+      </div>
+    </aside>
+    }
+  </section>
+
+  @if (showLegend) {
+  <aside
+    data-testid="chart-legend"
+    class="px-6 pb-5 pt-4 bg-ds-bg-primary border-t border-ds-border rounded-b-xl"
+  >
+    <ul class="flex flex-wrap gap-4 text-sm">
+      @for (item of getLegendItems(); track item.label) {
+      <li
+        data-testid="legend-item"
+        class="flex items-center gap-2.5 group cursor-pointer"
+      >
+        <span
+          class="w-3.5 h-3.5 rounded transition-transform duration-200 group-hover:scale-110 shadow-sm"
+          [style.background-color]="item.color"
+        ></span>
+        <span
+          class="text-ds-text-secondary group-hover:text-ds-text-primary transition-colors duration-200 font-medium"
+          >{{ item.label }}</span
+        >
+      </li>
+      }
+    </ul>
+  </aside>
+  } }
+</figure>

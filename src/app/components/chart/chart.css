@@ -1,0 +1,183 @@
+@keyframes drawLine {
+  from {
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 1000;
+  }
+  to {
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes drawArea {
+  from {
+    opacity: 0;
+    transform: scaleY(0);
+  }
+  to {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+}
+
+@keyframes growBar {
+  from {
+    transform: scaleY(0);
+    opacity: 0;
+  }
+  to {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes tooltipFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(5px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+circle[data-type='line-point'],
+circle[data-type='area-point'] {
+  transition:
+    r 0.2s ease-in-out,
+    filter 0.2s ease-in-out;
+  cursor: pointer;
+}
+
+circle[data-type='line-point']:hover,
+circle[data-type='area-point']:hover {
+  r: 9;
+  filter: drop-shadow(0px 5px 12px rgba(0, 0, 0, 0.35)) brightness(1.1);
+}
+
+circle[data-type='line-point']:active,
+circle[data-type='area-point']:active {
+  r: 7;
+}
+
+.bar-element {
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+}
+
+.bar-element:hover {
+  opacity: 0.95;
+  filter: drop-shadow(0px 8px 16px rgba(0, 0, 0, 0.3)) brightness(1.05);
+  transform: translateY(-3px);
+}
+
+.bar-element:active {
+  transform: translateY(-1px);
+  transition: all 0.1s ease-in-out;
+}
+
+.pie-slice {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+}
+
+.pie-slice:hover {
+  opacity: 0.95;
+  filter: url(#pie-hover-shadow) brightness(1.1);
+  transform: scale(1.08);
+  transform-origin: center;
+}
+
+.pie-slice:active {
+  transform: scale(1.06);
+  transition: all 0.1s ease-in-out;
+}
+
+.doughnut-slice {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+}
+
+.doughnut-slice:hover {
+  filter: url(#doughnut-hover-shadow) brightness(1.15);
+  opacity: 1;
+}
+
+.doughnut-slice:active {
+  opacity: 0.9;
+  transition: all 0.1s ease-in-out;
+}
+
+path[data-type='line'] {
+  transition: all 0.2s ease-in-out;
+}
+
+path[data-type='line']:hover {
+  stroke-width: 4.5;
+  filter: drop-shadow(0px 4px 8px rgba(0, 0, 0, 0.25));
+}
+
+path[data-type='area'] {
+  transition: all 0.2s ease-in-out;
+}
+
+path[data-type='area']:hover {
+  opacity: 0.9;
+  filter: drop-shadow(0px 2px 6px rgba(0, 0, 0, 0.15));
+}
+
+/* Grid lines subtle hover effect */
+line[data-type='grid']:hover {
+  opacity: 0.6;
+  stroke-width: 1;
+}
+
+/* Legend items hover effects */
+[data-testid='legend-item']:hover span:first-child {
+  transform: scale(1.15);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+[data-testid='legend-item']:hover span:last-child {
+  color: var(--ds-text-primary);
+  font-weight: 600;
+}
+
+/* Doughnut center circle - always visible and on top */
+circle[data-type='doughnut-center'] {
+  pointer-events: none;
+  fill: var(--ds-bg-primary);
+}
+
+/* Ensure slices don't overlap center on hover */
+.doughnut-slices {
+  isolation: isolate;
+}
+
+/* Tooltip con z-index alto para estar siempre visible */
+[data-testid='chart-tooltip'] {
+  z-index: 100;
+  white-space: nowrap;
+}
