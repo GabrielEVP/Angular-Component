@@ -391,40 +391,33 @@
 @if (showTooltip && tooltipState.visible) {
 <aside
   data-testid="chart-tooltip"
-  class="fixed px-5 py-4 rounded-xl text-sm pointer-events-none"
+  class="fixed rounded-xl text-sm pointer-events-none backdrop-blur-md bg-ds-bg-elevated border-2 border-ds-border shadow-2xl"
   [style.left.px]="tooltipState.x"
   [style.top.px]="tooltipState.y"
   style="
-    background: #1f2937;
-    color: #ffffff;
-    border: 2px solid #374151;
     animation: tooltipFadeIn 0.2s ease-out;
     z-index: 999999;
-    min-width: 160px;
-    max-width: 240px;
+    min-width: 180px;
+    max-width: 260px;
     position: fixed;
-    box-shadow:
-      0 20px 25px -5px rgba(0, 0, 0, 0.5),
-      0 10px 10px -5px rgba(0, 0, 0, 0.3);
+    padding: 1rem 1.25rem;
   "
 >
-  <div class="flex flex-col gap-2.5" data-testid="tooltip-content">
+  <div class="flex flex-col gap-3" data-testid="tooltip-content">
     @if (tooltipState.datasetLabel) {
     <div
-      class="font-bold text-base pb-2"
+      class="font-bold text-base pb-2.5 border-b-2 border-ds-border text-ds-text-primary"
       data-testid="dataset-label"
-      style="color: #ffffff; border-bottom: 2px solid rgba(255, 255, 255, 0.2)"
     >
       {{ tooltipState.datasetLabel }}
     </div>
     }
-    <div class="flex flex-col gap-1.5" data-testid="tooltip-value">
+    <div class="flex flex-col gap-2" data-testid="tooltip-value">
       <span
-        class="text-xs font-semibold uppercase tracking-wider"
-        style="color: #9ca3af"
+        class="text-xs font-semibold uppercase tracking-wider text-ds-text-secondary"
         >{{ tooltipState.label }}</span
       >
-      <strong class="text-2xl font-bold tracking-tight" style="color: #ffffff"
+      <strong class="text-3xl font-bold tracking-tight text-ds-text-primary"
         >{{ tooltipState.value }}</strong
       >
     </div>
