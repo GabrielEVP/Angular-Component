@@ -395,12 +395,12 @@
   [style.left.px]="tooltipState.x"
   [style.top.px]="tooltipState.y"
   style="
-    animation: tooltipFadeIn 0.2s ease-out;
+    animation: tooltipFadeIn 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
     z-index: 999999;
     min-width: 180px;
     max-width: 260px;
     position: fixed;
-    padding: 1rem 1.25rem;
+    padding: 1.25rem 1.5rem;
   "
 >
   <div class="flex flex-col gap-3" data-testid="tooltip-content">
@@ -408,16 +408,24 @@
     <div
       class="font-bold text-base pb-2.5 border-b-2 border-ds-border text-ds-text-primary"
       data-testid="dataset-label"
+      style="letter-spacing: -0.02em"
     >
       {{ tooltipState.datasetLabel }}
     </div>
     }
     <div class="flex flex-col gap-2" data-testid="tooltip-value">
       <span
-        class="text-xs font-semibold uppercase tracking-wider text-ds-text-secondary"
+        class="text-xs font-bold uppercase tracking-widest text-ds-text-secondary"
+        style="opacity: 0.8"
         >{{ tooltipState.label }}</span
       >
-      <strong class="text-3xl font-bold tracking-tight text-ds-text-primary"
+      <strong
+        class="text-3xl font-extrabold tracking-tight text-ds-text-primary"
+        style="
+          letter-spacing: -0.03em;
+          line-height: 1;
+          font-variant-numeric: tabular-nums;
+        "
         >{{ tooltipState.value }}</strong
       >
     </div>
