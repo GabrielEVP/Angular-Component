@@ -5,7 +5,7 @@
 >
   @if (loading) {
   <svg
-    class="animate-spin -ml-1 mr-2 h-4 w-4"
+    class="animate-spin -ml-1 mr-2 h-4 w-4 relative z-10"
     xmlns="http://www.w3.org/2000/svg"
     fill="none"
     viewBox="0 0 24 24"
@@ -25,5 +25,5 @@
     ></path>
   </svg>
   }
-  <span>{{ text }}</span>
+  <span class="relative z-10">{{ text }}</span>
 </button>

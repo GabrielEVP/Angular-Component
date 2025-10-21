@@ -1,5 +1,6 @@
 import { Component, Input, Output, EventEmitter } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { ButtonComponent } from '../button/button';
 
 export interface NavigationMenuItem {
   label: string;
@@ -14,7 +15,7 @@ export type NavigationMenuOrientation = 'horizontal' | 'vertical';
 @Component({
   selector: 'cashly-navigation-menu',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, ButtonComponent],
   templateUrl: './navigation-menu.html',
 })
 export class NavigationMenuComponent {
@@ -71,15 +72,21 @@ export class NavigationMenuComponent {
 
   getItemClasses(item: NavigationMenuItem): string {
     const base =
-      'relative flex items-center gap-2 px-4 py-2 rounded-lg transition-colors text-ds-text-primary';
+      'relative flex items-center gap-2 px-4 py-2 rounded-lg transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-ds-focus';
+
     const selected = this.isSelected(item.value)
-      ? 'bg-ds-primary text-white'
+      ? 'bg-ds-primary text-ds-primary-text font-semibold'
       : '';
+
     const hover =
-      !item.disabled && !this.isSelected(item.value) ? 'hover:bg-ds-hover' : '';
+      !item.disabled && !this.isSelected(item.value)
+        ? 'text-ds-text-primary hover:bg-ds-hover active:scale-[0.98]'
+        : '';
+
     const disabled = item.disabled
-      ? 'opacity-50 cursor-not-allowed'
+      ? 'opacity-50 cursor-not-allowed text-ds-text-primary'
       : 'cursor-pointer';
-    return `${base} ${selected} ${hover} ${disabled}`;
+
+    return `${base} ${selected} ${hover} ${disabled}`.trim();
   }
 }

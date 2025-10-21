@@ -60,7 +60,7 @@ export const Default: Story = {
       >
         <button
           type="button"
-          [class]="group.isSelected('left') ? 'bg-ds-primary text-white' : 'bg-transparent text-ds-text-primary'"
+          [class]="group.isSelected('left') ? 'bg-ds-primary text-ds-primary-text' : 'bg-transparent text-ds-text-primary'"
           class="px-3 py-2 rounded hover:bg-ds-hover transition-colors"
           (click)="group.toggle('left')"
         >
@@ -68,7 +68,7 @@ export const Default: Story = {
         </button>
         <button
           type="button"
-          [class]="group.isSelected('center') ? 'bg-ds-primary text-white' : 'bg-transparent text-ds-text-primary'"
+          [class]="group.isSelected('center') ? 'bg-ds-primary text-ds-primary-text' : 'bg-transparent text-ds-text-primary'"
           class="px-3 py-2 rounded hover:bg-ds-hover transition-colors"
           (click)="group.toggle('center')"
         >
@@ -76,7 +76,7 @@ export const Default: Story = {
         </button>
         <button
           type="button"
-          [class]="group.isSelected('right') ? 'bg-ds-primary text-white' : 'bg-transparent text-ds-text-primary'"
+          [class]="group.isSelected('right') ? 'bg-ds-primary text-ds-primary-text' : 'bg-transparent text-ds-text-primary'"
           class="px-3 py-2 rounded hover:bg-ds-hover transition-colors"
           (click)="group.toggle('right')"
         >
@@ -112,7 +112,7 @@ export const Multiple: Story = {
       >
         <button
           type="button"
-          [class]="group.isSelected('bold') ? 'bg-ds-primary text-white' : 'bg-transparent text-ds-text-primary'"
+          [class]="group.isSelected('bold') ? 'bg-ds-primary text-ds-primary-text' : 'bg-transparent text-ds-text-primary'"
           class="px-3 py-2 rounded hover:bg-ds-hover transition-colors font-bold"
           (click)="group.toggle('bold')"
         >
@@ -120,7 +120,7 @@ export const Multiple: Story = {
         </button>
         <button
           type="button"
-          [class]="group.isSelected('italic') ? 'bg-ds-primary text-white' : 'bg-transparent text-ds-text-primary'"
+          [class]="group.isSelected('italic') ? 'bg-ds-primary text-ds-primary-text' : 'bg-transparent text-ds-text-primary'"
           class="px-3 py-2 rounded hover:bg-ds-hover transition-colors italic"
           (click)="group.toggle('italic')"
         >
@@ -128,7 +128,7 @@ export const Multiple: Story = {
         </button>
         <button
           type="button"
-          [class]="group.isSelected('underline') ? 'bg-ds-primary text-white' : 'bg-transparent text-ds-text-primary'"
+          [class]="group.isSelected('underline') ? 'bg-ds-primary text-ds-primary-text' : 'bg-transparent text-ds-text-primary'"
           class="px-3 py-2 rounded hover:bg-ds-hover transition-colors underline"
           (click)="group.toggle('underline')"
         >
@@ -160,7 +160,7 @@ export const WithIcons: Story = {
       >
         <button
           type="button"
-          [class]="group.isSelected('list') ? 'bg-ds-primary text-white' : 'bg-transparent text-ds-text-primary'"
+          [class]="group.isSelected('list') ? 'bg-ds-primary text-ds-primary-text' : 'bg-transparent text-ds-text-primary'"
           class="p-2 rounded hover:bg-ds-hover transition-colors"
           (click)="group.toggle('list')"
         >
@@ -175,7 +175,7 @@ export const WithIcons: Story = {
         </button>
         <button
           type="button"
-          [class]="group.isSelected('grid') ? 'bg-ds-primary text-white' : 'bg-transparent text-ds-text-primary'"
+          [class]="group.isSelected('grid') ? 'bg-ds-primary text-ds-primary-text' : 'bg-transparent text-ds-text-primary'"
           class="p-2 rounded hover:bg-ds-hover transition-colors"
           (click)="group.toggle('grid')"
         >
@@ -233,7 +233,7 @@ export const DarkMode: Story = {
           >
             <button
               type="button"
-              [class]="group.isSelected('left') ? 'bg-ds-primary text-white' : 'bg-transparent text-ds-text-primary'"
+              [class]="group.isSelected('left') ? 'bg-ds-primary text-ds-primary-text' : 'bg-transparent text-ds-text-primary'"
               class="px-3 py-2 rounded hover:bg-ds-hover transition-colors"
               (click)="group.toggle('left')"
             >
@@ -241,7 +241,7 @@ export const DarkMode: Story = {
             </button>
             <button
               type="button"
-              [class]="group.isSelected('center') ? 'bg-ds-primary text-white' : 'bg-transparent text-ds-text-primary'"
+              [class]="group.isSelected('center') ? 'bg-ds-primary text-ds-primary-text' : 'bg-transparent text-ds-text-primary'"
               class="px-3 py-2 rounded hover:bg-ds-hover transition-colors"
               (click)="group.toggle('center')"
             >
@@ -249,7 +249,7 @@ export const DarkMode: Story = {
             </button>
             <button
               type="button"
-              [class]="group.isSelected('right') ? 'bg-ds-primary text-white' : 'bg-transparent text-ds-text-primary'"
+              [class]="group.isSelected('right') ? 'bg-ds-primary text-ds-primary-text' : 'bg-transparent text-ds-text-primary'"
               class="px-3 py-2 rounded hover:bg-ds-hover transition-colors"
               (click)="group.toggle('right')"
             >

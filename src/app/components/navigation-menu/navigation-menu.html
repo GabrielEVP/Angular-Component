@@ -12,11 +12,12 @@
       (mouseleave)="orientation === 'horizontal' && closeSubmenu()"
     >
       @if (item.icon) {
-      <span>{{ item.icon }}</span>
+      <span class="relative z-10">{{ item.icon }}</span>
       }
-      <span>{{ item.label }}</span>
+      <span class="relative z-10">{{ item.label }}</span>
       @if (hasChildren(item)) {
       <svg
+        class="ml-auto relative z-10"
         xmlns="http://www.w3.org/2000/svg"
         width="16"
         height="16"
@@ -24,7 +25,6 @@
         fill="none"
         stroke="currentColor"
         stroke-width="2"
-        class="ml-auto"
       >
         <polyline
           [attr.points]="orientation === 'horizontal' ? '6 9 12 15 18 9' : '9 6 15 12 9 18'"
@@ -52,9 +52,9 @@
         (click)="selectItem(child)"
       >
         @if (child.icon) {
-        <span>{{ child.icon }}</span>
+        <span class="relative z-10">{{ child.icon }}</span>
         }
-        <span>{{ child.label }}</span>
+        <span class="relative z-10">{{ child.label }}</span>
       </button>
       }
     </div>

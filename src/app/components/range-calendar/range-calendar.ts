@@ -138,29 +138,38 @@ export class RangeCalendarComponent {
 
   getDayClasses(date: Date): string {
     const baseClasses =
-      'w-10 h-10 flex items-center justify-center rounded-md text-sm transition-colors';
+      'w-10 h-10 flex items-center justify-center rounded-md text-sm transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-ds-focus relative';
     const classes = [baseClasses];
 
     if (!this.isCurrentMonth(date)) {
       classes.push('text-ds-text-tertiary');
-    } else {
-      classes.push('text-ds-text-primary');
     }
 
     if (this.isDisabled(date)) {
       classes.push('opacity-50 cursor-not-allowed');
-    } else {
-      classes.push('cursor-pointer hover:bg-ds-hover');
-    }
-
-    if (this.isToday(date)) {
-      classes.push('font-semibold');
+      return classes.join(' ');
     }
 
     if (this.isStartDate(date) || this.isEndDate(date)) {
-      classes.push('bg-ds-primary text-white hover:bg-ds-primary');
+      classes.push(
+        'bg-ds-primary text-ds-primary-text font-semibold hover:opacity-90 cursor-pointer active:scale-95'
+      );
     } else if (this.isInRange(date)) {
-      classes.push('bg-ds-primary/20');
+      classes.push(
+        'bg-ds-primary/20 hover:bg-ds-primary/30 text-ds-text-primary cursor-pointer active:scale-95'
+      );
+    } else {
+      classes.push(
+        'text-ds-text-primary cursor-pointer hover:bg-ds-hover active:scale-95'
+      );
+    }
+
+    if (
+      this.isToday(date) &&
+      !this.isStartDate(date) &&
+      !this.isEndDate(date)
+    ) {
+      classes.push('font-semibold ring-2 ring-ds-primary ring-inset');
     }
 
     return classes.join(' ');

@@ -52,14 +52,14 @@ export class SonnerComponent implements OnInit, OnDestroy {
     const baseClasses =
       'relative pointer-events-auto rounded-lg shadow-lg p-4 flex items-start gap-3 border border-white/20 dark:border-black/20 transition-all duration-300 ease-out animate-slide-in-right backdrop-blur-sm';
 
-    const typeClasses = {
-      success: 'bg-ds-success text-white',
-      error: 'bg-ds-error text-white',
-      warning: 'bg-ds-warning text-white',
-      info: 'bg-ds-info text-white',
+    const variantClasses = {
+      success: 'bg-ds-success text-ds-primary-text',
+      error: 'bg-ds-error text-ds-primary-text',
+      warning: 'bg-ds-warning text-ds-primary-text',
+      info: 'bg-ds-info text-ds-primary-text',
     };
 
-    return `${baseClasses} ${typeClasses[type as keyof typeof typeClasses] || typeClasses.info}`;
+    return `${baseClasses} ${variantClasses[type as keyof typeof variantClasses] || variantClasses.info}`;
   }
 
   getIcon(type: string): string {

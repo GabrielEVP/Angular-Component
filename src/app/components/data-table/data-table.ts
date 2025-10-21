@@ -3,6 +3,9 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { CheckboxComponent } from '../checkbox/checkbox';
 import { ButtonComponent } from '../button/button';
+import { PaginationComponent } from '../pagination/pagination';
+import { NoDataComponent } from '../no-data/no-data';
+import { InputComponent } from '../input/input';
 
 export interface DataTableColumn<T> {
   key: keyof T;
@@ -19,7 +22,15 @@ export interface DataTableSort {
 @Component({
   selector: 'cashly-data-table',
   standalone: true,
-  imports: [CommonModule, FormsModule, CheckboxComponent, ButtonComponent],
+  imports: [
+    CommonModule,
+    FormsModule,
+    CheckboxComponent,
+    ButtonComponent,
+    PaginationComponent,
+    NoDataComponent,
+    InputComponent,
+  ],
   templateUrl: './data-table.html',
 })
 export class DataTableComponent<T extends Record<string, unknown>> {

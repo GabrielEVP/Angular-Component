@@ -33,9 +33,9 @@ export class ButtonComponent {
 
     const variantClasses = {
       primary:
-        'bg-ds-primary text-ds-primary-text border-0 shadow-sm hover:shadow-md hover:bg-ds-primary/90 before:absolute before:inset-0 before:bg-white/10 dark:before:bg-black/10 before:opacity-0 hover:before:opacity-100 before:transition-opacity before:duration-200',
+        'bg-ds-primary text-ds-primary-text border-0 shadow-sm hover:shadow-md hover:bg-ds-primary/90 active:bg-ds-primary/80 dark:active:bg-ds-primary/70 before:absolute before:inset-0 before:bg-gradient-to-br before:from-white/10 before:to-transparent dark:before:from-white/5 before:opacity-0 hover:before:opacity-100 before:transition-opacity before:duration-200 before:pointer-events-none',
       secondary:
-        'bg-transparent text-ds-text-primary border border-ds-border hover:bg-ds-bg-secondary hover:border-ds-border-hover before:absolute before:inset-0 before:bg-ds-hover before:opacity-0 hover:before:opacity-100 before:transition-opacity before:duration-200',
+        'bg-transparent text-ds-text-primary border border-ds-border hover:bg-ds-bg-secondary hover:border-ds-border-hover active:bg-ds-bg-tertiary dark:active:bg-ds-bg-tertiary before:absolute before:inset-0 before:bg-ds-hover before:opacity-0 hover:before:opacity-100 before:transition-opacity before:duration-200 before:pointer-events-none',
     };
 
     const disabledClasses =

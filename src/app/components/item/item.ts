@@ -24,20 +24,21 @@ export class ItemComponent {
 
   get itemClasses(): string {
     const baseClasses =
-      'px-3 py-2 rounded-md transition-colors cursor-pointer text-ds-text-primary';
+      'px-3 py-2 rounded-md transition-all duration-200 cursor-pointer focus:outline-none focus:ring-2 focus:ring-ds-focus relative overflow-hidden';
 
     if (this.disabled) {
-      return `${baseClasses} opacity-50 cursor-not-allowed`;
+      return `${baseClasses} opacity-50 cursor-not-allowed text-ds-text-primary`;
     }
 
     if (this.active) {
-      return `${baseClasses} bg-ds-primary text-white`;
+      return `${baseClasses} bg-ds-primary text-ds-primary-text font-semibold`;
     }
 
     const variantClasses = {
-      default: 'hover:bg-ds-hover',
-      primary: 'bg-ds-primary text-white hover:opacity-90',
-      ghost: 'hover:bg-ds-hover',
+      default: 'text-ds-text-primary hover:bg-ds-hover active:scale-[0.98]',
+      primary:
+        'bg-ds-primary text-ds-primary-text font-semibold hover:opacity-90 active:scale-[0.98]',
+      ghost: 'text-ds-text-primary hover:bg-ds-hover active:scale-[0.98]',
     }[this.variant];
 
     return `${baseClasses} ${variantClasses}`;

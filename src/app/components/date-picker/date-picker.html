@@ -18,6 +18,7 @@
       (click)="toggleCalendar()"
     >
       <svg
+        class="relative z-10"
         xmlns="http://www.w3.org/2000/svg"
         width="20"
         height="20"
@@ -40,46 +41,54 @@
   <div
     class="absolute z-50 mt-2 bg-ds-bg-elevated border border-ds-border rounded-lg shadow-lg p-4"
   >
-    <div class="flex items-center justify-between mb-4">
-      <button
-        type="button"
-        class="p-1 hover:bg-ds-hover rounded transition-colors"
-        (click)="previousMonth()"
-      >
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width="20"
-          height="20"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
+    <div class="flex items-center justify-between mb-4 gap-2">
+      <div class="flex-shrink-0">
+        <button
+          type="button"
+          class="p-1.5 hover:bg-ds-hover rounded-md transition-colors focus:outline-none focus:ring-2 focus:ring-ds-focus active:scale-95"
+          (click)="previousMonth()"
+          aria-label="Previous month"
         >
-          <polyline points="15 18 9 12 15 6"></polyline>
-        </svg>
-      </button>
+          <svg
+            class="text-ds-text-primary"
+            xmlns="http://www.w3.org/2000/svg"
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+      </div>
 
-      <div class="font-semibold text-ds-text-primary">
+      <div class="font-semibold text-ds-text-primary flex-1 text-center">
         {{ currentMonth | date: 'MMMM yyyy' }}
       </div>
 
-      <button
-        type="button"
-        class="p-1 hover:bg-ds-hover rounded transition-colors"
-        (click)="nextMonth()"
-      >
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width="20"
-          height="20"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
+      <div class="flex-shrink-0">
+        <button
+          type="button"
+          class="p-1.5 hover:bg-ds-hover rounded-md transition-colors focus:outline-none focus:ring-2 focus:ring-ds-focus active:scale-95"
+          (click)="nextMonth()"
+          aria-label="Next month"
         >
-          <polyline points="9 18 15 12 9 6"></polyline>
-        </svg>
-      </button>
+          <svg
+            class="text-ds-text-primary"
+            xmlns="http://www.w3.org/2000/svg"
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+      </div>
     </div>
 
     <div class="grid grid-cols-7 gap-1 mb-2">
@@ -125,16 +134,17 @@
       <button
         type="button"
         [disabled]="isDateDisabled(day)"
-        [class.bg-ds-primary]="isSelected(day)"
-        [class.text-white]="isSelected(day)"
-        [class.ring-2]="isToday(day) && !isSelected(day)"
-        [class.ring-ds-primary]="isToday(day) && !isSelected(day)"
-        [class.text-ds-text-tertiary]="!isCurrentMonth(day)"
-        [class.opacity-50]="isDateDisabled(day)"
-        class="h-8 w-8 text-sm rounded hover:bg-ds-hover text-ds-text-primary transition-colors disabled:cursor-not-allowed disabled:hover:bg-transparent"
+        [ngClass]="{
+          'bg-ds-primary text-ds-primary-text font-semibold hover:opacity-90': isSelected(day),
+          'ring-2 ring-ds-primary ring-inset': isToday(day) && !isSelected(day),
+          'text-ds-text-tertiary': !isCurrentMonth(day),
+          'opacity-50': isDateDisabled(day),
+          'text-ds-text-primary hover:bg-ds-hover': !isSelected(day) && isCurrentMonth(day)
+        }"
+        class="h-8 w-8 text-sm rounded transition-colors disabled:cursor-not-allowed disabled:hover:bg-transparent focus:outline-none focus:ring-2 focus:ring-ds-focus active:scale-95"
         (click)="selectDate(day)"
       >
-        {{ day.getDate() }}
+        <span class="relative z-10">{{ day.getDate() }}</span>
       </button>
       }
     </div>

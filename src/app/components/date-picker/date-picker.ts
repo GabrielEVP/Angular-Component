@@ -8,13 +8,14 @@ import {
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
+import { ButtonComponent } from '../button/button';
 
 export type DatePickerSize = 'sm' | 'md' | 'lg';
 
 @Component({
   selector: 'cashly-date-picker',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, ButtonComponent],
   templateUrl: './date-picker.html',
   providers: [
     {

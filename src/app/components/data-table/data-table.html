@@ -1,11 +1,11 @@
 <div class="space-y-4">
   <div class="flex items-center justify-between gap-4">
-    <input
+    <cashly-input
       type="text"
       [(ngModel)]="filterTerm"
       placeholder="Search..."
-      class="px-3 py-2 border border-ds-border rounded-lg bg-ds-bg-primary text-ds-text-primary focus:outline-none focus:ring-2 focus:ring-ds-focus"
-    />
+      size="md"
+    ></cashly-input>
     @if (pagination) {
     <div class="text-sm text-ds-text-secondary">
       {{ (currentPage - 1) * pageSize + 1 }} - {{ Math.min(currentPage *
@@ -98,11 +98,13 @@
         <tr>
           <td
             [attr.colspan]="columns.length + (selectable ? 1 : 0)"
-            class="px-4 py-8"
+            class="p-0"
           >
-            <div class="text-center text-ds-text-secondary">
-              {{ emptyMessage }}
-            </div>
+            <cashly-no-data
+              [title]="emptyMessage"
+              description=""
+              size="sm"
+            ></cashly-no-data>
           </td>
         </tr>
         } @else { @for (row of paginatedData; track row; let idx = $index) {
@@ -132,36 +134,14 @@
   </div>
 
   @if (pagination && totalPages > 1) {
-  <div class="flex items-center justify-between">
-    <cashly-button
-      text="Previous"
-      variant="secondary"
-      size="sm"
-      [disabled]="currentPage === 1"
-      (click)="previousPage()"
-    ></cashly-button>
-
-    <div class="flex items-center gap-2">
-      @for (page of [].constructor(totalPages); track $index; let i = $index) {
-      <button
-        type="button"
-        [class.bg-ds-primary]="currentPage === i + 1"
-        [class.text-white]="currentPage === i + 1"
-        class="px-3 py-1 border border-ds-border rounded-lg bg-ds-bg-primary text-ds-text-primary hover:bg-ds-hover transition-colors"
-        (click)="goToPage(i + 1)"
-      >
-        {{ i + 1 }}
-      </button>
-      }
-    </div>
-
-    <cashly-button
-      text="Next"
-      variant="secondary"
-      size="sm"
-      [disabled]="currentPage === totalPages"
-      (click)="nextPage()"
-    ></cashly-button>
+  <div class="flex items-center justify-center">
+    <cashly-pagination
+      [currentPage]="currentPage"
+      [totalPages]="totalPages"
+      size="md"
+      [showTotal]="false"
+      (pageChange)="goToPage($event)"
+    ></cashly-pagination>
   </div>
   }
 </div>

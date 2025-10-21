@@ -102,9 +102,10 @@ export class StepperComponent {
       pending:
         'bg-ds-bg-tertiary text-ds-text-tertiary border-2 border-ds-border',
       active:
-        'bg-ds-accent text-white border-2 border-ds-accent ring-4 ring-ds-accent/20',
-      completed: 'bg-ds-success text-white border-2 border-ds-success',
-      error: 'bg-ds-error text-white border-2 border-ds-error',
+        'bg-ds-accent text-ds-primary-text border-2 border-ds-accent ring-4 ring-ds-accent/20',
+      completed:
+        'bg-ds-success text-ds-primary-text border-2 border-ds-success',
+      error: 'bg-ds-error text-ds-primary-text border-2 border-ds-error',
     };
 
     return `${baseClasses} ${stateClasses[state]}`;

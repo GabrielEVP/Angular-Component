@@ -34,8 +34,8 @@ export class BadgeComponent {
       secondary:
         'bg-ds-bg-tertiary text-ds-text-primary border border-ds-border',
       outline: 'border border-ds-border text-ds-text-primary bg-transparent',
-      destructive: 'bg-ds-error text-white',
-      success: 'bg-ds-success text-white',
+      destructive: 'bg-ds-error text-ds-primary-text',
+      success: 'bg-ds-success text-ds-primary-text',
     };
 
     const roundedClasses = this.rounded ? 'rounded-full' : 'rounded-md';

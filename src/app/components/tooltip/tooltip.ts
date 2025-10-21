@@ -23,7 +23,7 @@ export class TooltipComponent {
 
   get tooltipClasses(): string {
     const baseClasses =
-      'absolute z-50 px-3 py-2 text-xs font-medium text-ds-primary bg-ds-primary rounded-lg shadow-lg transition-opacity duration-200 whitespace-nowrap pointer-events-none';
+      'absolute z-50 px-3 py-2 text-xs font-medium text-ds-primary-text bg-ds-primary rounded-lg shadow-lg transition-opacity duration-200 whitespace-nowrap pointer-events-none';
 
     const visibilityClasses = this.isVisible ? 'opacity-100' : 'opacity-0';
 
