@@ -171,6 +171,7 @@
             class="transition-all duration-200 cursor-pointer line-path"
             style="animation: drawLine 1s ease-out forwards"
             (mouseenter)="showLineTooltipHandler($event, dataset.label)"
+            (mousemove)="showLineTooltipHandler($event, dataset.label)"
             (mouseleave)="hideTooltipHandler()"
           />
         </ng-container>
@@ -212,6 +213,7 @@
           class="transition-all duration-300 cursor-pointer"
           style="animation: drawArea 1s ease-out forwards"
           (mouseenter)="showLineTooltipHandler($event, dataset.label)"
+          (mousemove)="showLineTooltipHandler($event, dataset.label)"
           (mouseleave)="hideTooltipHandler()"
         />
         <circle

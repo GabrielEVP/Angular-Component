@@ -406,11 +406,15 @@ export class ChartComponent {
     });
 
     const closestValue = dataset.data[closestIndex];
-    const closestLabel = this.labels[closestIndex] || `Point ${closestIndex + 1}`;
+    const closestLabel =
+      this.labels[closestIndex] || `Point ${closestIndex + 1}`;
 
     this.updateTooltipPosition(event);
-    
-    if (this.tooltipState.label !== closestLabel || this.tooltipState.value !== closestValue) {
+
+    if (
+      this.tooltipState.label !== closestLabel ||
+      this.tooltipState.value !== closestValue
+    ) {
       this.tooltipState = {
         visible: true,
         x: this.tooltipState.x,
