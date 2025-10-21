@@ -100,16 +100,16 @@ export class ChartComponent {
 
   get defaultColors(): string[] {
     return [
-      '#2563eb', // Blue
-      '#dc2626', // Red
-      '#16a34a', // Green
-      '#ea580c', // Orange
-      '#9333ea', // Purple
-      '#0891b2', // Cyan
-      '#ca8a04', // Yellow
-      '#e11d48', // Pink
-      '#0d9488', // Teal
-      '#7c3aed', // Violet
+      '#6B7280',
+      '#9CA3AF',
+      '#4B5563',
+      '#374151',
+      '#1F2937',
+      '#6B7280',
+      '#9CA3AF',
+      '#4B5563',
+      '#374151',
+      '#1F2937',
     ];
   }
 
@@ -327,25 +327,21 @@ export class ChartComponent {
     const tooltipHeight = 120;
     const offset = 15;
 
-    // Usar coordenadas de ventana directamente (fixed positioning)
     let x = event.clientX;
     let y = event.clientY;
 
-    // Ajustar posición horizontal para no salirse de la ventana
     if (x + tooltipWidth + offset > window.innerWidth) {
       x = x - tooltipWidth - offset;
     } else {
       x = x + offset;
     }
 
-    // Ajustar posición vertical para no salirse de la ventana
     if (y + tooltipHeight + offset > window.innerHeight) {
       y = y - tooltipHeight - offset;
     } else {
       y = y + offset;
     }
 
-    // Límites mínimos
     x = Math.max(10, x);
     y = Math.max(10, y);
 
@@ -380,21 +376,18 @@ export class ChartComponent {
     let x = event.clientX;
     let y = event.clientY;
 
-    // Ajustar horizontal
     if (x + tooltipWidth + offset > window.innerWidth) {
       x = x - tooltipWidth - offset;
     } else {
       x = x + offset;
     }
 
-    // Ajustar vertical
     if (y + tooltipHeight + offset > window.innerHeight) {
       y = y - tooltipHeight - offset;
     } else {
       y = y + offset;
     }
 
-    // Límites mínimos
     x = Math.max(10, x);
     y = Math.max(10, y);
 

@@ -3,7 +3,6 @@
   [attr.aria-label]="effectiveAriaLabel"
   class="relative w-full bg-ds-bg-primary rounded-2xl border border-ds-border shadow-xl hover:shadow-2xl transition-all duration-300 overflow-hidden backdrop-blur-sm"
 >
-  <!-- Efecto decorativo de fondo -->
   <div
     class="absolute inset-0 bg-gradient-to-br from-ds-bg-secondary/5 via-transparent to-ds-bg-secondary/10 pointer-events-none"
   ></div>
@@ -70,7 +69,6 @@
       class="w-full h-full"
     >
       <defs>
-        <!-- Enhanced shadow filter -->
         <filter id="shadow" x="-50%" y="-50%" width="200%" height="200%">
           <feGaussianBlur in="SourceAlpha" stdDeviation="4" />
           <feOffset dx="0" dy="3" result="offsetblur" />
@@ -83,7 +81,6 @@
           </feMerge>
         </filter>
 
-        <!-- Glow effect filter -->
         <filter id="glow">
           <feGaussianBlur stdDeviation="2" result="coloredBlur" />
           <feMerge>
@@ -92,7 +89,6 @@
           </feMerge>
         </filter>
         @for (dataset of datasets; track $index) {
-        <!-- Enhanced gradient with multiple stops -->
         <linearGradient
           [attr.id]="'gradient-' + $index"
           x1="0%"
@@ -135,6 +131,28 @@
           class="grid-line"
         />
         }
+      </g>
+
+      <g class="axes">
+        <line
+          [attr.x1]="padding.left"
+          [attr.y1]="padding.top"
+          [attr.x2]="padding.left"
+          [attr.y2]="padding.top + chartHeight"
+          [attr.stroke]="'var(--ds-border)'"
+          [attr.stroke-width]="2"
+          [attr.opacity]="0.6"
+        />
+
+        <line
+          [attr.x1]="padding.left"
+          [attr.y1]="padding.top + chartHeight"
+          [attr.x2]="padding.left + chartWidth"
+          [attr.y2]="padding.top + chartHeight"
+          [attr.stroke]="'var(--ds-border)'"
+          [attr.stroke-width]="2"
+          [attr.opacity]="0.6"
+        />
       </g>
       } @if (type === 'line') {
       <g>
