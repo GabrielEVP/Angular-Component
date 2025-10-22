@@ -18,6 +18,11 @@ export default [
       globals: {
         console: 'readonly',
         HTMLElement: 'readonly',
+        Element: 'readonly',
+        SVGElement: 'readonly',
+        MouseEvent: 'readonly',
+        Event: 'readonly',
+        EventTarget: 'readonly',
         document: 'readonly',
         window: 'readonly',
       },

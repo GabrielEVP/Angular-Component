@@ -1,6 +1,31 @@
 import { Component, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
+interface MouseEventLike {
+  clientX: number;
+  clientY: number;
+  target: unknown;
+}
+
+interface SVGElementLike {
+  ownerSVGElement: SVGSVGElementLike | null;
+}
+
+interface SVGSVGElementLike {
+  createSVGPoint(): SVGPointLike;
+  getScreenCTM(): SVGMatrixLike | null;
+}
+
+interface SVGPointLike {
+  x: number;
+  y: number;
+  matrixTransform(arg: SVGMatrixLike): SVGPointLike;
+}
+
+interface SVGMatrixLike {
+  inverse(): SVGMatrixLike;
+}
+
 export type ChartType = 'line' | 'bar' | 'pie' | 'doughnut' | 'area';
 export type ChartSize = 'sm' | 'md' | 'lg' | 'xl';
 
@@ -316,7 +341,7 @@ export class ChartComponent {
   }
 
   showTooltipHandler(
-    event: MouseEvent,
+    event: MouseEventLike,
     label: string,
     value: number,
     datasetLabel?: string
@@ -358,7 +383,7 @@ export class ChartComponent {
   }
 
   showPointTooltipHandler(
-    event: MouseEvent,
+    event: MouseEventLike,
     label: string,
     value: number,
     datasetLabel?: string
@@ -366,7 +391,7 @@ export class ChartComponent {
     this.showTooltipHandler(event, label, value, datasetLabel);
   }
 
-  showLineTooltipHandler(event: MouseEvent, datasetLabel?: string): void {
+  showLineTooltipHandler(event: MouseEventLike, datasetLabel?: string): void {
     if (!this.showTooltip) {
       return;
     }
@@ -378,7 +403,7 @@ export class ChartComponent {
 
     this.currentHoverDataset = datasetLabel;
 
-    const svg = (event.target as SVGElement).ownerSVGElement;
+    const svg = (event.target as SVGElementLike).ownerSVGElement;
     if (!svg) {
       return;
     }
@@ -386,7 +411,8 @@ export class ChartComponent {
     const pt = svg.createSVGPoint();
     pt.x = event.clientX;
     pt.y = event.clientY;
-    const svgP = pt.matrixTransform(svg.getScreenCTM()?.inverse());
+    const transform = svg.getScreenCTM();
+    const svgP = transform ? pt.matrixTransform(transform.inverse()) : pt;
 
     const xStep = this.chartWidth / (this.labels.length - 1 || 1);
     let closestIndex = 0;
@@ -426,7 +452,7 @@ export class ChartComponent {
     }
   }
 
-  private updateTooltipPosition(event: MouseEvent): void {
+  private updateTooltipPosition(event: MouseEventLike): void {
     const tooltipWidth = 180;
     const tooltipHeight = 100;
     const offset = 2;
