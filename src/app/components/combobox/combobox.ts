@@ -11,6 +11,7 @@ import {
   ControlValueAccessor,
   NG_VALUE_ACCESSOR,
 } from '@angular/forms';
+import { InputComponent } from '../input/input';
 
 export interface ComboboxOption {
   label: string;
@@ -21,7 +22,7 @@ export interface ComboboxOption {
 @Component({
   selector: 'cashly-combobox',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, InputComponent],
   templateUrl: './combobox.html',
   providers: [
     {
@@ -78,6 +79,13 @@ export class ComboboxComponent implements ControlValueAccessor {
     this.searchTerm = '';
     this.onChange(this.selectedValue);
     this.valueChange.emit(this.selectedValue);
+  }
+
+  clearSelection(event: Event) {
+    event.stopPropagation();
+    this.selectedValue = null;
+    this.onChange(null);
+    this.valueChange.emit(null);
   }
 
   get filteredOptions(): ComboboxOption[] {
